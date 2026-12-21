@@ -89,6 +89,8 @@ class JavaScriptPlannerTests(unittest.TestCase):
     def test_page_uses_browser_planner(self):
         html = (ROOT / "web" / "map.html").read_text(encoding="utf-8")
         self.assertIn('./planner.js', html)
+        self.assertIn('./train_positions.js', html)
+        self.assertIn('城际列车位置', html)
         self.assertIn('./intercity_trips.json', html)
         self.assertIn('./transfer_times.csv', html)
         self.assertNotIn('/api/plan', html)

@@ -25,11 +25,22 @@
     .stat { background: #f8fafc; border: 1px solid var(--line); border-radius: 9px; padding: 9px 10px; }
     .stat b { display: block; font-size: 18px; line-height: 1.2; }
     .stat span { color: var(--muted); font-size: 11px; }
-    .basemap-control { background: #f8fafc; border: 1px solid var(--line); border-radius: 9px; padding: 9px 10px 8px; margin: 0 0 16px; }
-    .basemap-control label { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 11.5px; color: var(--muted); margin-bottom: 6px; }
-    .basemap-control output { color: #334155; font-variant-numeric: tabular-nums; }
-    .basemap-control input[type="range"] { width: 100%; margin: 0; accent-color: #0f172a; cursor: pointer; }
-    .basemap-control input[type="range"]:disabled { cursor: not-allowed; opacity: .45; }
+    .leaflet-control-layers .basemap-opacity-control { border-top: 1px solid var(--line); margin-top: 8px; padding-top: 8px; }
+    .basemap-opacity-control label { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 11.5px; color: var(--muted); margin-bottom: 5px; }
+    .basemap-opacity-control output { color: #334155; font-variant-numeric: tabular-nums; }
+    .basemap-opacity-control input[type="range"] { width: 100%; margin: 0; accent-color: #0f172a; cursor: pointer; }
+    .basemap-opacity-control input[type="range"]:disabled { cursor: not-allowed; opacity: .45; }
+    .train-control { background: #fff; border-radius: 10px; box-shadow: 0 6px 22px rgba(15,23,42,.16); padding: 9px 11px; font-size: 11.5px; color: #334155; min-width: 196px; }
+    .train-control-title { display: flex; justify-content: space-between; gap: 8px; font-weight: 700; margin-bottom: 6px; }
+    .train-control-title span { color: var(--muted); font-weight: 400; font-size: 10.5px; }
+    .train-control-time { display: flex; align-items: center; gap: 6px; }
+    .train-control-time label { color: var(--muted); }
+    .train-control-time input[type="time"] { flex: 1; min-width: 0; font: inherit; font-size: 11.5px; padding: 4px 5px; border: 1px solid #cbd5e1; border-radius: 6px; background: #fff; }
+    .train-control-time button { font: inherit; font-size: 11px; padding: 5px 7px; border: 1px solid #cbd5e1; border-radius: 6px; background: #f8fafc; cursor: pointer; }
+    .train-status { margin-top: 6px; color: var(--muted); line-height: 1.4; }
+    .train-icon { background: transparent; border: 0; }
+    .train-position { display: block; width: 12px; height: 12px; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 0 0 1px rgba(15,23,42,.28), 0 2px 5px rgba(15,23,42,.25); background: #047857; }
+    .train-position.ticket_12306 { background: #b91c1c; }
     .search-wrap { position: relative; margin: 0 0 14px; }
     #search { width: 100%; font: inherit; font-size: 14px; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 9px; outline: none; background: #fff; }
     #search:focus { border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37,99,235,.12); }
@@ -114,10 +125,6 @@
       <div class="stat"><b id="stat-lines">—</b><span>线路</span></div>
       <div class="stat"><b id="stat-total">—</b><span>车站合计</span></div>
     </div>
-    <div class="basemap-control">
-      <label for="basemap-opacity">高德底图透明度 <output id="basemap-opacity-value">100%</output></label>
-      <input id="basemap-opacity" type="range" min="0" max="100" value="100" step="1" aria-label="高德底图透明度">
-    </div>
     <div class="section-title">路径规划</div>
     <div class="planner">
       <input id="plan-origin" list="station-list" autocomplete="off" placeholder="起点，例如：广州东 / 体育西路 / 佛山西">
@@ -169,6 +176,7 @@
 
 <script src="./vendor/leaflet/leaflet.js"></script>
 <script src="./planner.js"></script>
+<script src="./train_positions.js"></script>
 <script>
 const NETWORK = /*__NETWORK_JSON__*/null;
 
@@ -198,18 +206,9 @@ const amap = L.tileLayer('https://webrd0{s}.is.autonavi.com/appmaptile?lang=zh_c
 const blank = L.layerGroup();
 amap.addTo(map);
 
-const basemapOpacity = document.getElementById('basemap-opacity');
-const basemapOpacityValue = document.getElementById('basemap-opacity-value');
-function updateBasemapOpacity() {
-  const percent = Number(basemapOpacity.value);
-  amap.setOpacity(percent / 100);
-  basemapOpacityValue.textContent = `${percent}%`;
-}
-basemapOpacity.addEventListener('input', updateBasemapOpacity);
-updateBasemapOpacity();
-
 map.createPane('metroPane'); map.getPane('metroPane').style.zIndex = 350;
 map.createPane('intercityPane'); map.getPane('intercityPane').style.zIndex = 360;
+map.createPane('trainPane'); map.getPane('trainPane').style.zIndex = 610;
 map.createPane('routePane'); map.getPane('routePane').style.zIndex = 380;
 
 const routeLayer = L.layerGroup().addTo(map);
@@ -218,6 +217,7 @@ const busLinesLayer = L.layerGroup().addTo(map);
 const ticketLinesLayer = L.layerGroup().addTo(map);
 const metroStationsLayer = L.layerGroup().addTo(map);
 const intercityStationsLayer = L.layerGroup().addTo(map);
+const trainPositionLayer = L.layerGroup().addTo(map);
 
 // Metro lines: draw each distinct stopping pattern.  The same pattern in both
 // directions is drawn once.
@@ -459,23 +459,41 @@ function drawJourney(j) {
   if (coordsAll.length) map.fitBounds(L.latLngBounds(coordsAll), { padding: [35, 35] });
 }
 
+let timetableTripsPromise = null;
+async function getTimetableTrips() {
+  if (!timetableTripsPromise) {
+    timetableTripsPromise = fetch('./intercity_trips.json').then((resp) => {
+      if (!resp.ok) throw new Error(`加载时刻表失败（HTTP ${resp.status}）`);
+      return resp.json();
+    }).catch((err) => {
+      timetableTripsPromise = null;
+      throw err;
+    });
+  }
+  return timetableTripsPromise;
+}
+
+let transferCsvPromise = null;
+async function getTransferCsv() {
+  if (!transferCsvPromise) {
+    transferCsvPromise = fetch('./transfer_times.csv').then((resp) => {
+      if (!resp.ok) throw new Error(`加载换乘时间失败（HTTP ${resp.status}）`);
+      return resp.text();
+    }).catch((err) => {
+      transferCsvPromise = null;
+      throw err;
+    });
+  }
+  return transferCsvPromise;
+}
+
 let clientPlanner = null;
 let clientPlannerPromise = null;
-
 async function getClientPlanner() {
   if (clientPlanner) return clientPlanner;
   if (!window.RailwayPlanner) throw new Error('浏览器规划器脚本未加载');
   if (!clientPlannerPromise) {
-    clientPlannerPromise = Promise.all([
-      fetch('./intercity_trips.json').then((resp) => {
-        if (!resp.ok) throw new Error(`加载时刻表失败（HTTP ${resp.status}）`);
-        return resp.json();
-      }),
-      fetch('./transfer_times.csv').then((resp) => {
-        if (!resp.ok) throw new Error(`加载换乘时间失败（HTTP ${resp.status}）`);
-        return resp.text();
-      })
-    ]).then(([trips, transferCsv]) => {
+    clientPlannerPromise = Promise.all([getTimetableTrips(), getTransferCsv()]).then(([trips, transferCsv]) => {
       clientPlanner = new RailwayPlanner.JourneyRouter(NETWORK, trips, transferCsv);
       return clientPlanner;
     }).catch((err) => {
@@ -518,9 +536,10 @@ for (const el of [planOrigin, planDest, planTime, planTransferMode]) {
   el.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); planJourney(); } });
 }
 
-L.control.layers(
+const layerControl = L.control.layers(
   { '高德地图': amap, '无底图': blank },
   {
+    '城际列车位置': trainPositionLayer,
     '公交化城际': busLinesLayer,
     '仅12306': ticketLinesLayer,
     '地铁': metroLinesLayer,
@@ -530,9 +549,156 @@ L.control.layers(
   { collapsed: false, position: 'topright' }
 ).addTo(map);
 
+const opacityBox = L.DomUtil.create('div', 'basemap-opacity-control');
+opacityBox.innerHTML = `
+  <label for="basemap-opacity">底图透明度 <output id="basemap-opacity-value">100%</output></label>
+  <input id="basemap-opacity" type="range" min="0" max="100" value="100" step="1" aria-label="高德底图透明度">
+`;
+layerControl.getContainer().appendChild(opacityBox);
+const basemapOpacity = document.getElementById('basemap-opacity');
+const basemapOpacityValue = document.getElementById('basemap-opacity-value');
+function updateBasemapOpacity() {
+  const percent = Number(basemapOpacity.value);
+  amap.setOpacity(percent / 100);
+  basemapOpacityValue.textContent = `${percent}%`;
+}
+basemapOpacity.addEventListener('input', updateBasemapOpacity);
+updateBasemapOpacity();
+
 map.on('baselayerchange', (event) => {
   basemapOpacity.disabled = event.layer !== amap;
 });
+
+function nowMinutes() {
+  const now = new Date();
+  return now.getHours() * 60 + now.getMinutes() + now.getSeconds() / 60;
+}
+
+function clockHHMM() {
+  const now = new Date();
+  return String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
+}
+
+function parseClock(value) {
+  const parts = String(value || '').split(':');
+  return parseInt(parts[0], 10) * 60 + parseInt(parts[1], 10);
+}
+
+let trainManager = null;
+let trainPositionsOn = true;
+let trainTimeMode = 'live';
+let trainRefreshInFlight = false;
+
+const trainControl = L.control({ position: 'topright' });
+trainControl.onAdd = function () {
+  const div = L.DomUtil.create('div', 'train-control');
+  div.innerHTML = `
+    <div class="train-control-title">城际列车位置 <span>按时刻表推算</span></div>
+    <div class="train-control-time">
+      <label for="train-time">时刻</label>
+      <input id="train-time" type="time" step="60" aria-label="列车位置时刻">
+      <button id="train-now" type="button">现在</button>
+    </div>
+    <div id="train-status" class="train-status">正在加载时刻表…</div>
+  `;
+  L.DomEvent.disableClickPropagation(div);
+  L.DomEvent.disableScrollPropagation(div);
+  return div;
+};
+trainControl.addTo(map);
+
+const trainTimeInput = document.getElementById('train-time');
+const trainNowButton = document.getElementById('train-now');
+const trainStatus = document.getElementById('train-status');
+trainTimeInput.value = clockHHMM();
+
+function setTrainStatus(message) {
+  trainStatus.textContent = message;
+}
+
+async function refreshTrainPositions() {
+  if (!trainPositionsOn || trainRefreshInFlight) return;
+  trainRefreshInFlight = true;
+  try {
+    if (!trainManager) {
+      if (!window.TrainPositions) throw new Error('列车位置脚本未加载');
+      const trips = await getTimetableTrips();
+      trainManager = new TrainPositions.TrainPositions(NETWORK, trips);
+    }
+    let minutes;
+    let label;
+    if (trainTimeMode === 'live') {
+      minutes = nowMinutes();
+      label = clockHHMM();
+      trainTimeInput.value = label;
+    } else {
+      minutes = parseClock(trainTimeInput.value);
+      label = trainTimeInput.value || '--:--';
+    }
+    if (!Number.isFinite(minutes)) {
+      trainPositionLayer.clearLayers();
+      setTrainStatus('请选择有效的列车时刻');
+      return;
+    }
+    const positions = trainManager.positionsAt(minutes);
+    trainPositionLayer.clearLayers();
+    for (const p of positions) {
+      const icon = L.divIcon({
+        className: 'train-icon',
+        html: `<span class="train-position ${esc(p.serviceClass)}"></span>`,
+        iconSize: [12, 12],
+        iconAnchor: [6, 6],
+      });
+      const marker = L.marker([p.lat, p.lon], { icon, pane: 'trainPane', keyboard: false });
+      const movement = p.status === 'dwelling'
+        ? `停靠 ${esc(p.from.name)}；下一站 ${esc(p.nextStation.name)}，预计 ${esc(p.eta)}`
+        : `${esc(p.from.name)} → ${esc(p.to.name)}；下一站 ${esc(p.nextStation.name)}，预计 ${esc(p.eta)}`;
+      marker.bindTooltip(
+        `<b>${esc(p.tripCode)}</b> · ${esc(p.lineName)}<br>${movement}`,
+        { direction: 'top', offset: [0, -7], opacity: 0.96, className: 'train-tip' }
+      );
+      marker.addTo(trainPositionLayer);
+    }
+    if (positions.length) {
+      setTrainStatus(`${label} · 运行中 ${positions.length} 趟城际列车`);
+    } else {
+      setTrainStatus(`${label} · 当前时段无运行中的城际列车`);
+    }
+  } catch (err) {
+    setTrainStatus(`加载失败：${err.message}`);
+  } finally {
+    trainRefreshInFlight = false;
+  }
+}
+
+trainTimeInput.addEventListener('change', () => {
+  trainTimeMode = 'manual';
+  refreshTrainPositions();
+});
+trainNowButton.addEventListener('click', () => {
+  trainTimeMode = 'live';
+  trainTimeInput.value = clockHHMM();
+  refreshTrainPositions();
+});
+
+map.on('overlayadd', (event) => {
+  if (event.layer === trainPositionLayer) {
+    trainPositionsOn = true;
+    refreshTrainPositions();
+  }
+});
+map.on('overlayremove', (event) => {
+  if (event.layer === trainPositionLayer) {
+    trainPositionsOn = false;
+    trainPositionLayer.clearLayers();
+    setTrainStatus('未显示（在图层中勾选“城际列车位置”）');
+  }
+});
+
+refreshTrainPositions();
+setInterval(() => {
+  if (trainPositionsOn && trainTimeMode === 'live') refreshTrainPositions();
+}, 15000);
 
 const allCoords = NETWORK.stations.map(s => [s.lat_gcj02, s.lon_gcj02]);
 if (allCoords.length) map.fitBounds(L.latLngBounds(allCoords), { padding: [24, 24] });
