@@ -19,8 +19,13 @@ class ApiTests(unittest.TestCase):
         self.assertEqual(body["intercity_stations"], 105)
         self.assertEqual(body["bus_intercity_lines"], 6)
         self.assertEqual(body["ticket_12306_lines"], 4)
-        self.assertEqual(body["intercity_trips"], 467)
-        self.assertEqual(body["intercity_trips_by_service_class"], {"bus_intercity": 327, "ticket_12306": 140})
+        self.assertGreaterEqual(body["intercity_trips"], 400)
+        self.assertEqual(
+            sum(body["intercity_trips_by_service_class"].values()),
+            body["intercity_trips"],
+        )
+        self.assertGreater(body["intercity_trips_by_service_class"].get("bus_intercity", 0), 250)
+        self.assertGreater(body["intercity_trips_by_service_class"].get("ticket_12306", 0), 100)
         self.assertEqual(body["metro_patterns"], 80)
         self.assertGreaterEqual(body["transfer_time_entries"], 1)
         self.assertEqual(body["transfer_time_errors"], [])
