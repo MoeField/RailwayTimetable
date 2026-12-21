@@ -1,0 +1,306 @@
+[
+  {
+    "from": "rail:东城南",
+    "to": "metro:东莞:东城南站",
+    "type": "rail-metro",
+    "transfer_type": "in_station",
+    "minutes": 5,
+    "note": "站内换乘，按默认 5 分钟估算"
+  },
+  {
+    "from": "rail:东莞",
+    "to": "metro:东莞:东莞火车站",
+    "type": "rail-metro",
+    "transfer_type": "in_station",
+    "minutes": 5,
+    "note": "站内换乘，按默认 5 分钟估算"
+  },
+  {
+    "from": "rail:东莞西",
+    "to": "metro:东莞:东莞西站",
+    "type": "rail-metro",
+    "transfer_type": "in_station",
+    "minutes": 5,
+    "note": "站内换乘，按默认 5 分钟估算"
+  },
+  {
+    "from": "rail:九佛",
+    "to": "metro:广州:新南",
+    "type": "rail-metro",
+    "transfer_type": "in_station",
+    "minutes": 5,
+    "note": "站内换乘，按默认 5 分钟估算"
+  },
+  {
+    "from": "rail:光明城",
+    "to": "metro:深圳:光明城",
+    "type": "rail-metro",
+    "transfer_type": "in_station",
+    "minutes": 5,
+    "note": "站内换乘，按默认 5 分钟估算"
+  },
+  {
+    "from": "rail:南沙北",
+    "to": "metro:广州:庆盛",
+    "type": "rail-metro",
+    "transfer_type": "in_station",
+    "minutes": 5,
+    "note": "站内换乘，按默认 5 分钟估算"
+  },
+  {
+    "from": "rail:大石东",
+    "to": "metro:广州:大石",
+    "type": "rail-metro",
+    "transfer_type": "in_station",
+    "minutes": 5,
+    "note": "站内换乘，按默认 5 分钟估算"
+  },
+  {
+    "from": "rail:平湖",
+    "to": "metro:深圳:平湖",
+    "type": "rail-metro",
+    "transfer_type": "in_station",
+    "minutes": 5,
+    "note": "站内换乘，按默认 5 分钟估算"
+  },
+  {
+    "from": "rail:广州",
+    "to": "metro:广州:广州火车站",
+    "type": "rail-metro",
+    "transfer_type": "in_station",
+    "minutes": 5,
+    "note": "站内换乘，按默认 5 分钟估算"
+  },
+  {
+    "from": "rail:广州东",
+    "to": "metro:广州:广州东站",
+    "type": "rail-metro",
+    "transfer_type": "in_station",
+    "minutes": 5,
+    "note": "站内换乘，按默认 5 分钟估算"
+  },
+  {
+    "from": "rail:广州北",
+    "to": "metro:广州:广州北站",
+    "type": "rail-metro",
+    "transfer_type": "in_station",
+    "minutes": 5,
+    "note": "站内换乘，按默认 5 分钟估算"
+  },
+  {
+    "from": "rail:广州南",
+    "to": "metro:广州:广州南站",
+    "type": "rail-metro",
+    "transfer_type": "in_station",
+    "minutes": 5,
+    "note": "站内换乘，按默认 5 分钟估算"
+  },
+  {
+    "from": "rail:广州新塘",
+    "to": "metro:广州:新塘",
+    "type": "rail-metro",
+    "transfer_type": "in_station",
+    "minutes": 5,
+    "note": "站内换乘，按默认 5 分钟估算"
+  },
+  {
+    "from": "rail:广州白云",
+    "to": "metro:广州:广州白云站",
+    "type": "rail-metro",
+    "transfer_type": "in_station",
+    "minutes": 5,
+    "note": "站内换乘，按默认 5 分钟估算"
+  },
+  {
+    "from": "rail:广州长隆",
+    "to": "metro:广州:汉溪长隆",
+    "type": "rail-metro",
+    "transfer_type": "out_of_station",
+    "minutes": 10,
+    "note": "出站换乘，按默认 10 分钟估算"
+  },
+  {
+    "from": "rail:新塘南",
+    "to": "metro:广州:新塘",
+    "type": "rail-metro",
+    "transfer_type": "in_station",
+    "minutes": 5,
+    "note": "站内换乘，按默认 5 分钟估算"
+  },
+  {
+    "from": "rail:深圳",
+    "to": "metro:深圳:罗湖",
+    "type": "rail-metro",
+    "transfer_type": "in_station",
+    "minutes": 5,
+    "note": "站内换乘，按默认 5 分钟估算"
+  },
+  {
+    "from": "rail:深圳北",
+    "to": "metro:深圳:深圳北站",
+    "type": "rail-metro",
+    "transfer_type": "in_station",
+    "minutes": 5,
+    "note": "站内换乘，按默认 5 分钟估算"
+  },
+  {
+    "from": "rail:深圳坪山",
+    "to": "metro:深圳:坪山",
+    "type": "rail-metro",
+    "transfer_type": "in_station",
+    "minutes": 5,
+    "note": "站内换乘，按默认 5 分钟估算"
+  },
+  {
+    "from": "rail:深圳机场",
+    "to": "metro:深圳:机场",
+    "type": "rail-metro",
+    "transfer_type": "in_station",
+    "minutes": 5,
+    "note": "站内换乘，按默认 5 分钟估算"
+  },
+  {
+    "from": "rail:深圳机场北",
+    "to": "metro:深圳:机场北",
+    "type": "rail-metro",
+    "transfer_type": "in_station",
+    "minutes": 5,
+    "note": "站内换乘，按默认 5 分钟估算"
+  },
+  {
+    "from": "rail:琶洲",
+    "to": "metro:广州:琶洲",
+    "type": "rail-metro",
+    "transfer_type": "in_station",
+    "minutes": 5,
+    "note": "站内换乘，按默认 5 分钟估算"
+  },
+  {
+    "from": "rail:番禺",
+    "to": "metro:广州:广州南站",
+    "type": "rail-metro",
+    "transfer_type": "in_station",
+    "minutes": 5,
+    "note": "站内换乘，按默认 5 分钟估算"
+  },
+  {
+    "from": "rail:白云机场北",
+    "to": "metro:广州:机场北(T2)",
+    "type": "rail-metro",
+    "transfer_type": "in_station",
+    "minutes": 5,
+    "note": "站内换乘，按默认 5 分钟估算"
+  },
+  {
+    "from": "rail:福海西",
+    "to": "metro:深圳:福海西",
+    "type": "rail-metro",
+    "transfer_type": "in_station",
+    "minutes": 5,
+    "note": "站内换乘，按默认 5 分钟估算"
+  },
+  {
+    "from": "rail:科韵路",
+    "to": "metro:广州:科韵路",
+    "type": "rail-metro",
+    "transfer_type": "in_station",
+    "minutes": 5,
+    "note": "站内换乘，按默认 5 分钟估算"
+  },
+  {
+    "from": "rail:竹料",
+    "to": "metro:广州:竹料",
+    "type": "rail-metro",
+    "transfer_type": "in_station",
+    "minutes": 5,
+    "note": "站内换乘，按默认 5 分钟估算"
+  },
+  {
+    "from": "rail:花都",
+    "to": "metro:广州:广州北站",
+    "type": "rail-metro",
+    "transfer_type": "in_station",
+    "minutes": 5,
+    "note": "站内换乘，按默认 5 分钟估算"
+  },
+  {
+    "from": "rail:虎门",
+    "to": "metro:东莞:虎门火车站",
+    "type": "rail-metro",
+    "transfer_type": "in_station",
+    "minutes": 5,
+    "note": "站内换乘，按默认 5 分钟估算"
+  },
+  {
+    "from": "rail:虎门北",
+    "to": "metro:东莞:虎门火车站",
+    "type": "rail-metro",
+    "transfer_type": "in_station",
+    "minutes": 5,
+    "note": "站内换乘，按默认 5 分钟估算"
+  },
+  {
+    "from": "rail:西平西",
+    "to": "metro:东莞:西平",
+    "type": "rail-metro",
+    "transfer_type": "in_station",
+    "minutes": 5,
+    "note": "站内换乘，按默认 5 分钟估算"
+  },
+  {
+    "from": "rail:镇龙",
+    "to": "metro:广州:镇龙",
+    "type": "rail-metro",
+    "transfer_type": "in_station",
+    "minutes": 5,
+    "note": "站内换乘，按默认 5 分钟估算"
+  },
+  {
+    "from": "rail:陈村",
+    "to": "metro:佛山:陈村",
+    "type": "rail-metro",
+    "transfer_type": "out_of_station",
+    "minutes": 10,
+    "note": "出站换乘，按默认 10 分钟估算"
+  },
+  {
+    "from": "rail:龙洞",
+    "to": "metro:广州:龙洞",
+    "type": "rail-metro",
+    "transfer_type": "in_station",
+    "minutes": 5,
+    "note": "站内换乘，按默认 5 分钟估算"
+  },
+  {
+    "from": "rail:广州北",
+    "to": "rail:花都",
+    "type": "rail-rail",
+    "transfer_type": "out_of_station",
+    "minutes": 10,
+    "note": "相邻铁路站通过共同地铁枢纽连接，按默认站外换乘 10 分钟估算"
+  },
+  {
+    "from": "rail:广州南",
+    "to": "rail:番禺",
+    "type": "rail-rail",
+    "transfer_type": "out_of_station",
+    "minutes": 10,
+    "note": "相邻铁路站通过共同地铁枢纽连接，按默认站外换乘 10 分钟估算"
+  },
+  {
+    "from": "rail:广州新塘",
+    "to": "rail:新塘南",
+    "type": "rail-rail",
+    "transfer_type": "out_of_station",
+    "minutes": 10,
+    "note": "相邻铁路站通过共同地铁枢纽连接，按默认站外换乘 10 分钟估算"
+  },
+  {
+    "from": "rail:虎门",
+    "to": "rail:虎门北",
+    "type": "rail-rail",
+    "transfer_type": "out_of_station",
+    "minutes": 10,
+    "note": "相邻铁路站通过共同地铁枢纽连接，按默认站外换乘 10 分钟估算"
+  }
+]

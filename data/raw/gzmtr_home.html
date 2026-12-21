@@ -1,0 +1,1033 @@
+﻿<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"><head>
+    <meta http-equiv="X-UA-Compatible" content="IE=11"> <!--兼容IE11-->
+    <meta http-equiv="X-UA-Compatible" content="IE=7"> <!--兼容IE7-->
+    <meta http-equiv="X-UA-Compatible" content="IE=Edge">
+    <meta http-equiv="X-UA-Compatible" content="IE=11; IE=8; IE=7; IE=EDGE">
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <link rel="stylesheet" href="static/css/modal_style.css">
+    <link rel="stylesheet" href="static/css/line_result.css">
+    <link rel="stylesheet" href="static/css/index_new.css">
+    <link rel="stylesheet" href="static/css/index.css">
+
+    <link href="static/css/ckfw.css" rel="stylesheet">
+    <script src="static/js/jquery.js"></script>
+    
+
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <link rel="stylesheet" type="text/css" href="static/css/globe.css">
+    <link rel="stylesheet" type="text/css" href="static/css/index.css">
+    <link rel="stylesheet" type="text/css" href="static/css/page_common.css">
+    
+    <title>广州地铁 全程为你--广州地铁官方网站</title><meta name="pageType" content="1">
+<meta name="pageTitle" content="广州地铁 全程为你--广州地铁官方网站">
+
+
+<META Name="SiteName" Content="广州地铁 全程为你--广州地铁官方网站" />
+<META Name="SiteDomain" Content="www.gzmtr.com" />
+
+    
+    <meta name="description" content="广州地铁（Guangzhou Metro）提供安全、准点、便捷、人性化的轨道交通服务，同时依托资源和实力优势，从出行到商住，提供一体化生活方式，并依靠多年的经验和知识，提供专业的行业服务，最终践行全程为你的品牌理念。内容覆盖公司概况、公司新闻、多元化业务、乘客服务（包括乘客服务、票务指引、安全常识、列车介绍、应急设备、延误告知、联系我们、实时查询和服务设施等）和业务办理（包括人才招聘、招标投标、商铺租任、企业库与诚信评分和地铁保护）。">
+    
+     <script type="text/javascript">
+         const sendData = {
+         "force" : "Y", 
+         "scene" : "RT"
+     };
+     str_url='https://apppax.gzmtr.cn/app/message/getPrmMessageList';
+     $.ajax({
+          url: str_url,
+          type: 'POST',
+          headers: {
+              'Content-Type': 'application/json'
+          },
+          data: JSON.stringify(sendData),
+          beforeSend: function(xhr) {
+              console.log('Chatflow 请求参数:', sendData);
+          },
+          timeout: 1000,
+          success: function(response) {
+                 //alert('OK');
+               console.log('查询成功','ok');
+               all_line_state="0";
+           all_line_msg="全线网通畅，运营服务正常";
+           all_status="status-normal2";
+                   
+               if (response!=null && response!='' &&response!='[]')
+               {
+                 for (var i in response) {
+                               if (response[i].case_end == null || response[i].case_end == "null" || response[i].case_end=="" ) {
+
+                           if (response[i].line_state == "3") {
+                               all_line_state="3";
+                               all_line_msg="部分线路、站点服务中断";
+                               all_status="status-interrupt2";
+                               break;
+                           }
+                           else if (response[i].line_state == "2" && all_line_state!="3") {
+                               all_line_state="2";
+                               all_line_msg="部分线路、站点服务延误";
+                               all_status="status-limit2";
+                           }
+                           else if (response[i].line_state == "1" && all_line_state!="3" && all_line_state!="2") {
+                               all_line_state="1";
+                               all_line_msg="部分线路、站点暂停运营服务";
+                               all_status="status-interrupt2";
+                          }
+                          else if (response[i].line_state == "4" && all_line_state!="3" && all_line_state!="2" && all_line_state!="1") {
+                               all_line_state="4";
+                               all_line_msg="部分站点出入口限制";
+                               all_status="status-limit2";
+                          }
+                     }
+                        }
+              }
+              //all_line_msg="全线网通畅，运营服务正常";
+          //all_status="status-normal2";             
+              //alert(all_line_state+all_line_msg);
+              var div = document.getElementById('div_all_line_state');
+              //div.className = 'status-normal2';
+              div.className = all_status;
+              var b=document.getElementById('b_all_line_msg');
+              b.textContent = all_line_msg;
+          },
+          error: function (xhr, status, error) {
+            //alert('error');
+            console.log('查询成功','error');
+           // console.log("error:" + JSON.stringify(error));
+         }
+    });              
+       
+    </script> 
+    
+    
+
+
+<!--Announced by Visual SiteBuilder 9-->
+<script language="javascript" src="_sitegray/_sitegray.js"></script>
+<!-- CustomerNO:776562626572323010 -->
+<link rel="stylesheet" type="text/css" href="index.vsb.css" />
+<script type="text/javascript" src="/system/resource/js/counter.js"></script>
+<script type="text/javascript">_jsq_(1001,'/index.jsp',-1,2032828636)</script>
+</head>
+
+<body class="index_body">
+    <div class="wrap" id="appvue">
+    
+    
+<div class="area_row header clearfix" id="config_navid"><!--headLink-->
+        
+        
+           <div class="top_bar clearfix">
+
+              <div class="mini_nav"><script language="javascript" src="/system/resource/js/dynclicks.js"></script><script language="javascript" src="/system/resource/js/openlink.js"></script><a href="http://weibo.com/gzmtr" title="" onclick="_addDynClicks(&#34;wburl&#34;, 2032828636, 1009)" target="_blank"><span>官方微博</span></a> | 
+<a href="index/gfwx.htm" title="" onclick="_addDynClicks(&#34;wburl&#34;, 2032828636, 1010)" target="_blank"><span>官方微信</span></a> | 
+<a href="index/gfAPP.htm" title="" onclick="_addDynClicks(&#34;wburl&#34;, 2032828636, 118520)" target="_blank"><span>官方APP</span></a> | 
+<a href="index/lxwm.htm" title="" onclick="_addDynClicks(&#34;wburl&#34;, 2032828636, 118521)" target="_blank"><span>联系我们</span></a> | 
+<a href="https://en.gzmtr.com:443" title="" onclick="_addDynClicks(&#34;wburl&#34;, 2032828636, 118522)" target="_blank"><span>ENGLISH</span></a>
+
+</div>
+           </div>
+          
+          
+<h1 class="logo"><a href="index.htm"><img src="static/picture/logo.gif" alt="广州地铁-中文"></a></h1>
+    <div class="header_nav">
+    <ul class="main_nav" id="nav">
+        <li><a href="index.htm" class=" main-item index_only configlink_gzmtr on" style="border-left:0;">首&nbsp;页</a>
+    </li>
+    <li><a href="https://cs.gzmtr.com" class=" main-item only configlink_ckfyindex">乘客服务</a>
+    </li>
+    <li><a href="gywm.htm" class=" main-item only configlink_ckfyindex">关于我们</a>
+        <div class="sub_nav sub-nav clearfix">
+            <div class="sub_nav_l"><div class="sub_nav_r"><div class="sub_nav_c">
+            <a href="gywm/xwzx.htm" class="configlink_news">新闻中心</a>
+            <a href="gywm/gggk/gsjs.htm" class="configlink_news">公司概况</a>
+            <a href="gywm/dyhyw/wykfyjy.htm" class="configlink_news">多元化业务</a>
+            </div></div></div>
+        </div>
+    </li>
+    <li><a href="?urltype=tree.TreeTempUrl&wbtreeid=1201" class=" main-item only configlink_ckfyindex">业务办理</a>
+    </li>
+</ul>
+
+
+        <div class="sitemap_nav"><a href="index/wzdt.htm" title="" onclick="_addDynClicks(&#34;wburl&#34;, 2032828636, 1008)" target="_blank" id="sitemapTrigger" class="lnk_sitemap configlink_webmap" style="display: block;">网站地图<span class="icon_arrowdown"></span></a>
+
+
+
+</div>
+   </div>
+   
+   
+</div>
+    
+    
+    
+    
+
+
+        <!-- 页头结束 -->
+        <!-- 党建宣传图片 -->
+        <div align="center" style="overflow: hidden;"><style type="text/css">
+ul,li{
+    padding:0;
+    margin:0;
+    list-style:none;}
+#flashBoxu_u4_{
+    width:1000px;
+    height:165px;
+    border:0px solid #EEE;
+    position:relative;
+    margin-left: auto;
+    margin-right: auto;}
+#flashBoxu_u4_ img{
+    /*初始不要显示*/
+    display:none;
+    /*用边框来实现空位，因为margin和paading有时会引起些麻烦*/
+    border:0px solid #FFF;}
+#flashBoxu_u4_ ul{
+    display:none;
+    position:absolute;
+    right:7px;
+    bottom:3px;
+    font:9px tahoma;}
+#flashBoxu_u4_ ul li{
+    display:none;
+    float:left;
+    width:12px;
+    height:12px;
+    line-height:12px;
+    margin-right:3px;
+    border:0px solid #999;
+    background:#F0F0F0;
+    text-align:center;
+    cursor:pointer;}
+#flashBoxu_u4_ ul li.hover{
+    border-color:red;
+    background:#FFE1E1;
+    color:red;}
+</style>
+<script type="text/javascript">
+function flashBoxCtrl(o){
+    this.obj=document.getElementById(o);
+    //这个私有方法虽然写了，但暂时没用到
+    function addListener(ele,eventName,functionBody){
+        if (ele.attachEvent){
+            ele.attachEvent("on"+eventName, functionBody);
+        }else if (ele.addEventListener){
+            ele.addEventListener("on"+eventName,functionBody, false);
+        }else{
+            return false;
+        }
+    }
+    //初始化
+    this.init=function(){
+        var objImg=this.obj.getElementsByTagName("img");
+        var tagLength=objImg.length;
+        if (tagLength>0){
+            var oUl=document.createElement("ul");
+            oUl.setAttribute("id",o+"numTag");
+            for (var i=0;i<tagLength;i++){
+                var oLi=oUl.appendChild(document.createElement("li"));
+                if (i==0){
+                    oLi.setAttribute("class","hover"); //初始化时把第一个设置为高亮
+                    oLi.setAttribute("className","hover");
+                }
+                //设置标签的数字
+                oLi.appendChild(document.createTextNode((i+1)));
+            }
+            this.obj.appendChild(oUl);
+            objImg[0].style.display="block";
+            //设置标签事件
+            var oTag=this.obj.getElementsByTagName("li");
+            for (var i=0;i<oTag.length;i++){
+                var flag = 0;
+                var temp = 0;
+                var timeout=null;
+                var step = function(){
+                    for (j=0;j<oTag.length;j++){
+                        oTag[j].className="";
+                        objImg[j].style.display="none";
+                    }
+                    this.className="hover";
+                    flag = flag>=oTag.length-1?0:flag+1;
+                    objImg[flag].style.display="block";
+                    oTag[flag].className = "hover";
+                    timeout = setTimeout(step,4000);
+                };
+                oTag[i].onmouseover=function(){
+                    for (j=0;j<oTag.length;j++){
+                        oTag[j].className="";
+                        objImg[j].style.display="none";
+                        temp = j;
+                    }
+                    this.className="hover";
+                    objImg[this.innerHTML-1].style.display="block";
+                    temp = this.innerHTML-1;
+                    flag = i;
+                    clearInterval(timeout);
+                }
+                oTag[i].onmouseout = function(){
+                    for (j=0;j<oTag.length;j++){
+                        oTag[j].className="";
+                        objImg[j].style.display="none";
+                    }
+                    flag = temp;
+                    objImg[temp].style.display="block";
+                    oTag[temp].className = "hover";
+                    timeout = setTimeout(step,4000);
+                }
+                if(i==0)
+                {
+                    timeout = setTimeout(step,4000);
+                }
+            }
+        }
+    };
+    //自动滚动的方法还没写
+    this.imgRoll=function(){};
+    //生成对象时自动加载init()方法以初始化对象
+    this.init();
+}
+</script>
+<table cellspacing="0" cellpadding="0" border="0"><tr><td><div id="flashBoxu_u4_"><img src="static/picture/top_images.jpg" border="0" width="1000" height="165" /></div></td></tr></table><SCRIPT language="JavaScript">new flashBoxCtrl("flashBoxu_u4_");</SCRIPT></div>
+        <!-- 内容区开始 -->
+        <div class="clearfix" id="bannerArea" style="margin-top:15px">
+            <div class="banner fl" id="rollingBanner"><style type="text/css">
+ul,li{
+    padding:0;
+    margin:0;
+    list-style:none;}
+#flashBoxu_u5_{
+    width:650px;
+    height:350px;
+    border:0px solid #EEE;
+    position:relative;
+    margin-left: auto;
+    margin-right: auto;}
+#flashBoxu_u5_ img{
+    /*初始不要显示*/
+    display:none;
+    /*用边框来实现空位，因为margin和paading有时会引起些麻烦*/
+    border:0px solid #FFF;}
+#flashBoxu_u5_ ul{
+    position:absolute;
+    right:7px;
+    bottom:3px;
+    font:9px tahoma;}
+#flashBoxu_u5_ ul li{
+    display:block;
+    float:left;
+    width:12px;
+    height:12px;
+    line-height:12px;
+    margin-right:3px;
+    border:0px solid #999;
+    background:#F0F0F0;
+    text-align:center;
+    cursor:pointer;}
+#flashBoxu_u5_ ul li.hover{
+    border-color:red;
+    background:#FFE1E1;
+    color:red;}
+</style>
+<script type="text/javascript">
+function flashBoxCtrl(o){
+    this.obj=document.getElementById(o);
+    //这个私有方法虽然写了，但暂时没用到
+    function addListener(ele,eventName,functionBody){
+        if (ele.attachEvent){
+            ele.attachEvent("on"+eventName, functionBody);
+        }else if (ele.addEventListener){
+            ele.addEventListener("on"+eventName,functionBody, false);
+        }else{
+            return false;
+        }
+    }
+    //初始化
+    this.init=function(){
+        var objImg=this.obj.getElementsByTagName("img");
+        var tagLength=objImg.length;
+        if (tagLength>0){
+            var oUl=document.createElement("ul");
+            oUl.setAttribute("id",o+"numTag");
+            for (var i=0;i<tagLength;i++){
+                var oLi=oUl.appendChild(document.createElement("li"));
+                if (i==0){
+                    oLi.setAttribute("class","hover"); //初始化时把第一个设置为高亮
+                    oLi.setAttribute("className","hover");
+                }
+                //设置标签的数字
+                oLi.appendChild(document.createTextNode((i+1)));
+            }
+            this.obj.appendChild(oUl);
+            objImg[0].style.display="block";
+            //设置标签事件
+            var oTag=this.obj.getElementsByTagName("li");
+            for (var i=0;i<oTag.length;i++){
+                var flag = 0;
+                var temp = 0;
+                var timeout=null;
+                var step = function(){
+                    for (j=0;j<oTag.length;j++){
+                        oTag[j].className="";
+                        objImg[j].style.display="none";
+                    }
+                    this.className="hover";
+                    flag = flag>=oTag.length-1?0:flag+1;
+                    objImg[flag].style.display="block";
+                    oTag[flag].className = "hover";
+                    timeout = setTimeout(step,4000);
+                };
+                oTag[i].onmouseover=function(){
+                    for (j=0;j<oTag.length;j++){
+                        oTag[j].className="";
+                        objImg[j].style.display="none";
+                        temp = j;
+                    }
+                    this.className="hover";
+                    objImg[this.innerHTML-1].style.display="block";
+                    temp = this.innerHTML-1;
+                    flag = i;
+                    clearInterval(timeout);
+                }
+                oTag[i].onmouseout = function(){
+                    for (j=0;j<oTag.length;j++){
+                        oTag[j].className="";
+                        objImg[j].style.display="none";
+                    }
+                    flag = temp;
+                    objImg[temp].style.display="block";
+                    oTag[temp].className = "hover";
+                    timeout = setTimeout(step,4000);
+                }
+                if(i==0)
+                {
+                    timeout = setTimeout(step,4000);
+                }
+            }
+        }
+    };
+    //自动滚动的方法还没写
+    this.imgRoll=function(){};
+    //生成对象时自动加载init()方法以初始化对象
+    this.init();
+}
+</script>
+<table cellspacing="0" cellpadding="0" border="0"><tr><td><div id="flashBoxu_u5_"><img src="static/picture/w020240530601686170894.jpg" border="0" width="650" height="350" /><a href="index/gfwx.htm" target="_blank"><img src="static/picture/W020230210555487679692.jpg" border="0" width="650" height="350" /></a></div></td></tr></table><SCRIPT language="JavaScript">new flashBoxCtrl("flashBoxu_u5_");</SCRIPT></div>
+        </div>
+        
+        <div class="area_row mt10 clearfix">
+            <div class="column360 mt10 clearfix">
+                <div class="section secfaceM">
+                    <div class="section_header" style="background:''"><h3 class="section_title"><b>实时客流</b></h3>
+                        <span class="date" id="dateZone"></span> <a class="lnk_history configlink_notic" href="https://cs.gzmtr.com/index/ywgz.htm" target="_blank" rel="noopener noreferrer">历史状态查询</a></div>                    <div class="section_body">
+                        <div class="rt_box"><div class="rt_pic"> <a href="https://ydyc.gzmtr.cn:19090/pcindex.html" target="_blank" rel="noopener noreferrer"><img src="static/picture/rts.png"><br>查看更多</a> </div>
+                            <div class="msg" id="lineStateZone" style="margin-top:30px;">
+                                <div class="msg_row">
+                                    <!--<p class="status-normal"><b>正在载入线路状况...</b></p>-->
+                                     <div id="div_all_line_state" class="status-normal2"></div>
+                                       <p><b id="b_all_line_msg">全线网通畅，运营服务正常</b></p>
+                                    
+                                </div>
+                            </div></div>
+
+                        <div class="toolbar" id="toolbar" style="display:none;"> <a class="icon icon_map configlink_downloadMap" href="#"></a>
+                            <div class="tips" style="margin: 24px 0 0 -51px;"><a href="#"><span style="display:none;">下载线路图</span></a></div>
+                            <!--
+                    <a class="icon icon_help" href="#"></a>
+                    <div class="tips hidden" style="margin: 25px 0 0 -31px;"><a href="#"><span>帮助</span></a></div>
+                    -->
+                        </div>
+
+
+                        <!-- 2020-11-25 fangsikai  tab-->
+
+                        
+                            <!-- tab 开始--新 -->
+
+
+                        <div id="mainTabfangsikai" class="tabs">
+                                <ul class="tab_header">
+                                    
+                                </ul>
+                                <div class="tab_body">
+                                    
+                                    <div class="content selected" onclick="selectTP_new(1);">
+                                
+                                            <img src="static/picture/ckfw_search.png" width="100%" style="height:100%;">
+                                    
+                                        
+                                    </div>
+                                    
+                                </div>
+                            </div>
+
+                        <!-- 选择线路 begin -->
+                            <div id="div_onetop" class="div_onetop">
+                                <div class="section_header_line">
+                                    <span class="section_title">
+                                        <b></b>
+                                        <span onclick="selectTP_new(0);" style="float: right;color: #57b0ff;cursor: pointer;">取消&nbsp;</span></span>
+
+
+                                                                    </div>
+                                <div id="select_line" class="div_one">
+
+                                     <iframe src="https://wx.gzmtr.com:50443/#/index?language=Cn" frameborder="0" width="100%" height="100%"></iframe>
+                                
+                                </div>
+                            </div>
+                            <!-- 选择线路 end -->
+
+                            <!-- 选择站点 begin -->
+                            <div id="div_twotop" class="div_twotop">
+                                <div class="section_header_line">
+                                    <span class="section_title">
+                                        <b v-if="lang=='cn'">{{selectLine.lineName||''}}</b>
+                                        <b v-if="lang=='en'">{{selectLine.lineNameEn||''}}</b>
+                                        <span v-if="lang=='cn'" v-on:click="selectTP(0);" style="float: right;color: #57b0ff;cursor: pointer;">
+                                            取消&nbsp;
+                                        </span>
+
+                                        <span v-if="lang=='en'" v-on:click="selectTP(0);" style="float: right;color: #57b0ff;cursor: pointer;">
+                                            Cancel&nbsp;
+                                        </span>
+                                    </span>
+
+
+                                </div>
+
+                                <div class="div_two">
+                                    <div style="height: 16px;width: 100%;"></div>
+
+                                    <div v-for="st in selectLine.stations">
+                                        <div v-on:click="selectTPStation(st);" class="selectDiv">
+                                            <div :style="{'border-top-color':circleOne(st),                                'border-right-color':circleOne(st),                                'border-bottom-color':circleOne(st),                                'border-left-color':circleOne(st),                                'color':circleOne(st)                            }" class="selectDiv_StationNum">{{st.stationShowCode}}
+                                                <span v-if="!st.isHuanCheng"></span>
+                                                <span v-if="st.isHuanCheng" style="color: #f00;"></span></div>
+                                            <div v-if="lang=='cn'" class="selectDiv_StationName">{{st.stationName}}
+                                                <span v-if="st.isHuanCheng"></span>
+                                                <div v-if="st.isHuanCheng" v-for="sta in st.hcLines" class="changeLine_div">
+                                                    <div class="changeLine" :style="{'color':sta.lineColor}" title="{{sta.lineName}}">{{sta.lineShowCode}}</div>
+                                                </div>
+                                            </div>
+
+                                            <div v-if="lang=='en'" class="selectDiv_StationName">{{st.stationNameEn}}
+                                                <div v-if="st.isHuanCheng" v-for="sta in st.hcLines" class="changeLine_div">
+                                                    <div class="changeLine" :style="{'color':sta.lineColor}" title="{{sta.lineNameEn}}">{{sta.lineShowCode}}</div>
+                                                </div>
+                                            </div>
+
+
+                                        </div>
+                                        <div v-if="selectLine.stations.length!=st.orderNum" :style="{'border-left-color':circleOne(st),'border-right-color':circleOne(st)}" class="point_point_Line"></div>
+                                    </div>
+
+
+
+
+
+                                </div>
+
+                            </div>
+                            <!-- 选择站点 begin -->
+
+
+
+                            <!-- 查询结果 begin -->
+                            <div id="div_threetop" class="div_threetop">
+                                <div class="section_header_line">
+                                    <span class="section_title"><b v-if="lang=='cn'">查询结果</b><b v-if="lang=='en'">Reslut</b>
+                                        <span v-on:click="selectTP(0)" v-if="lang=='cn'" style="float: right;color: #57b0ff;cursor: pointer;">取消&nbsp;</span>
+
+                                        <span v-on:click="selectTP(0)" v-if="lang=='en'" style="float: right;color: #57b0ff;cursor: pointer;">Cancel&nbsp;</span>
+                                    </span>
+
+
+                                </div>
+
+                                <div class="div_three">
+
+
+                                    <div class="ticket" v-if="lang=='cn'">
+                                        <div style="    width: 100%;                                        height: 30px;                                        line-height: 30px;                                        font-size: 16px;                                        font-weight: bold;                                        text-align: center;                                        margin-top: 10px;                                        margin-bottom: 10px;">
+                                            {{startStation.stationName+" -&gt; "+endStation.stationName}}
+                                        </div>
+
+
+                                        <div style="height: 28px;line-height:28px;font-size: 14px;">全程票价<strong style="color: red;font-size: 18px;">{{ rouData.price }}</strong>元，耗时约<strong style="color: red;font-size: 18px;">{{ rouData.typeData[0].routeData.duration }}</strong>分钟。
+
+                                            <span id="span_LastBus" v-on:click="selectTP(4);" style="float: right;color: #57b0ff;cursor: pointer;">
+                                                <img src="static/picture/lastbus_cn.png" style="width: 80px;margin-top: 3px;margin-right: 10px;">
+                                            </span>
+                                            <span id="span_Route" v-on:click="selectTP(5);" style="float: right;color: #57b0ff;cursor: pointer;display: none;">
+                                                <img src="static/picture/huancheng_cn.png" style="width: 80px;margin-top: 3px;margin-right: 10px;">
+                                            </span>
+
+                                        </div>
+                                        <div style="display: flex;">
+                                            <!-- <div style="height: 28px;line-height:28px;"> <input type="radio" name="rd" />换乘最少</div>
+                                    <div style="height: 28px;line-height:28px;"> <input type="radio" name="rd" />时间最短</div>
+                                    <div style="height: 28px;line-height:28px;"> <input type="radio" name="rd" />避开拥堵</div> -->
+
+                                            <!-- <div style="height: 28px;line-height:28px;">
+                                        <span id="span_LastBus" v-on:click="selectTP(4);"
+                                            style="float: right;color: #57b0ff;cursor: pointer;">&nbsp;末班车&nbsp;</span>
+                                        <span id="span_Route" v-on:click="selectTP(5);"
+                                            style="float: right;color: #57b0ff;cursor: pointer;display: none;">&nbsp;乘车路径&nbsp;</span>
+                                    </div> -->
+
+                                        </div>
+                                    </div>
+
+                                    <div class="ticket" v-if="lang=='en'">
+                                        <div style="height: 28px;line-height:28px;">Price<strong style="color: red;font-size: 12px;">&nbsp;{{ rouData.price }}&nbsp;</strong>￥，time
+                                            consuming<strong style="color: red;font-size: 12px;">&nbsp;{{ rouData.typeData[0].routeData.duration }}&nbsp;</strong>minutes.
+
+                                            <span id="span_LastBus" v-on:click="selectTP(4);" style="float: right;color: #57b0ff;cursor: pointer;">&nbsp;LastBus&nbsp;</span>
+                                            <span id="span_Route" v-on:click="selectTP(5);" style="float: right;color: #57b0ff;cursor: pointer;display: none;">&nbsp;Route&nbsp;</span>
+                                        </div>
+                                        <div style="display: flex;">
+                                            <!-- <div style="height: 28px;line-height:28px;"> <input type="radio" name="rd" />换乘最少</div>
+                                    <div style="height: 28px;line-height:28px;"> <input type="radio" name="rd" />时间最短</div>
+                                    <div style="height: 28px;line-height:28px;"> <input type="radio" name="rd" />避开拥堵</div> -->
+
+                                            <!-- <div style="height: 28px;line-height:28px;">
+                                        <span id="span_LastBus" v-on:click="selectTP(4);"
+                                            style="float: right;color: #57b0ff;cursor: pointer;">&nbsp;末班车&nbsp;</span>
+                                        <span id="span_Route" v-on:click="selectTP(5);"
+                                            style="float: right;color: #57b0ff;cursor: pointer;display: none;">&nbsp;乘车路径&nbsp;</span>
+                                    </div> -->
+
+                                        </div>
+                                    </div>
+
+
+
+                                    <div id="div_LastBus" class="div_LastBus">
+
+                                        <div v-if="lang=='cn'" style="padding-left: 15px;font-size: 14px;">
+                                            出发站最晚搭乘时间：<strong style="color: red;font-size: 18px;">{{rouData.lastBus.lastBusTime}}</strong>
+                                        </div>
+                                        <div v-if="lang=='en'" style="padding-left: 15px;font-size: 14px;">
+                                            Latest boarding time at departure station：<strong style="color: red;font-size: 18px;">{{rouData.lastBus.lastBusTime}}</strong>
+                                        </div>
+
+                                         <!--
+                                        <div class="lb_c">
+                                            <div style="height: 16px;width: 100%;"></div>
+
+                                            <div v-for="(st,i) in rouData.lastBus.betterRoute">
+                                                <div class="lb_c_p">
+                                                    <div class="lb_c_line" :style="{'color':st.lineColor}">
+                                                    
+                                                    </div>
+                                                    <div v-if="lang=='cn'" class="lb_c_linename">{{st.stationName}}
+                                                        <span v-if="i==0">(起点)</span>
+                                                        <span
+                                                            v-if="i==(rouData.lastBus.betterRoute.length-1)">(终点)</span>
+                                                        <span class="lb_c_linename_ex" style="color:black;">
+                                                            {{st.onTime}}
+                                                        </span>
+                                                    </div>
+
+                                                    <div v-if="lang=='en'" class="lb_c_linename">{{st.stationNameEn}}
+                                                        <span class="lb_c_linename_ex">
+                                                            {{st.onTimeEn}}
+                                                        </span>
+                                                    </div>
+                                                </div>
+                                                <div v-if="rouData.lastBus.betterRoute.length!=(i+1)"
+                                                    :style="{'color':st.lineColor,'border-left-color':st.lineColor,'border-right-color':st.lineColor}"
+                                                    class="lb_c_line_line">
+                                                </div>
+                                            </div>
+                                        </div>
+                                                                                                  -->
+
+                                                                                                  <!--2024-9-23 凌金华修改 开始 --> 
+                                                                                                  <br>
+                                                                                                  <div v-if="lang=='cn'" style="padding-left: 15px;font-size: 14px;">
+                                                                                                        末班车推荐换乘路径： <br><br><strong style="color: red;font-size: 18px;">{{rouData.lastBus.Route}}</strong>
+                                                                                                  </div>
+                    
+                                                                                                  <div v-if="lang=='en'" style="padding-left: 15px;font-size: 14px;">
+                                                                                                        Recommended transfer route for the last bus： <br><br><strong style="color: red;font-size: 18px;">{{rouData.lastBus.Route}}</strong>
+                                                                                                  </div>
+                                                                                                  <br>
+                                                                                                  <!--2024-9-23 凌金华修改 结束 -->          
+
+                                        <div v-if="lang=='cn'" style="margin-top: 15px;padding-left: 15px;font-weight: 100;color: gray;">
+                                            <span style="line-height:20px">温馨提示:末班车推荐换乘路径可能与前面查询结果的路径不一致。如果进站的时间已经接近末班车时间，我们推荐您按末班车推荐换乘的路径换乘，以免错过末班车。</span>
+                                        </div>
+                                        <div v-if="lang=='en'" style="margin-top: 15px;padding-left: 15px;font-weight: 100;color: gray;">
+                                            <span style="line-height:20px">Tips:The recommended transfer route of the
+                                                last bus may be inconsistent with
+                                                the
+                                                previous query results. If the arrival time is close to the last bus and
+                                                press
+                                                hard,
+                                                we recommend that you change according to the recommended transfer route
+                                                of the
+                                                last
+                                                bus, so as not to miss the last bus。</span>
+                                        </div>
+
+
+
+
+                                    </div>
+
+
+
+                                    <div id="div_Route">
+                                        <div style="height: 16px;width: 100%;"></div>
+                                        <div v-for="(st,i)  in rouData.typeData[0].routeData.routes">
+
+                                            <div v-on:click="searchStation(st)" class="div_Route_line">
+                                                <div class="route_line_num" :style="{'color':st.lineColor}">
+
+                                                    <!-- {{st.stationShowCode}} -->
+
+
+                                                </div>
+                                                <div v-if="lang=='cn'" class="route_line_txt" style="font-size: 14px;">
+                                                    {{st.stationName}}
+                                                    <span v-if="i==0">(起点)</span>
+                                                    <span v-if="i==(rouData.typeData[0].routeData.routes.length-1)">(终点)</span>
+                                                    <span class="route_line_ext_ex" style="color:black;">
+                                                        {{st.onTime}}
+                                                    </span>
+                                                </div>
+                                                <div v-if="lang=='en'" class="route_line_txt">{{st.stationNameEn}}
+                                                    <span class="route_line_ext_ex" style="color:black;">
+                                                        {{st.onTimeEn}}
+                                                    </span>
+                                                </div>
+                                            </div>
+                                            <div v-if="rouData.typeData[0].routeData.routes.length!=st.orderNum" :style="{'color':st.lineColor,'border-left-color':st.lineColor,'border-right-color':st.lineColor}" class="route_line_p2p"></div>
+                                        </div>
+
+
+
+                                    </div>
+                                </div>
+
+                            </div>
+
+
+                            <!-- 查询结果 begin -->
+
+                            <!-- tab 结束--新 -->
+
+
+                        <!-- 2020-11-25 fangsikai   tab-->
+                        <!-- tab开始 -->
+                        <div class="tabs" id="mainTabs" style="display: none;">
+                            <ul class="tab_header">
+                                <li class="selected"> <span class="icon icon_train"></span><span>线路查询</span> </li>
+                                <li style="display:block;"> <span class="icon icon_station"></span><span>站点查询</span>
+                                </li>
+                            </ul>
+                            <div class="tab_body">
+                                <div class="content selected">
+                                    <form action="debug/get_search_result0.html" name="searchForm0">
+                                        <div class="search_form">
+                                            <div class="field" style="margin-top: 23px">
+                                                <div class="icon_a"></div>
+                                                <div class="drowdownbox">
+                                                    <input type="text" name="startPoint" class="textbox gray" value="请点击选择起始站" id="startPoint" defaultvalue="请点击选择起始站" readonly="readonly">
+                                                    <!--20180207-->
+                                                    <input type="text" id="startId" value="" readonly="readonly" style="display: none;">
+
+
+                                                </div>
+                                            </div>
+                                            <div class="field">
+                                                <div class="icon_b"></div>
+                                                <div class="drowdownbox">
+                                                    <input type="text" name="endPoint" class="textbox gray" value="请点击选择终点站" id="endPoint" defaultvalue="请点击选择终点站" readonly="readonly">
+                                                    <!--20180207-->
+                                                    <input type="text" id="endId" value="" readonly="readonly" style="display: none;">
+                                                </div>
+                                            </div>
+                                            <div class="field" style="width:100%; margin:13px auto 10px auto"> <a href="javascript:void(0)" onclick="searchPathLineVue('startPoint','endPoint');" id="lineSearchBtn" class="btn btn_sumbit" onmousedown="this.blur()"><span>查 询</span></a> </div>
+                                        </div>
+                                    </form>
+                                    <a href="javascript:void(0)" class="btn_transfer" id="btnSwitchStartEndStation"></a>
+                                    <div class="search_tips"> <span class="tips_subject">查询将显示以下信息：</span><br>
+                                        <p><span>服务时间</span> <span>车程时间</span> <span>最佳方案</span> <span>出口导向</span></p>
+                                    </div>
+                                </div>
+                                <div class="content">
+                                    <form action="debug/get_search_result1.html" name="searchForm1">
+                                        <div class="search_form">
+                                            <div class="field" style="margin-top: 46px">
+                                                <label for="station">站点：</label>
+                                                <div class="drowdownbox">
+                                                    <input type="text" name="station" class="textbox gray" value="请点击选择站点" id="station" defaultvalue="请点击选择站点">
+                                                </div>
+                                            </div>
+                                            <div class="field" style="width:100%; margin:20px 0 23px 0"> <a href="javascript:void(0)" onclick="searchEntryAndResourceVue('station');" class="btn btn_sumbit" id="stationSearchBtn1"><span>查 询</span></a>
+                                            </div>
+                                        </div>
+                                    </form>
+                                    <div class="search_tips"> <span class="tips_subject">查询将显示以下信息：</span><br>
+                                        <p><span style="margin:0px 5px">出口导向</span>| <span>站内商铺</span></p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!--tab结束-->
+                        <!--线路查询浮层开始-->
+                        <div class="panel hidden" id="searchResultPanel0">
+                            <div class="panel_header">
+                                <h3 class="panel_title"><b>线路查询信息</b></h3>
+                                <a class="btn_close" href="javascript:void(0)" id="btn_close_searchResultPanel0"></a>
+                            </div>
+                            <div class="panel_body"> </div>
+                        </div>
+                        <!--线路查询浮层结束-->
+                        <!--站点查询浮层开始-->
+                        <div class="panel hidden" id="searchResultPanel1">
+                            <div class="panel_header">
+                                <h3 class="panel_title"><b>站点查询信息</b></h3>
+                                <a class="btn_close" href="javascript:void(0)" id="btn_close_searchResultPanel1"></a>
+                            </div>
+                            <div class="panel_body"> </div>
+                        </div>
+                        <!--站点查询浮层结束-->
+                        <!--图标导航开始-->
+                        <div class="icon_nav_wrap" style="height: 80px;"> <a class="nav_ml" href="javascript:void(0)" onclick="iconNavPanel.goPrev()" onmouseup="this.blur()"></a>
+                                
+
+                            <div class="icon_nav">
+                                                                <div> <a href="https://cs.gzmtr.com" title="" onclick="_addDynClicks(&#34;wburl&#34;, 2032828636, 1001)" rel="noopener noreferrer"><span class="icon icon_transfer "></span></a> <a class="lnk " href="https://cs.gzmtr.com" title="" onclick="_addDynClicks(&#34;wburl&#34;, 2032828636, 1001)" rel="noopener noreferrer">乘客服务</a> </div>
+                                <div> <a href="https://cs.gzmtr.com/index/aqcs.htm" title="" onclick="_addDynClicks(&#34;wburl&#34;, 2032828636, 1002)" rel="noopener noreferrer"><span class="icon "></span></a> <a class="lnk " href="https://cs.gzmtr.com/index/aqcs.htm" title="" onclick="_addDynClicks(&#34;wburl&#34;, 2032828636, 1002)" rel="noopener noreferrer">安全常识</a> </div>
+                                <div> <a href="https://cs.gzmtr.com/index/fwss.htm" title="" onclick="_addDynClicks(&#34;wburl&#34;, 2032828636, 1003)" rel="noopener noreferrer"><span class="icon icon_service "></span></a> <a class="lnk " href="https://cs.gzmtr.com/index/fwss.htm" title="" onclick="_addDynClicks(&#34;wburl&#34;, 2032828636, 1003)" rel="noopener noreferrer">服务设施</a> </div>
+                                <div> <a href="https://cs.gzmtr.com/index/pwzy.htm" title="" onclick="_addDynClicks(&#34;wburl&#34;, 2032828636, 1004)" rel="noopener noreferrer"><span class="icon icon_ticket "></span></a> <a class="lnk configlink_ticket" href="https://cs.gzmtr.com/index/pwzy.htm" title="" onclick="_addDynClicks(&#34;wburl&#34;, 2032828636, 1004)" rel="noopener noreferrer">票务指引</a> </div>
+                            </div>
+                            <a class="nav_mr" href="javascript:void(0)" onclick="iconNavPanel.goNext()" onmouseup="this.blur()"></a>
+                        </div>
+                        <!--图标导航结束-->
+                    </div>
+                    <div class="section_footer"></div>
+                </div>
+                <br>
+                <div class="section secfaceS clearfix" style="margin-top:130px; *margin-top:154px">
+                    <div class="section_body">
+                            <div class="pic_list_wrap topic">
+            <a href="gywm/dyhyw/wykfyjy.htm" onclick="_addDynClicks(&#34;wbimage&#34;, 2032828636, 1003)" target="_blank"><img src="images/sidenav_pic1.jpg" alt=""></a>
+        <a href="gywm/dyhyw/dtfszy.htm" onclick="_addDynClicks(&#34;wbimage&#34;, 2032828636, 1004)" target="_blank"><img src="images/sidenav_pic2.jpg" alt=""></a>
+        <a href="https://biz.gzmtr.com/" onclick="_addDynClicks(&#34;wbimage&#34;, 2032828636, 1005)" target="_blank"><img src="images/sidenav_pic3.jpg" alt=""></a>
+        <a href="https://www.gdzwfw.gov.cn/portal/v2/branch-hall?a=190478645" onclick="_addDynClicks(&#34;wbimage&#34;, 2032828636, 1006)" target="_blank"><img src="images/sidenav_pic4.jpg" alt=""></a>
+</div>
+                    </div>
+                </div>
+            </div>
+            <div class="column626 mt15">
+                
+
+<script language="javascript" src="/system/resource/js/centerCutImg.js"></script><script language="javascript" src="/system/resource/js/ajax.js"></script><div class="section secfaceB">
+    <div class="section_header">
+        <h3 class="section_title"><b>公司新闻</b></h3>
+        <a class="section_more" href="gywm/xwzx/gsxw.htm">更多</a>
+    </div>
+    <div class="section_body" style="padding:15px 15px">
+        <div class="b_l_img clearfix">
+                    <a href="info/1041/10153.htm" title="12月20日“广马”开跑，广州地铁部分线路站点首班车提早至5:0..." target="_blank" rel="noopener noreferrer">
+                        <img src="/virtual_attach_file.vsb?afc=5o7-CDoz9bnmlbUQ8LPnmU8Mmnknm9qaLlVfLNCsozNPMzv0gihFp2hmCIa0MSyiMShkUYyDUN7PnllsolCPLNnRUmvbMzfkM4NYUzrkLRnFMzCiMRlsUzrFLm7soz-Jqjfjo4OeoD6Ep5nYgDTJQty0gzL0gzLJqdpnx&oid=2032828636&e=.jpg" alt="">
+                    </a>
+        </div>
+        <ul class="news_list" id="newstop5">
+                <li><a target="_blank" rel="noopener noreferrer" href="info/1041/10153.htm" title="12月20日“广马”开跑，广州地铁部分线路站点首班车提早至5:0...">
+                        12月20日“广马”开跑，广州地铁部分线路站点首班车提早至5:0...<span class="new" pubtime="2026-12-18"></span></a>
+                </li>
+                <li><a target="_blank" rel="noopener noreferrer" href="info/1041/10163.htm" title="开通在即，媒体抢鲜试乘广州地铁两条新线">
+                        开通在即，媒体抢鲜试乘广州地铁两条新线<span class="new" pubtime="2026-12-18"></span></a>
+                </li>
+                <li><a target="_blank" rel="noopener noreferrer" href="info/1041/10143.htm" title="广州地铁十二号线中段成功取得全自动GoA4级信号安全认证">
+                        广州地铁十二号线中段成功取得全自动GoA4级信号安全认证<span class="new" pubtime="2026-12-18"></span></a>
+                </li>
+                <li><a target="_blank" rel="noopener noreferrer" href="info/1041/10133.htm" title="广州地铁在建线路进度更新 八号线北延段支线首个区间隧道双向...">
+                        广州地铁在建线路进度更新 八号线北延段支线首个区间隧道双向...<span class="new" pubtime="2026-12-18"></span></a>
+                </li>
+                <li><a target="_blank" rel="noopener noreferrer" href="info/1041/10123.htm" title="马来西亚东海岸铁路首段工程12月12日开通运营 广州地铁提供西...">
+                        马来西亚东海岸铁路首段工程12月12日开通运营 广州地铁提供西...<span class="new" pubtime="2026-12-18"></span></a>
+                </li>
+                <li><a target="_blank" rel="noopener noreferrer" href="info/1041/10113.htm" title="广州地铁扩大服务试点  黄村站过街码12月11日上线">
+                        广州地铁扩大服务试点  黄村站过街码12月11日上线<span class="new" pubtime="2026-12-18"></span></a>
+                </li>
+                <li><a target="_blank" rel="noopener noreferrer" href="info/1041/10103.htm" title="法国夫妇专程返穗致谢广州地铁：背包失而复得，温暖铭记于心">
+                        法国夫妇专程返穗致谢广州地铁：背包失而复得，温暖铭记于心<span class="new" pubtime="2026-12-18"></span></a>
+                </li>
+                <li><a target="_blank" rel="noopener noreferrer" href="info/1041/10093.htm" title="探营十三号线二期西段，“新五羊”特色站首次亮相">
+                        探营十三号线二期西段，“新五羊”特色站首次亮相<span class="new" pubtime="2026-12-18"></span></a>
+                </li>
+                <li><a target="_blank" rel="noopener noreferrer" href="info/1041/10083.htm" title="21分钟物归原主！广州地铁为外籍乘客寻回大额现金和护照">
+                        21分钟物归原主！广州地铁为外籍乘客寻回大额现金和护照<span class="new" pubtime="2026-12-18"></span></a>
+                </li>
+                <li><a target="_blank" rel="noopener noreferrer" href="info/1041/10073.htm" title="芳白城际铁路夏白区间右线盾构隧道顺利贯通">
+                        芳白城际铁路夏白区间右线盾构隧道顺利贯通<span pubtime="2026-12-15"></span></a>
+                </li>
+                <li><a target="_blank" rel="noopener noreferrer" href="info/1041/10033.htm" title="广州地铁增运力保障国际灯光节，APM线部分站点晚间将“飞站”">
+                        广州地铁增运力保障国际灯光节，APM线部分站点晚间将“飞站”<span pubtime="2026-12-02"></span></a>
+                </li>
+                <li><a target="_blank" rel="noopener noreferrer" href="info/1041/10023.htm" title="广州地铁十八号线荣获国家优质工程金奖">
+                        广州地铁十八号线荣获国家优质工程金奖<span pubtime="2026-12-02"></span></a>
+                </li>
+                <li><a target="_blank" rel="noopener noreferrer" href="info/1041/7013.htm" title="第五届“清风侠·护苗”漫画展揭幕  百幅优秀作品亮相赤岗塔站...">
+                        第五届“清风侠·护苗”漫画展揭幕  百幅优秀作品亮相赤岗塔站...<span pubtime="2026-11-30"></span></a>
+                </li>
+                <li><a target="_blank" rel="noopener noreferrer" href="info/1041/7003.htm" title="阿尔茨海默症老人走失，广州地铁两站接力平安寻回">
+                        阿尔茨海默症老人走失，广州地铁两站接力平安寻回<span pubtime="2026-11-30"></span></a>
+                </li>
+        </ul>
+    </div>
+</div><script>_showDynClickBatch(['dynclicks_u8_10153','dynclicks_u8_10163','dynclicks_u8_10143','dynclicks_u8_10133','dynclicks_u8_10123','dynclicks_u8_10113','dynclicks_u8_10103','dynclicks_u8_10093','dynclicks_u8_10083','dynclicks_u8_10073','dynclicks_u8_10033','dynclicks_u8_10023','dynclicks_u8_7013','dynclicks_u8_7003'],[10153,10163,10143,10133,10123,10113,10103,10093,10083,10073,10033,10023,7013,7003],"wbnews", 2032828636)</script>
+
+                
+            </div>
+        </div>
+        <!-- 内容区结束 -->
+    </div>
+    <!-- wrap -->
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <!-- 页脚开始 -->
+    <div class="mt10 footer">
+        <div class="footer_sp">
+            <div class="footer_inner">
+                
+                
+               <div class="footer_nav" style="width:1002px;">
+                    <ul><a class="nav_dir configlink_ckfyindex" href="https://cs.gzmtr.com" title="" onclick="_addDynClicks(&#34;wburl&#34;, 2032828636, 118697)" target="_blank"><b>乘客服务</b></a>
+<li><a href="https://cs.gzmtr.com:443/index.htm" title="" onclick="_addDynClicks(&#34;wburl&#34;, 2032828636, 118698)" target="_blank">线路查询</a></li>
+<li><a href="https://cs.gzmtr.com:443/index/pwzy.htm" title="" onclick="_addDynClicks(&#34;wburl&#34;, 2032828636, 118699)" target="_blank">票务指引</a></li>
+<li><a href="https://cs.gzmtr.com/index/aqcs.htm" title="" onclick="_addDynClicks(&#34;wburl&#34;, 2032828636, 118700)" target="_blank">安全知识</a></li>
+<li><a href="https://cs.gzmtr.com:443/index/lcjs.htm" title="" onclick="_addDynClicks(&#34;wburl&#34;, 2032828636, 118701)" target="_blank">列车介绍</a></li>
+
+</ul>
+                    <ul><a class="nav_dir" href="gywm/xwzx.htm" title="" onclick="_addDynClicks(&#34;wburl&#34;, 2032828636, 118695)" target="_blank"><b>新闻中心</b></a>
+<li><a href="gywm/xwzx/gsxw.htm" title="" onclick="_addDynClicks(&#34;wburl&#34;, 2032828636, 118702)" target="_blank">公司新闻</a></li>
+
+</ul>
+                    <ul><a class="nav_dir" href="gywm/gggk/gsjs.htm" title="" onclick="_addDynClicks(&#34;wburl&#34;, 2032828636, 118696)" target="_blank"><b>公司概况</b></a>
+<li><a href="gywm/gggk/gsjs.htm" title="" onclick="_addDynClicks(&#34;wburl&#34;, 2032828636, 118703)" target="_blank">公司简介</a></li>
+<li><a href="gywm/gggk/qypp.htm" title="" onclick="_addDynClicks(&#34;wburl&#34;, 2032828636, 118704)" target="_blank">企业品牌</a></li>
+<li><a href="gywm/gggk/shzr.htm" title="" onclick="_addDynClicks(&#34;wburl&#34;, 2032828636, 118705)" target="_blank">社会责任</a></li>
+<li><a href="gywm/gggk/xxgs.htm" title="" onclick="_addDynClicks(&#34;wburl&#34;, 2032828636, 118706)" target="_blank">信息公示</a></li>
+
+</ul>
+                    <ul><a class="nav_dir" href="gywm/dyhyw/wykfyjy.htm" title="" onclick="_addDynClicks(&#34;wburl&#34;, 2032828636, 118707)" target="_blank"><b>多元化业务</b></a>
+<li><a href="gywm/dyhyw/wykfyjy.htm" title="" onclick="_addDynClicks(&#34;wburl&#34;, 2032828636, 118708)" target="_blank">物业开发与经营</a></li>
+<li><a href="gywm/dyhyw/dtfszy.htm" title="" onclick="_addDynClicks(&#34;wburl&#34;, 2032828636, 118709)" target="_blank">地铁附属资源</a></li>
+<li><a href="gywm/dyhyw/dtsyjy.htm" title="" onclick="_addDynClicks(&#34;wburl&#34;, 2032828636, 118710)" target="_blank">地铁商业经营</a></li>
+
+</ul>
+                    <ul><a class="nav_dir" href="appcs.jsp?urltype=tree.TreeTempUrl&amp;wbtreeid=1201" title="" onclick="_addDynClicks(&#34;wburl&#34;, 2032828636, 118711)" target="_blank"><b>业务办理</b></a>
+<li><a href="https://gzmetro.zhiye.com/" title="" onclick="_addDynClicks(&#34;wburl&#34;, 2032828636, 118712)" target="_blank">人才招聘</a></li>
+<li><a href="https://bid.gzmtr.com/" title="" onclick="_addDynClicks(&#34;wburl&#34;, 2032828636, 118713)" target="_blank">招标投标</a></li>
+<li><a href="https://biz.gzmtr.com/" title="" onclick="_addDynClicks(&#34;wburl&#34;, 2032828636, 118714)" target="_blank">商业租赁</a></li>
+<li><a href="https://www.gzmtr.com/dtssbhbgs/" title="" onclick="_addDynClicks(&#34;wburl&#34;, 2032828636, 118715)" target="_blank">地铁设施保护办公室</a></li>
+<li><a href="https://www.gzmtr.com/wsjb/" title="" onclick="_addDynClicks(&#34;wburl&#34;, 2032828636, 118716)" target="_blank">纪委网上举报</a></li>
+
+</ul>
+
+                    <ul>
+                       
+                    </ul>
+
+                </div>
+                
+                
+            </div>
+        </div>
+    </div>
+    <!-- 页脚结束 -->
+    
+
+
+<div id="config_friendlink"><!-- footer start -->
+<div class="footer_bottom" style="background-color:#D7D7D7;height:45px;">
+        <div class="center" style="width: 1002px;background-color:#D7D7D7;">
+                       <div align="center" class="footer_links"><!-- 版权内容请在本组件"内容配置-版权"处填写 -->
+<p>Copyright @ 2007 www.gzmtr.com.All Rights Reserved&nbsp; <a class="icp" href="http://beian.miit.gov.cn/">粤ICP备 16116973号</a>&nbsp;<a class="gongan" href="https://www.beian.gov.cn/portal/registerSystemInfo?recordcode=44010502001167"><img id="gongan_img" src="images/police.png" style="width:20px;height:20px;margin-left: 5px;margin-top: 12px;vertical-align: bottom;" />粤公网安备 44010502001167号</a></p></div>
+                </div>
+</div>
+    
+
+</div>
+
+
+
+<!--站点选择器开始-->
+    <div style="display: none;">
+    <div class="selector hidden" id="selector">
+        <div class="selector_header clearfix">
+            <h4 class="selector_title"><b>请选择线路：</b></h4>
+            <a class="btn_close" href="javascript:void(0)" id="btn_close_selector"></a>
+        </div>
+        <div class="selector_body" id="lineAndStation"> <span style="margin-left:10px;margin-bottom:5px;">正在载入线路及站点信息...</span><img src="static/picture/loadingmin.gif"> </div>
+
+    </div>
+</div>
+    <div class="mask " id="mask" style="height: 1500px;display: none;"></div>
+    <!--站点选择器结束-->
+    <div id="stationLineId"></div>
+    
+    
+
+
+
+<script type="text/javascript" src="static/js/gmdri-common.js"></script>
+<script type="text/javascript" src="static/js/mtr_sea.js"></script>
+<script type="text/javascript" src="static/js/mtr_seajsconfig.js"></script>
+
+
+
+<script type="text/javascript">
+function selectTP_new(tp) {
+   switch (tp) {
+          case 1:
+              window.scrollTo(0, 300);
+              document.getElementById("mask").style.display = "block";
+              document.getElementById("div_onetop").style.display = "block";
+              break;
+          case 2:
+              document.getElementById("mask").style.display = "block";
+              document.getElementById("div_onetop").style.display = "block";
+              break;
+          default:
+              document.getElementById("mask").style.display = "none";
+              document.getElementById("div_onetop").style.display = "none";
+              break;
+      }
+
+  }
+        
+</script></body></html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

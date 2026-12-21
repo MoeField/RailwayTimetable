@@ -1,0 +1,217 @@
+[
+  {
+    "id": "ic:suishen",
+    "name": "穗深城际",
+    "short": "穗深城际",
+    "color": "#d62828",
+    "service_class": "bus_intercity",
+    "dedicated": true,
+    "stations": [
+      "竹料",
+      "钟落潭东",
+      "九佛",
+      "佛塱",
+      "新龙",
+      "镇龙",
+      "永宁北",
+      "永宁南",
+      "新塘南",
+      "中堂",
+      "望牛墩",
+      "东莞西",
+      "洪梅",
+      "东莞港",
+      "厚街",
+      "虎门北",
+      "虎门东",
+      "长安西",
+      "长安",
+      "沙井西",
+      "福海西",
+      "深圳机场北",
+      "深圳机场"
+    ]
+  },
+  {
+    "id": "ic:guihui",
+    "name": "广惠城际",
+    "short": "广惠城际",
+    "color": "#c2185b",
+    "service_class": "bus_intercity",
+    "dedicated": true,
+    "stations": [
+      "番禺",
+      "广州长隆",
+      "东环",
+      "官桥北",
+      "广州莲花山",
+      "麻涌",
+      "东莞西",
+      "道滘",
+      "西平西",
+      "东城南",
+      "寮步",
+      "松山湖北",
+      "大朗镇",
+      "常平南",
+      "常平东",
+      "樟木头东",
+      "银瓶",
+      "沥林北",
+      "陈江南",
+      "惠环",
+      "龙丰",
+      "西湖东",
+      "云山",
+      "小金口",
+      "惠州北"
+    ]
+  },
+  {
+    "id": "ic:guangzhao",
+    "name": "广肇城际",
+    "short": "广肇城际",
+    "color": "#e76f51",
+    "service_class": "bus_intercity",
+    "dedicated": true,
+    "stations": [
+      "番禺",
+      "陈村",
+      "北滘西",
+      "顺德北",
+      "张槎",
+      "佛山西",
+      "狮山",
+      "狮山北",
+      "三水北",
+      "云东海",
+      "大旺",
+      "四会",
+      "鼎湖东",
+      "鼎湖山",
+      "端州",
+      "肇庆"
+    ]
+  },
+  {
+    "id": "ic:guangqing",
+    "name": "广清城际",
+    "short": "广清城际",
+    "color": "#6a994e",
+    "service_class": "bus_intercity",
+    "dedicated": true,
+    "stations": [
+      "广州白云",
+      "白云湖",
+      "江高",
+      "神山",
+      "花都",
+      "乐同",
+      "狮岭",
+      "银盏",
+      "龙塘镇",
+      "清城",
+      "燕湖",
+      "洲心",
+      "飞霞"
+    ]
+  },
+  {
+    "id": "ic:donghuan",
+    "name": "广州东环城际",
+    "short": "广州东环",
+    "color": "#2a9d8f",
+    "service_class": "bus_intercity",
+    "dedicated": true,
+    "stations": [
+      "花都",
+      "花城街",
+      "花山镇",
+      "白云机场北",
+      "白云机场东",
+      "竹料",
+      "帽峰山",
+      "大源",
+      "龙洞",
+      "岑村",
+      "科韵路",
+      "琶洲",
+      "广州大学城",
+      "大石东",
+      "番禺"
+    ]
+  },
+  {
+    "id": "ic:palian",
+    "name": "琶莲城际",
+    "short": "琶莲城际",
+    "color": "#7b2cbf",
+    "service_class": "bus_intercity",
+    "dedicated": true,
+    "stations": [
+      "琶洲",
+      "深井",
+      "化龙南",
+      "广州莲花山"
+    ]
+  },
+  {
+    "id": "ic:guangshen",
+    "name": "广深铁路（C字头）",
+    "short": "广深铁路",
+    "color": "#1f5fbf",
+    "service_class": "ticket_12306",
+    "dedicated": true,
+    "stations": [
+      "广州北",
+      "广州白云",
+      "广州",
+      "广州东",
+      "广州新塘",
+      "东莞",
+      "常平",
+      "樟木头",
+      "平湖",
+      "深圳"
+    ]
+  },
+  {
+    "id": "ic:guangshengg",
+    "name": "广深港高铁（C字头）",
+    "short": "广深港高铁",
+    "color": "#c1121f",
+    "service_class": "ticket_12306",
+    "dedicated": false,
+    "stations": [
+      "广州南",
+      "南沙北",
+      "虎门",
+      "光明城",
+      "深圳北"
+    ]
+  },
+  {
+    "id": "ic:ganshen",
+    "name": "赣深高铁（C字头）",
+    "short": "赣深高铁",
+    "color": "#6a4c93",
+    "service_class": "ticket_12306",
+    "dedicated": false,
+    "stations": [
+      "东莞南",
+      "深圳北"
+    ]
+  },
+  {
+    "id": "ic:xiashen",
+    "name": "厦深铁路（C字头）",
+    "short": "厦深铁路",
+    "color": "#2d6a4f",
+    "service_class": "ticket_12306",
+    "dedicated": false,
+    "stations": [
+      "深圳北",
+      "深圳坪山"
+    ]
+  }
+]

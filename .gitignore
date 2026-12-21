@@ -1,0 +1,16 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+# Local caches / research copies / generated browser tooling
+.cache/
+.tmp/
+.tools/
+research/vendor/

@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta charset="UTF-8">
+    <title>深圳地铁</title>
+    <meta name="keywords" content="深圳地铁">
+    <meta name="description" content="深圳地铁">
+    <meta name="renderer" content="webkit">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <!--<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">-->
+    <link rel="stylesheet" href="/styles/index/css/all.css">
+    <script type="text/javascript" src="/styles/index/js/jquery-1.11.3.min.js"></script>
+    <script type="text/javascript" src="/styles/index/js/base.js"></script>
+    <script type="text/javascript" src="/styles/index/js/metroStationsList.js"></script>
+    <script type="text/javascript" src="/styles/index/js/metroStationsSearch.js"></script>
+</head>
+<body>
+<div class="header clearfix">
+    <div class="inner clearfix">
+        <a href="/"><img src="https://www.szmc.net/home/a/C1598273781995S.png" alt="logo"></a>
+        <div class="header_search clearfix">
+            <input type="text" placeholder="请输入关键字">
+            <button><img src="/styles/index/images/icon_search.png" alt=""></button>
+        </div>
+        <div class="header_nav clearfix">
+            
+            <a href="http://www.szmc.net/jituagaikuang/">关于深铁</a>            
+            
+            <a href="https://www.szmc.net/rl">人力资源</a>            
+            
+            <a href="http://www.szmc.net/jituagaikuang/jituanjianjie/lianxiwomen/">联系我们</a>            
+            
+            <a href="https://www.szmc.net/szmc_en">English</a>            
+            
+        </div>
+    </div>
+</div>
+<div class="nav nav_9 nav0 pr">
+    <div class="inner clearfix">
+        <a class="on" href="/">首页</a>
+        
+        <a href="/shentieyunying/">深铁运营</a>
+        
+        <a href="/shentiejianshe/">深铁建设</a>
+        
+        <a href="/stt/">深铁投</a>
+        
+        <a href="/shentiezhiye/">深铁置业</a>
+        
+        <a href="/shentieshangye/">深铁商业</a>
+        
+        <a href="/zhaobiaozhaoshang/">招标招商</a>
+        
+        <a href="/shentiejianshe/ditiebaohu/gzszwfw/">广东省政务服务网</a>
+        <a href="javascript:;" class="more">更多<img src="/styles/index/images/53.png"/></a>
+    </div>
+    <div class="more_nav">
+    	<div class="more_nav_box clearfix">
+    		<div class="kailong"></div>
+    		<div class="f-r">
+                        <a href="/shentiejiudian/">深铁酒店</a>
+		        <a href="/szy/">市政院</a>
+		        <a href="/stgj/">深铁国际</a>
+		        <a href="/shentiewuye/">深铁城服</a>
+		        <a href="/stzx/">深铁咨询</a>
+		        <a href="/yyglbgs/">运营管理办公室</a>
+		        <a href="/home/dtyigonglian/">地铁义工联</a>
+    		</div>
+    	</div>
+    </div>
+</div>
+<div class="banner">
+    <ul class="banner-img">
+        
+        <li>
+            <a>
+                <img src="https://www.szmc.net/home/banner/a/A91066_1622702509576.jpg">
+            </a>
+        </li>
+        
+    </ul>
+    <ul class="banner-circle"></ul>
+</div>
+<div class="news_content inner">
+    <ul class="news_ul clearfix">
+        <li>
+            <div class="title">
+                <h3>线路、票价查询</h3>
+                <a href="/map/">
+                	<img style="margin-top: -3px;" src="/styles/index/images/rightjt.png" width="18" />
+                </a>
+            </div>
+            <div class="Platform Ride Platform2 pr">
+                <ul>
+                    <li>
+                        <h5>起点站</h5>
+                        <div class="iptli">
+                            <div class="item">
+                                <i class="starStation-right"></i>
+                                <input type="text" class="starStation" placeholder="请输入或选择">
+                                <!-- 线路查询的下拉框样式 -->
+                                <div class="routeQuery starStation-allLine"></div>
+                                <!-- 线路查询的下拉框样式 end-->
+								<!-- 票价查询的下拉框样式 -->
+                                <div class="fareQuery starStation-search"></div>
+                                <!-- 票价查询的下拉框样式 end-->
+                            </div>
+                        </div>
+                        <h6 class="two-way"><img src="/styles/index/images/icon_change.png" alt=""></h6>
+                    </li>
+                    <li>
+                        <h5>终点站</h5>
+                        <div class="iptli">
+                            <div class="item">
+                                <i class="endStation-right"></i>
+                                <input type="text" class="endStation" placeholder="请输入或选择">
+                                <!-- 线路查询的下拉框样式 -->
+                                <div class="routeQuery endStation-allLine"></div>
+                                <!-- 线路查询的下拉框样式 end-->
+				<!-- 票价查询的下拉框样式 -->
+                                <div class="fareQuery endStation-search"></div>
+                                <!-- 票价查询的下拉框样式 end-->
+                            </div>
+                            <div class="item">
+                                <i></i>
+                            </div>
+                        </div>
+                    </li>
+                </ul>
+                <button class="search_station-jump">线路查询</button>
+                <!-- 站点查询 -->
+                <ul class="zdcx_wrap">                    
+                    <li>
+                        <h5>站点查询</h5>
+                        <div class="iptli">
+                            <div class="item">
+                                <i class="zdcx-right"></i>
+                                <input type="text" class="zdcxInput" placeholder="请输入或选择">
+                                <!-- 线路查询的下拉框样式 -->
+                                <div class="routeQuery zdcxInput-allLine"></div>
+                                <!-- 线路查询的下拉框样式 end-->
+				<!-- 票价查询的下拉框样式 -->
+                                <div class="fareQuery zdcxInput-search"></div>
+                                <!-- 票价查询的下拉框样式 end-->
+                            </div>
+                        </div>
+                    </li>
+                </ul>
+                <button class="search_zd-btn">站点查询</button>
+                <!-- 线路详情 -->
+                <div class="line-details"></div>
+                <!-- 线路详情 end-->
+            </div>
+        </li>
+        <li>
+            <div class="title">
+                <h3>新闻中心</h3>
+                <a href="/home/xinwenzhongxin/gongsixinwen/">更多</a>
+            </div>
+            <div class="news_img" id="OneImg"><img src="" /></div>
+            <div class="news_list">
+                
+                <a href="/home/xinwenzhongxin/gongsixinwen/202612/106449.html" title="地铁14号线摘得鲁班奖 成为深圳第二个“鲁班＋詹天佑”双料线路 " target="_blank">
+                    <h3>地铁14号线摘得鲁班奖 成为深圳第二个“鲁班＋詹天佑”双料线路 </h3>
+                    <button><img src="/styles/index/images/icon_right.png" alt=""></button>
+                </a>
+                
+                <a href="/home/xinwenzhongxin/gongsixinwen/202609/106230.html" title="深圳地铁客运量、进站量首次跃居全国第一" target="_blank">
+                    <h3>深圳地铁客运量、进站量首次跃居全国第一</h3>
+                    <button><img src="/styles/index/images/icon_right.png" alt=""></button>
+                </a>
+                
+                <a href="/home/xinwenzhongxin/gongsixinwen/202609/106228.html" title="深圳地铁实现国际银行卡拍卡过闸全面覆盖" target="_blank">
+                    <h3>深圳地铁实现国际银行卡拍卡过闸全面覆盖</h3>
+                    <button><img src="/styles/index/images/icon_right.png" alt=""></button>
+                </a>
+                
+                <a href="/home/xinwenzhongxin/gongsixinwen/202609/106224.html" title="1148.62万人次！深圳地铁工作日客流再创新高，首次连续三个工作日超1100万人次！" target="_blank">
+                    <h3>1148.62万人次！深圳地铁工作日客流再创新高，首次连续三个工作日超1100万人次！</h3>
+                    <button><img src="/styles/index/images/icon_right.png" alt=""></button>
+                </a>
+                
+                <a href="/home/xinwenzhongxin/gongsixinwen/202606/105961.html" title="13号线二期北延段通车！光明进入45分钟通勤圈" target="_blank">
+                    <h3>13号线二期北延段通车！光明进入45分钟通勤圈</h3>
+                    <button><img src="/styles/index/images/icon_right.png" alt=""></button>
+                </a>
+                
+                <a href="/home/xinwenzhongxin/gongsixinwen/202606/105923.html" title="深圳地铁联合华为发布全球首个车地 Wi-Fi 7 轨交创新成果并启动全球智慧城轨样板点建设" target="_blank">
+                    <h3>深圳地铁联合华为发布全球首个车地 Wi-Fi 7 轨交创新成果并启动全球智慧城轨样板点建设</h3>
+                    <button><img src="/styles/index/images/icon_right.png" alt=""></button>
+                </a>
+                
+                <div id="sz_OneImg" class="hide"><p style="margin: 7px 0;font-family: Calibri;font-size: 16px;text-wrap-mode: wrap;text-indent: 43px;line-height: 37px"><span style="font-family: 仿宋_GB2312;font-size: 21px"></span></p><p style="margin: 7px 0;font-family: Calibri;font-size: 16px;text-wrap-mode: wrap;text-indent: 43px;line-height: 37px"><span style="font-family: 仿宋_GB2312;font-size: 21px">12 月9日</span><span style="font-family: 仿宋_GB2312;font-size: 21px">下午</span><span style="font-family: 仿宋_GB2312;font-size: 21px"><span style="font-family:仿宋_GB2312">，</span><span style="font-family:仿宋_GB2312">2024—2026年度中国建设工程鲁班奖（国家优质工程）在北京颁发，深圳地铁14号线榜上有名。此前，这条线路已将中国土木工程领域科技创新最高荣誉 —— 第二十一届詹天佑奖收入囊中。两项国家级大奖叠加，14号线成为继</span></span><span style="font-family: 仿宋_GB2312;font-size: 21px">地铁</span><span style="font-family: 仿宋_GB2312;font-size: 21px">11号线之后，深圳地铁第</span><span style="font-family: 仿宋_GB2312;font-size: 21px">二</span><span style="font-family: 仿宋_GB2312;font-size: 21px"><span style="font-family:仿宋_GB2312">个鲁班奖、詹天佑奖</span><span style="font-family:仿宋_GB2312">“双料冠军”</span></span><span style="font-family: 仿宋_GB2312;font-size: 21px">线路</span><span style="font-family: 仿宋_GB2312;font-size: 21px">。</span><br/></p><p style="margin: 7px 0;font-family: Calibri;font-size: 16px;text-wrap-mode: wrap;text-indent: 43px;line-height: 37px"><span style="font-family: 仿宋_GB2312;font-size: 21px"><span style="font-family:仿宋_GB2312">荣誉是刻度，工程是年轮。从深圳北站到车公庙，再到岗厦北、黄木岗、大运，一座座枢纽标注着深圳轨道交通的进阶之路，也记录下这座城市从</span><span style="font-family:仿宋_GB2312">“把枢纽建起来”到“让枢纽长进城市肌理”的深层变迁。</span></span></p><p style="text-align:center"><img src="/SMARTC/upload/image/20261210/1796888760242066564.jpg" title="1796888760242066564.jpg" alt="大运枢纽航拍.jpg"/></p><p style="margin: 7px 0;font-family: Calibri;font-size: 16px;text-wrap-mode: wrap;text-indent: 43px;line-height: 37px"><span style="font-family: 仿宋_GB2312;font-size: 21px"><span style="font-family:仿宋_GB2312"></span></span><br/></p><p style="margin: 7px 0;font-family: Calibri;font-size: 16px;text-wrap-mode: wrap;text-indent: 43px;line-height: 37px"><span style="font-family: 楷体, 楷体_GB2312, SimKai;"><strong><span style="font-size: 21px;">一条 50 公里的“东进”动脉</span></strong></span></p><p style="margin: 7px 0;font-family: Calibri;font-size: 16px;text-wrap-mode: wrap;text-indent: 43px;line-height: 37px"><span style="font-family: 仿宋_GB2312;font-size: 21px">2018年1月开工，2022年10月28日全线开通运营</span><span style="font-family: 仿宋_GB2312;font-size: 21px">，</span><span style="font-family: 仿宋_GB2312;font-size: 21px">14号线全长50.34公里，设18座车站，其中13座为换乘站，途经福田、罗湖、龙岗、坪山四区，串联岗厦北、黄木岗、大运三大枢纽。</span></p><p style="margin: 7px 0;font-family: Calibri;font-size: 16px;text-wrap-mode: wrap;text-indent: 43px;line-height: 37px"><span style="font-family: 仿宋_GB2312;font-size: 21px"><span style="font-family:仿宋_GB2312">龙岗、坪山产业基础扎实、人口持续流入，却长期受制于与福田中心区的通勤距离。伴随东进战略推进，</span><span style="font-family:仿宋_GB2312">14号线被定位为东部首条地铁快线，目标直指“把坪山到福田压缩到 40分钟”。开通后这一目标如期兑现，龙岗、坪山进入中心区“一小时通行圈”，东西之间的交通壁垒被真正打开。</span></span></p><p style="margin: 7px 0;font-family: Calibri;font-size: 16px;text-wrap-mode: wrap;text-indent: 43px;line-height: 37px"><span style="font-family: 仿宋_GB2312;font-size: 21px"><span style="font-family:仿宋_GB2312">速度之外，还有</span><span style="font-family:仿宋_GB2312">“智商”。14号线按最高等级GoA4全自动运行系统标准设计建设，是国内一次性开通线路最长、自动化等级最高的全自动运行线路；列车为8节编组A型车、最高时速120公里；建立城轨一体化云平台，行车、环境、电力调度由此上“云”</span></span><span style="font-family: 仿宋_GB2312;font-size: 21px">；</span><span style="font-family: 仿宋_GB2312;font-size: 21px">实现智能运维</span><span style="font-family: 仿宋_GB2312;font-size: 21px">，</span><span style="font-family: 仿宋_GB2312;font-size: 21px">打造智慧枢纽系统，实现国际一流水准智能环控。<br/><img src="/SMARTC/upload/image/20261210/1796888802155050224.jpg" title="1796888802155050224.jpg" alt="e95ce5a9ceed0d7a357b16f1b6879d75.jpg"/></span></p><p style="margin: 7px 0;font-family: Calibri;font-size: 16px;text-wrap-mode: wrap;text-indent: 43px;line-height: 37px"><span style="font-family: 楷体, 楷体_GB2312, SimKai;"><strong><span style="font-size: 21px;">硬核技术撑起的 “国家优质”</span></strong></span></p><p style="margin: 7px 0;font-family: Calibri;font-size: 16px;text-wrap-mode: wrap;text-indent: 43px;line-height: 37px"><span style="font-family: 仿宋_GB2312;font-size: 21px"><span style="font-family:仿宋_GB2312">鲁班奖看工程质量，詹天佑奖看科技创新，</span><span style="font-family:仿宋_GB2312">14号线的底气来自一系列“第一”</span></span><span style="font-family: 仿宋_GB2312;font-size: 21px">和</span><span style="font-family: 仿宋_GB2312;font-size: 21px">“领先”。</span></p><p style="margin: 7px 0;font-family: Calibri;font-size: 16px;text-wrap-mode: wrap;text-indent: 43px;line-height: 37px"><span style="font-family: 仿宋_GB2312;font-size: 21px"><span style="font-family:仿宋_GB2312">国内首创轨道交通快线装配式混凝土轨道板成套技术，全线约</span><span style="font-family:仿宋_GB2312">2.3万块轨道板厂内预制，数字化管理中心实时监控张拉、养护、检测数据，较传统“台座法”生产效率提高</span></span><span style="font-family: 仿宋_GB2312;font-size: 21px">2</span><span style="font-family: 仿宋_GB2312;font-size: 21px">0%、节约人工约50%，破解了设计标准不统一、轨道结构匹配差、病害多、维护难等行业难题。首创新一代盾构渣土高效资源化利用智能化装备系统，以六约北站为例，渣土处理能力由1200方提升至1400方，设备占地由800 平方米缩减至 470 平方米，减少外运量90% 以上，摘得2021年度国际隧协“超越工程奖”。研制并应用全国首台中心螺机式EPB/TBM 双模盾构，软土、上软下硬、长距离超硬岩“一机通吃”，工效提高约30%；同时开创近运营地铁隧道结构与地下空间开发成套技术，攻克运营隧道变形控制难题，总体技术达到国际领先水平。</span></p><p style="margin: 7px 0;font-family: Calibri;font-size: 16px;text-wrap-mode: wrap;text-indent: 43px;line-height: 37px"><span style="font-family: 仿宋_GB2312;font-size: 21px"><span style="font-family:仿宋_GB2312">四年多建设，</span><span style="font-family:仿宋_GB2312">14号线交出成绩单：国际大奖5项，省级及以上优质工程、优质结构奖16项，省部级及以上科学技术奖36项，省部级工法66项，专利226项（发明专利64 项）。2024年4月，国际隧协将其评为“过去50年具有全球影响力的50个隧道工程”，与深中通道、港珠澳大桥、青藏铁路等国家重大工程同列，是国内唯一获奖的地铁项目。<br/><img src="/SMARTC/upload/image/20261210/1796888819028096851.jpg" title="1796888819028096851.jpg" alt="526a46e04145d32fc489ed83f0794190.jpg"/></span></span></p><p style="margin: 7px 0;font-family: Calibri;font-size: 16px;text-wrap-mode: wrap;text-indent: 43px;line-height: 37px"><span style="font-family: 楷体, 楷体_GB2312, SimKai;"><strong><span style="font-size: 21px;">三颗明珠：把车站做成城市地标</span></strong></span></p><p style="margin: 7px 0;font-family: Calibri;font-size: 16px;text-wrap-mode: wrap;text-indent: 43px;line-height: 37px"><span style="font-family: 仿宋_GB2312;font-size: 21px"><span style="font-family:仿宋_GB2312">线路是骨架，枢纽是心脏。</span><span style="font-family:仿宋_GB2312">14号线串起的岗厦北、黄木岗、大运三座枢纽，被建设者称为“三颗明珠”。</span></span></p><p style="margin: 7px 0;font-family: Calibri;font-size: 16px;text-wrap-mode: wrap;text-indent: 43px;line-height: 37px"><span style="font-family: 仿宋_GB2312;font-size: 21px"><span style="font-family:仿宋_GB2312">岗厦北枢纽以</span><span style="font-family:仿宋_GB2312">“深圳之眼”为意象，地处福田CBD 核心，是国内一次性建成的四线换乘枢纽，也是国内规模最大的轨道交通单体工程之一。团队首次将“费马螺旋”数学原理用于地下穹顶，完成了1.2万个定制构件、2.8万多个曲面镂空铝板的精准安装。中央直径9米的巨型天窗，搭配24处分布式采光井，将自然光引入地下深处，降低日间照明能耗，亦充分呈现空间美感。</span></span></p><p style="margin: 7px 0;font-family: Calibri;font-size: 16px;text-wrap-mode: wrap;text-indent: 43px;line-height: 37px"><span style="font-family: 仿宋_GB2312;font-size: 21px"><span style="font-family:仿宋_GB2312">黄木岗枢纽号称</span> <span style="font-family:仿宋_GB2312">“鹏城之光”，是国内首座大规模桥隧站一体化枢纽。拆除老旧立交后，地面、地下七层立体系统在此叠合27对、共计54根倾角各异的V型斜柱撑起开阔中庭，搭配带状天窗、下沉广场与立体绿化“引景入城”，破解了地下大空间无柱化与桥梁荷载传递的力学难题，获2022年度国际隧协“地下空间创新贡献奖”。配套的碲化镉光伏薄膜每年可发电约37.96万度，低碳理念贯穿建造全程。</span></span></p><p style="margin: 7px 0;font-family: Calibri;font-size: 16px;text-wrap-mode: wrap;text-indent: 43px;line-height: 37px"><span style="font-family: 仿宋_GB2312;font-size: 21px"><span style="font-family:仿宋_GB2312">大运枢纽别称</span><span style="font-family:仿宋_GB2312">“湾区之舞”，是深圳东部最大综合枢纽，地上三层、地下四层，体量相当于17座标准地铁站。10550 吨双曲扇面钢结构雨棚由25600块曲率各异的铝板拼接而成，依托有限元分析和全过程BIM管控，吊装工期由15天压缩至3天。枢纽预留深大城际接驳接口，成为深圳向东辐射湾区的门户。<br/><img src="/SMARTC/upload/image/20261210/1796888839238010762.jpg" title="1796888839238010762.jpg" alt="64b1c8017f5e0647b90d86d659a7261a.jpg"/></span></span></p><p style="margin: 7px 0;font-family: Calibri;font-size: 16px;text-wrap-mode: wrap;text-indent: 43px;line-height: 37px"><span style="font-family: 楷体, 楷体_GB2312, SimKai;"><strong><span style="font-size: 21px;">枢纽编年：一座城市的三级跃迁</span></strong></span></p><p style="margin: 7px 0;font-family: Calibri;font-size: 16px;text-wrap-mode: wrap;text-indent: 43px;line-height: 37px"><span style="font-family: 仿宋_GB2312;font-size: 21px"><span style="font-family:仿宋_GB2312">把镜头拉远，</span><span style="font-family:仿宋_GB2312">14号线只是深圳枢纽长卷中新近落笔的一章。</span></span></p><p style="margin: 7px 0;font-family: Calibri;font-size: 16px;text-wrap-mode: wrap;text-indent: 43px;line-height: 37px"><span style="font-family: 仿宋_GB2312;font-size: 21px">2011年12月，深圳北站投用、广深港高铁广深段同步通车，深圳正式迈入高铁时代。此前，深圳铁路客运主要依靠罗湖深圳站，老站紧贴建成区、空间饱和，难以承接全国高铁网络的大客流；而北站选址之处，当年还是水田、村落交错的郊野。参建单位跳出平面铺开、人车混行的传统思路，以立体化布局、“十”字型结构、“上进上出”的管道化组织，把国铁、地铁、公交、出租车、社会车辆分层疏导，建成国内接驳功能齐全、设施先进的综合枢纽，摘下2012—2013年度鲁班奖。</span></p><p style="margin: 7px 0;font-family: Calibri;font-size: 16px;text-wrap-mode: wrap;text-indent: 43px;line-height: 37px"><span style="font-family: 仿宋_GB2312;font-size: 21px">2016年6月，被誉为深圳“最美、最快”的11号线建成通车，路网把高铁与机场连成一体，拿下2018—2019年度鲁班奖。车公庙枢纽则是“在城市缝隙里叠出一座立体城” 的典型：用地仅3.9公顷，却在地下四层集约出约7.1万平方米换乘与附属空间；施工既要保深南大道车流、又要保1 号线运营，团队以盖挖逆作先浇顶板再向下开挖。近接既有运营线路、复杂地层深基坑变形控制等标志性技术，正是在这片逼仄空间里打磨成型。<br/><img src="/SMARTC/upload/image/20261210/1796888862960059631.jpg" title="1796888862960059631.jpg" alt="aea82a167bbbea751838a0de67a01e5d.jpg"/></span></p><p style="margin: 7px 0;font-family: Calibri;font-size: 16px;text-wrap-mode: wrap;text-indent: 43px;line-height: 37px"><span style="font-family: 仿宋_GB2312;font-size: 21px"><span style="font-family:仿宋_GB2312">从</span><span style="font-family:仿宋_GB2312">“郊野上建起门户”，到“缝隙里叠出立体城”，再到“三颗明珠”与城市共生，深圳枢纽完成了三级跃迁：功能上，从单一换乘场站走向“交通＋商业＋生活”的站城综合体；技术上，从平面铺开走向立体集约、智能建造、绿色低碳；城市维度上，从服务一座城，走向牵引一个都市圈。</span></span></p><p style="margin: 7px 0;font-family: Calibri;font-size: 16px;text-wrap-mode: wrap;text-indent: 43px;line-height: 37px"><span style="font-family: 仿宋_GB2312;font-size: 21px"><span style="font-family:仿宋_GB2312">一座座国家级奖项，标注的不只是工程品质，更是一代代建设者沉淀的技术体系与建造能力。这套能力仍在为深圳轨道建设持续发力，为</span><span style="font-family:仿宋_GB2312">“双区”建设与大湾区互联互通提供支撑。</span></span></p><p><br/></p>									<p style=";text-align: justify;font-family: Calibri;font-size: 14px;white-space: normal;text-indent: 37px;line-height: 37px"><span style="font-family: 仿宋_GB2312;font-size: 19px">9月15日，交通运输部发布《2026年8月城市轨道交通运营数据速报》，数据显示，8月深圳城市轨道交通客运量、进站量实现历史性突破，首次位居全国第一。</span></p><p style="text-align:center"><img src="/SMARTC/upload/image/20260922/1790044197004059029.jpg" title="1790044197004059029.jpg" alt="9eb57b2fe965c045f6c9ffedeeebcaa0.jpg"/></p><p style=";text-align: justify;font-family: Calibri;font-size: 14px;white-space: normal;text-indent: 37px;line-height: 37px"><span style="font-family: 仿宋_GB2312;font-size: 19px"></span><br/></p><p style=";text-align: justify;font-family: Calibri;font-size: 14px;white-space: normal;text-indent: 37px;line-height: 37px"><strong><span style="font-family: 仿宋_GB2312;font-size: 19px"><span style="font-family:仿宋_GB2312">千万级客流，跑出</span><span style="font-family:仿宋_GB2312">“深圳效率”</span></span></strong></p><p style=";text-align: justify;font-family: Calibri;font-size: 14px;white-space: normal;text-indent: 37px;line-height: 37px"><span style="font-family: 仿宋_GB2312;font-size: 19px">2026年8月，深圳城市轨道交通客运量达3.19亿人次，同比增长</span><span style="font-family: 仿宋_GB2312;font-size: 19px">6.4</span><span style="font-family: 仿宋_GB2312;font-size: 19px">%；进站量达1.82亿人次，同比增长7.1%</span><span style="font-family: 仿宋_GB2312;font-size: 19px">。</span><span style="font-family: 仿宋_GB2312;font-size: 19px"><span style="font-family:仿宋_GB2312">当月日均客运量高达</span>1029.8万人次，首次实现月度日均客流突破千万人次。</span></p><p style=";text-align: justify;font-family: Calibri;font-size: 14px;white-space: normal;text-indent: 37px;line-height: 37px"><span style="font-family: 仿宋_GB2312;font-size: 19px"><span style="font-family:仿宋_GB2312">高速的客流增长，离不开极高运营效率的支撑。深圳城市轨道交通线网运营总里程达</span><span style="font-family:仿宋_GB2312">653.7公里，排名全国第五；而线网密度达0.33公里/平方公里，实现了全国最密的地铁覆盖；</span></span><span style="font-family: 仿宋_GB2312;font-size: 19px"><span style="font-family:仿宋_GB2312">客运强度达</span>1.58万人次/公里</span><span style="font-family: 仿宋_GB2312;font-size: 19px">·</span><span style="font-family: 仿宋_GB2312;font-size: 19px">日，</span><span style="font-family: 仿宋_GB2312;font-size: 19px"><span style="font-family:仿宋_GB2312">截至今年</span><span style="font-family:仿宋_GB2312">8月已</span></span><span style="font-family: 仿宋_GB2312;font-size: 19px"><span style="font-family:仿宋_GB2312">连续</span>33个月位居中国内地城市第一</span><span style="font-family: 仿宋_GB2312;font-size: 19px">。</span></p><p style=";text-align: justify;font-family: Calibri;font-size: 14px;white-space: normal;text-indent: 37px;line-height: 37px"><span style="font-family: 仿宋_GB2312;font-size: 19px">此外，深圳地铁</span><span style="font-family: 仿宋_GB2312;font-size: 19px">1号线工作日早高峰最小行车间隔1分55秒，</span><span style="font-family: 仿宋_GB2312;font-size: 19px">3</span><span style="font-family: 仿宋_GB2312;font-size: 19px">号线、</span><span style="font-family: 仿宋_GB2312;font-size: 19px">5</span><span style="font-family: 仿宋_GB2312;font-size: 19px">号线</span><span style="font-family: 仿宋_GB2312;font-size: 19px"><span style="font-family:仿宋_GB2312">、</span><span style="font-family:仿宋_GB2312">11号线</span></span><span style="font-family: 仿宋_GB2312;font-size: 19px">最小行车间隔</span><span style="font-family: 仿宋_GB2312;font-size: 19px">先后</span><span style="font-family: 仿宋_GB2312;font-size: 19px"><span style="font-family:仿宋_GB2312">压缩至</span>2分钟，行车组织水平已步入国际一流行列</span><span style="font-family: 仿宋_GB2312;font-size: 19px"><span style="font-family:仿宋_GB2312">。深圳</span><span style="font-family:仿宋_GB2312">45分钟以内通勤比例达81%，居全国超大城市首位，地铁出行在全市公共交通客运量中占比约70.3%，便捷的轨道交通</span></span><span style="font-family: 仿宋_GB2312;font-size: 19px">为城市的高效运转持续注入强劲动能。</span></p><p style="text-align:center"><img src="/SMARTC/upload/image/20260922/1790044203760088307.jpg" title="1790044203760088307.jpg" alt="5494dfed29f4a32989f7727a096a8429.jpg"/></p><p style=";text-align: justify;font-family: Calibri;font-size: 14px;white-space: normal;text-indent: 37px;line-height: 37px"><br/></p><p style=";text-align: justify;font-family: Calibri;font-size: 14px;white-space: normal;text-indent: 37px;line-height: 37px"><strong><span style="font-family: 仿宋_GB2312;font-size: 19px"><span style="font-family:仿宋_GB2312">通勤客流稳增，</span><span style="font-family:仿宋_GB2312">“最忙工作日”刷新</span></span></strong></p><p style=";text-align: justify;font-family: Calibri;font-size: 14px;white-space: normal;text-indent: 37px;line-height: 37px"><span style="font-family: 仿宋_GB2312;font-size: 19px">8月，深圳城市轨道交通全网商务办公类型车站客流增势强劲，同比增长27.3%。</span><span style="font-family: 仿宋_GB2312;font-size: 19px">8月5日至8月7日，全市客流历史上首次连续三个工作日突破1100万人次。</span></p><p style=";text-align: justify;font-family: Calibri;font-size: 14px;white-space: normal;text-indent: 37px;line-height: 37px"><span style="font-family: 仿宋_GB2312;font-size: 19px"><span style="font-family:仿宋_GB2312">通勤主干线路</span>5号线、1号线、11号线客流位列全网前三，分别达144.</span><span style="font-family: 仿宋_GB2312;font-size: 19px">6</span><span style="font-family: 仿宋_GB2312;font-size: 19px"><span style="font-family:仿宋_GB2312">万人次、</span>108.</span><span style="font-family: 仿宋_GB2312;font-size: 19px">4</span><span style="font-family: 仿宋_GB2312;font-size: 19px"><span style="font-family:仿宋_GB2312">万人次、</span>105.</span><span style="font-family: 仿宋_GB2312;font-size: 19px">8</span><span style="font-family: 仿宋_GB2312;font-size: 19px">万人次。</span><span style="font-family: 仿宋_GB2312;font-size: 19px">13号线新线区段开通串联留仙洞总部基地、南山科技园、光明科学城等新兴产业集群，拉动</span><span style="font-family: 仿宋_GB2312;font-size: 19px">13号线客流增幅位列全网第一</span><span style="font-family: 仿宋_GB2312;font-size: 19px"><span style="font-family:仿宋_GB2312">，同比增长</span><span style="font-family:仿宋_GB2312">274%，</span></span><span style="font-family: 仿宋_GB2312;font-size: 19px"><span style="font-family:仿宋_GB2312">并带动沿线换乘车站</span>5号线留仙洞站、9号线粤海门站、6号线上屋站客流同比</span><span style="font-family: 仿宋_GB2312;font-size: 19px">分别</span><span style="font-family: 仿宋_GB2312;font-size: 19px">增长</span><span style="font-family: 仿宋_GB2312;font-size: 19px">175</span><span style="font-family: 仿宋_GB2312;font-size: 19px">%、</span><span style="font-family: 仿宋_GB2312;font-size: 19px">85</span><span style="font-family: 仿宋_GB2312;font-size: 19px">%、</span><span style="font-family: 仿宋_GB2312;font-size: 19px">67</span><span style="font-family: 仿宋_GB2312;font-size: 19px">%。</span></p><p style=";text-align: justify;font-family: Calibri;font-size: 14px;white-space: normal;text-indent: 37px;line-height: 37px"><span style="font-family: 仿宋_GB2312;font-size: 19px">8月，深圳地铁客流共9次刷新星期维度的单日最高纪录，其中星期五4次（最高1151.2万人次）、星期日2次（最高935.6万人次）、星期一2次（最高1084.6万人次）、星期六1次（最高988.7万人次）。</span></p><p style=";text-align: justify;font-family: Calibri;font-size: 14px;white-space: normal;text-indent: 37px;line-height: 37px"><span style="font-family: 仿宋_GB2312;font-size: 19px">7月8日至8月31日，</span><span style="font-family: 仿宋_GB2312;font-size: 19px">深圳地铁</span><span style="font-family: 仿宋_GB2312;font-size: 19px"><span style="font-family:仿宋_GB2312">单日客运量连续</span>39个工作日超千万，创历史最长纪录。截至</span><span style="font-family: 仿宋_GB2312;font-size: 19px">目前</span><span style="font-family: 仿宋_GB2312;font-size: 19px">，</span><span style="font-family: 仿宋_GB2312;font-size: 19px">2026年深圳地铁单日客流</span><span style="font-family: 仿宋_GB2312;font-size: 19px">已</span><span style="font-family: 仿宋_GB2312;font-size: 19px">85</span><span style="font-family: 仿宋_GB2312;font-size: 19px"><span style="font-family:仿宋_GB2312">次突破</span>1</span><span style="font-family: 仿宋_GB2312;font-size: 19px">0</span><span style="font-family: 仿宋_GB2312;font-size: 19px">00万人次、</span><span style="font-family: 仿宋_GB2312;font-size: 19px">18</span><span style="font-family: 仿宋_GB2312;font-size: 19px"><span style="font-family:仿宋_GB2312">次突破</span>1</span><span style="font-family: 仿宋_GB2312;font-size: 19px">1</span><span style="font-family: 仿宋_GB2312;font-size: 19px">00万人次，两项指标均超过历年累计水平。</span><span style="font-family: 仿宋_GB2312;font-size: 19px">工作日客流的持续高位运行，折射出深圳不断提升的就业吸引力与蓬勃的经济活力。<br/></span></p><p style="text-align:center"><img src="/SMARTC/upload/image/20260922/1790044219449099609.jpg" title="1790044219449099609.jpg" alt="0f641afee280d9a221007c4831233a17.jpg"/></p><p style=";text-align: justify;font-family: Calibri;font-size: 14px;white-space: normal;text-indent: 37px;line-height: 37px"><span style="font-family: 仿宋_GB2312;font-size: 19px"></span><br/></p><p style=";text-align: justify;font-family: Calibri;font-size: 14px;white-space: normal;text-indent: 37px;line-height: 37px"><strong><span style="font-family: 仿宋_GB2312;font-size: 19px">文旅发力，暑运客流增量第一</span></strong></p><p style=";text-align: justify;font-family: Calibri;font-size: 14px;white-space: normal;text-indent: 37px;line-height: 37px"><span style="font-family: 仿宋_GB2312;font-size: 19px">8月深圳地铁客流强势增长，还受到暑运出行热潮加持。数据显示，深圳城市轨道交通暑运日均进站量575万人次，居全国第一；暑运客流增量同样位居全国第一，日均进站量同比增加28.7万人次，日均客运量同比增加41.7万人次。</span></p><p style=";text-align: justify;font-family: Calibri;font-size: 14px;white-space: normal;text-indent: 37px;line-height: 37px"><span style="font-family: 仿宋_GB2312;font-size: 19px">8月深圳地铁衔接火车站、机场、口岸以及多条线路的枢纽车站客流同比增长15.5%，其中岗厦北站、深圳北站、布吉站日均客运量分别达44.5万人次、37.0万人次、33.6万人次，位列全网前三。全线网旅游车站、文体车站、商业展会车站客流环比分别增长13.6%、13.0%、6.1%，暑期文旅消费持续升温。<br/><img src="/SMARTC/upload/image/20260922/1790044237010014312.jpg" title="1790044237010014312.jpg" alt="a24ccaf1d58997deb93a7cab9cbf6a0b.jpg"/></span></p><p style=";text-align: justify;font-family: Calibri;font-size: 14px;white-space: normal;text-indent: 37px;line-height: 37px"><span style="font-family: 仿宋_GB2312;font-size: 19px"><span style="font-family:仿宋_GB2312">在多元化的乘车需求背后，也形成了精细化的服务保障。当月深圳地铁智慧出行占比</span><span style="font-family:仿宋_GB2312">79.5%，近八成乘客使用乘车码、全国一卡通、金融IC卡、人脸识别等智能化支付方式进站乘车；同时，自国际银行卡拍卡过闸服务上线以来，境外游客也可持200多个国家和地区发行的银行卡，在全线网车站丝滑通行。</span></span></p><p style=";text-align: justify;font-family: Calibri;font-size: 14px;white-space: normal;text-indent: 37px;line-height: 37px"><span style="font-family: 仿宋_GB2312;font-size: 19px"><span style="font-family:仿宋_GB2312">地铁站卸下行李再逛街的寄存柜、走累了可以歇脚的纳凉区，清晨直达海边看日出的</span><span style="font-family:仿宋_GB2312">“晨曦特快”、深夜为演唱会散场加开的末班车，接驳城市绿道的“轨道+骑行”服务、守护无障碍出行的“最后一公里”爱心服务……深圳城市文旅活力持续释放，深圳地铁也以更便利的出行体验迎接八方来客。</span></span></p><p><br/></p><p style=";text-align: justify;font-family: Calibri;font-size: 14px;white-space: normal;text-indent: 37px;line-height: 37px"><span style="font-family: 仿宋_GB2312;font-size: 19px;background: rgb(255, 255, 255)"><span style="font-family:仿宋_GB2312">自</span><span style="font-family:仿宋_GB2312">2026年9月1</span></span><span style="font-family: 仿宋_GB2312;font-size: 19px;background: rgb(255, 255, 255)"><span style="font-family:仿宋_GB2312">0</span></span><span style="font-family: 仿宋_GB2312;font-size: 19px;background: rgb(255, 255, 255)"><span style="font-family:仿宋_GB2312">日起，深圳地铁全线网所有闸机通道正式支持国际银行卡拍卡过闸；全网票务处理机、商务车厢核准机同步完成功能升级，支持受理国际银行卡购票、补票、异常处理等业务，实现外卡支付全线网、全通道、全场景覆盖。</span></span></p><p style="text-align:center"><img src="/SMARTC/upload/image/20260922/1790043106282071406.jpg" title="1790043106282071406.jpg" alt="a6a4193f09e1d9505cb630a016508fbd.jpg"/></p><p style=";text-align: justify;font-family: Calibri;font-size: 14px;white-space: normal;text-indent: 37px;line-height: 37px"><span style="font-family: 仿宋_GB2312;font-size: 19px;background: rgb(255, 255, 255)"><span style="font-family:仿宋_GB2312"></span></span><br/></p><p style=";text-align: justify;font-family: Calibri;font-size: 14px;white-space: normal;text-indent: 37px;line-height: 37px"><span style="font-family: 仿宋_GB2312;font-size: 19px;background: rgb(255, 255, 255)"><span style="font-family:仿宋_GB2312">2026年6月30日，深圳地铁上线试运行国际银行卡拍卡过闸服务。截至目前，日均受理境外银行卡交易2205笔，单日最高达7369笔，累计服务乘客超15万人次。</span></span></p><p style=";text-align: justify;font-family: Calibri;font-size: 14px;white-space: normal;text-indent: 37px;line-height: 37px"><span style="font-family: 仿宋_GB2312;font-size: 19px;background: rgb(255, 255, 255)"><span style="font-family:仿宋_GB2312">为进一步提高境外人士在深出行便利度，深圳地铁持续加快推进票务系统外卡受理升级改造。</span><span style="font-family:仿宋_GB2312">9月1</span></span><span style="font-family: 仿宋_GB2312;font-size: 19px;background: rgb(255, 255, 255)"><span style="font-family:仿宋_GB2312">0</span></span><span style="font-family: 仿宋_GB2312;font-size: 19px;background: rgb(255, 255, 255)"><span style="font-family:仿宋_GB2312">日起，深圳地铁全线网</span><span style="font-family:仿宋_GB2312">17条运营线路、432座车站全部闸机通道正式支持国际银行卡拍卡过闸。至此，深圳地铁实现中国银联（UnionPay）、维萨（Visa）、万事达卡（Mastercard）、美国运通（American Express）、JCB五大卡组织支付服务的全面覆盖，可受理200多个国家和地区发行的银行卡。</span></span></p><p style="text-align:center"><img src="/SMARTC/upload/image/20260922/1790043112828012160.jpg" title="1790043112828012160.jpg" alt="8761114d1effb9b4c9457d8342966a05.jpg"/></p><p style=";text-align: justify;font-family: Calibri;font-size: 14px;white-space: normal;text-indent: 37px;line-height: 37px"><br/></p><p style=";text-align: justify;font-family: Calibri;font-size: 14px;white-space: normal;text-indent: 37px;line-height: 37px"><span style="font-family: 仿宋_GB2312;font-size: 19px;background: rgb(255, 255, 255)"><span style="font-family:仿宋_GB2312">境外来深旅客无需兑换现金或购买本地交通卡，只要所持上述银行卡具备非接触式支付功能、已开通小额免密支付，即可直接用卡片或绑定银行卡的移动设备，在</span></span><span style="font-family: 仿宋_GB2312;font-size: 19px;background: rgb(255, 255, 255)"><span style="font-family:仿宋_GB2312">深圳地铁</span></span><span style="font-family: 仿宋_GB2312;font-size: 19px;background: rgb(255, 255, 255)"><span style="font-family:仿宋_GB2312">全线网任一闸机通道拍卡过闸，由后台系统自动完成汇率转换和扣费。乘客还可持国际银行卡在商务车厢核准机拍卡过闸，乘坐</span><span style="font-family:仿宋_GB2312">11号线商务车厢，以及在车站客服中心或自助票务处理机办理儿童购票等业务。</span></span></p><p style="text-align:center"><img src="/SMARTC/upload/image/20260922/1790043119721055557.jpg" title="1790043119721055557.jpg" alt="3798b4d13aac06d06b4326cf9eee8999.jpg"/></p><p style=";text-align: justify;font-family: Calibri;font-size: 14px;white-space: normal;text-indent: 37px;line-height: 37px"><span style="font-family: 仿宋_GB2312;font-size: 19px;background: rgb(255, 255, 255)"><span style="font-family:仿宋_GB2312"></span></span><br/></p><p style=";text-align: justify;font-family: Calibri;font-size: 14px;white-space: normal;text-indent: 37px;line-height: 37px"><span style="font-family: 仿宋_GB2312;font-size: 19px;background: rgb(255, 255, 255)"><span style="font-family:仿宋_GB2312">本次升级改造还统一了全线网闸机乘客双语服务界面，新增语音提醒、刷卡动画等功能，支付状态显示更直观，服务体验更友好。为做好乘客指引，深圳地铁已在全部闸机通道更新外卡受理标识，并在罗湖站、机场站、岗厦北站等</span><span style="font-family:仿宋_GB2312">30个重点枢纽车站摆放“一拍即过”双语操作指南；同时，加强工作人员培训，确保熟练掌握相关业务，及时为乘客提供帮助。</span></span></p><p style=";text-align: justify;font-family: Calibri;font-size: 14px;white-space: normal;text-indent: 37px;line-height: 37px"><span style="font-family: 仿宋_GB2312;font-size: 19px;background: rgb(255, 255, 255)"><span style="font-family:仿宋_GB2312">下一步，深圳地铁将继续探索更多便民服务措施，为乘客提供更加多元化的支付选择，以国际化、人性化、精细化的城市轨道交通服务，把城市的高效与温度融入每一次出行。</span></span></p><p><br/></p><p style="margin-top: 12px;margin-bottom: 12px;padding: 0px;-webkit-tap-highlight-color: rgba(0, 0, 0, 0);font-family: Calibri;font-size: 14px;color: rgb(51, 51, 51);white-space: normal;background-color: rgb(255, 255, 255);text-indent: 37px;line-height: 36px;overflow-wrap: break-word !important"><span style="font-family: 仿宋_GB2312;font-size: 19px"><span style="font-family:仿宋_GB2312">暑运以来，深圳城市轨道交通（含有轨电车，下同）客流持续高位运行。</span><span style="font-family:仿宋_GB2312">8月7日全网客运量达1148.62万人次，再度刷新普通工作日历史纪录，并首次实现连续三个工作日客流突破1100万人次；截至8月8日，工作日客流已连续23天超千万人次，创历史最长纪录；7月客运量达3.07亿人次，创单月历史新高。<br/><img src="/SMARTC/upload/image/20260921/1789984165734065741.jpg" title="1789984165734065741.jpg" alt="5号线留仙洞站.jpg"/></span></span></p><p style="margin-top: 12px;margin-bottom: 12px;padding: 0px;-webkit-tap-highlight-color: rgba(0, 0, 0, 0);font-family: Calibri;font-size: 14px;color: rgb(51, 51, 51);white-space: normal;background-color: rgb(255, 255, 255);text-indent: 37px;line-height: 36px;overflow-wrap: break-word !important"><strong><span style="font-family: 仿宋_GB2312;font-size: 19px"><span style="font-family:仿宋_GB2312">三日连超</span><span style="font-family:仿宋_GB2312">1100万，“最忙工作日”纪录再刷新</span></span></strong></p><p style="margin-top: 12px;margin-bottom: 12px;padding: 0px;-webkit-tap-highlight-color: rgba(0, 0, 0, 0);font-family: Calibri;font-size: 14px;color: rgb(51, 51, 51);white-space: normal;background-color: rgb(255, 255, 255);text-indent: 37px;line-height: 36px;overflow-wrap: break-word !important"><span style="font-family: 仿宋_GB2312;font-size: 19px">2026年8月7日，深圳城市轨道交通总客运量达1148.62万人次，创下普通工作日历史最高纪录（不含节前工作日），为今年暑运以来第三次刷新该纪录。</span></p><p style="margin-top: 12px;margin-bottom: 12px;padding: 0px;-webkit-tap-highlight-color: rgba(0, 0, 0, 0);font-family: Calibri;font-size: 14px;color: rgb(51, 51, 51);white-space: normal;background-color: rgb(255, 255, 255);text-indent: 37px;line-height: 36px;overflow-wrap: break-word !important"><span style="font-family: 仿宋_GB2312;font-size: 19px"><span style="font-family:仿宋_GB2312">当日，深圳地铁客流同步创下了暑运单日客流新高，各大交通枢纽车站客流密集。全网客流排名前三的车站依次为岗厦北站</span><span style="font-family:仿宋_GB2312">50.73万人次、深圳北站40.10万人次、布吉站36.16万人次。5号线、11号线、1号线客流均超百万人次，分别达164.16万人次、122.14万人次和120.26万人次。</span></span></p><p style="margin-top: 12px;margin-bottom: 12px;padding: 0px;-webkit-tap-highlight-color: rgba(0, 0, 0, 0);font-family: Calibri;font-size: 14px;color: rgb(51, 51, 51);white-space: normal;background-color: rgb(255, 255, 255);text-indent: 37px;line-height: 36px;overflow-wrap: break-word !important"><span style="font-family: 仿宋_GB2312;font-size: 19px"><span style="font-family:仿宋_GB2312">此外，</span><span style="font-family:仿宋_GB2312">2026年8月5日至8月7日，全市客流历史上首次连续三个工作日突破1100万人次。回顾过往，2025年4月30日至5月2日，首次连续三天超1000万人次；2026年4月30日至5月2日，首次连续三天超1100万人次。与此前受五一假期效应驱动不同，本次普通工作日客流“三连破”更多由城市居住、就业、消费等内生出行需求驱动，折射出深圳经济社会发展的强劲活力。<br/><img src="/SMARTC/upload/image/20260921/1789984215771072813.jpg" title="1789984215771072813.jpg" alt="11号线车公庙站.jpg"/></span></span></p><p style="margin-top: 12px;margin-bottom: 12px;padding: 0px;-webkit-tap-highlight-color: rgba(0, 0, 0, 0);font-family: Calibri;font-size: 14px;color: rgb(51, 51, 51);white-space: normal;background-color: rgb(255, 255, 255);text-indent: 37px;line-height: 36px;overflow-wrap: break-word !important"><strong><span style="font-family: 仿宋_GB2312;font-size: 19px">近一月工作日客流全面站上千万级台阶</span></strong></p><p style="margin-top: 12px;margin-bottom: 12px;padding: 0px;-webkit-tap-highlight-color: rgba(0, 0, 0, 0);font-family: Calibri;font-size: 14px;color: rgb(51, 51, 51);white-space: normal;background-color: rgb(255, 255, 255);text-indent: 37px;line-height: 36px;overflow-wrap: break-word !important"><span style="font-family: 仿宋_GB2312;font-size: 19px"><span style="font-family:仿宋_GB2312">自</span><span style="font-family:仿宋_GB2312">2026年7月8日至8月8日，深圳地铁客流在过去一个月连续23个工作日突破千万人次，创下历史最长纪录，且这一趋势仍在延续，预计至暑运收官前，全市工作日客流有望常态化保持千万级别。</span></span></p><p style="margin-top: 12px;margin-bottom: 12px;padding: 0px;-webkit-tap-highlight-color: rgba(0, 0, 0, 0);font-family: Calibri;font-size: 14px;color: rgb(51, 51, 51);white-space: normal;background-color: rgb(255, 255, 255);text-indent: 37px;line-height: 36px;overflow-wrap: break-word !important"><span style="font-family: 仿宋_GB2312;font-size: 19px"><span style="font-family:仿宋_GB2312">值得一提的是，据深圳气象部门数据，今年</span><span style="font-family:仿宋_GB2312">7月深圳降雨日数达到24天，为1953年以来历史第二多。尽管近期降水异常偏多，暴雨集中频发，但地铁客流数据仍显示市民出行热度不减。</span></span></p><p style="margin-top: 12px;margin-bottom: 12px;padding: 0px;-webkit-tap-highlight-color: rgba(0, 0, 0, 0);font-family: Calibri;font-size: 14px;color: rgb(51, 51, 51);white-space: normal;background-color: rgb(255, 255, 255);text-indent: 37px;line-height: 36px;overflow-wrap: break-word !important"><span style="font-family: 仿宋_GB2312;font-size: 19px"><span style="font-family:仿宋_GB2312">截至</span><span style="font-family:仿宋_GB2312">8月8日，全市地铁客流单日客运量年内已累计12次突破1100万人次、66次突破1000万人次。千万级客流不再只是节假日的短期峰值，普通工作日也逐步实现稳定高位运行。城市交通展现出的强大韧性与效率，成为支撑城市高效运转的坚实底盘。<br/><img src="/SMARTC/upload/image/20260921/1789984228150092589.jpg" title="1789984228150092589.jpg" alt="12号线灵芝站.jpg"/></span></span></p><p style="margin-top: 12px;margin-bottom: 12px;padding: 0px;-webkit-tap-highlight-color: rgba(0, 0, 0, 0);font-family: Calibri;font-size: 14px;color: rgb(51, 51, 51);white-space: normal;background-color: rgb(255, 255, 255);text-indent: 37px;line-height: 36px;overflow-wrap: break-word !important"><strong><span style="font-family: 仿宋_GB2312;font-size: 19px">7月客流创单月历史新高</span></strong></p><p style="margin-top: 12px;margin-bottom: 12px;padding: 0px;-webkit-tap-highlight-color: rgba(0, 0, 0, 0);font-family: Calibri;font-size: 14px;color: rgb(51, 51, 51);white-space: normal;background-color: rgb(255, 255, 255);text-indent: 37px;line-height: 36px;overflow-wrap: break-word !important"><span style="font-family: 仿宋_GB2312;font-size: 19px"><span style="font-family:仿宋_GB2312">数据显示，深圳城市轨道交通</span><span style="font-family:仿宋_GB2312">7月累计运送乘客3.07亿人次，创下单月客流历史最高纪录。当月日均客运量达989.58万人次，同比增长2.2%；日均进站量达563.31万人次，同比增长3.4%。</span></span></p><p style="margin-top: 12px;margin-bottom: 12px;padding: 0px;-webkit-tap-highlight-color: rgba(0, 0, 0, 0);font-family: Calibri;font-size: 14px;color: rgb(51, 51, 51);white-space: normal;background-color: rgb(255, 255, 255);text-indent: 37px;line-height: 36px;overflow-wrap: break-word !important"><span style="font-family: 仿宋_GB2312;font-size: 19px"><span style="font-family:仿宋_GB2312">进入暑运以来，学生流、旅游流、探亲流、商务流以及观演流等多种客流叠加，推动</span><span style="font-family:仿宋_GB2312">7月全线网日均客运量、日均进站量环比分别增长6.7%、7.1%。</span></span></p><p style="margin-top: 12px;margin-bottom: 12px;padding: 0px;-webkit-tap-highlight-color: rgba(0, 0, 0, 0);font-family: Calibri;font-size: 14px;color: rgb(51, 51, 51);white-space: normal;background-color: rgb(255, 255, 255);text-indent: 37px;line-height: 36px;overflow-wrap: break-word !important"><span style="font-family: 仿宋_GB2312;font-size: 19px"><span style="font-family:仿宋_GB2312">同时，随着</span><span style="font-family:仿宋_GB2312">13号线一期北段、二期北延段新线开通，分担了深圳中西部南北向通行的地面交通压力，7月13号线客流同比增长263.1%，增幅位列全线网第一。</span></span></p><p style="margin-top: 12px;margin-bottom: 12px;padding: 0px;-webkit-tap-highlight-color: rgba(0, 0, 0, 0);font-family: Calibri;font-size: 14px;color: rgb(51, 51, 51);white-space: normal;background-color: rgb(255, 255, 255);text-indent: 37px;line-height: 36px;overflow-wrap: break-word !important"><span style="font-family: 仿宋_GB2312;font-size: 19px">2026年深圳城市轨道交通客流保持稳步增长，上半年总客运量16.56亿人次、总进站量9.38亿人次，均居全国第三；日均客运量同比增加43万人次，同比增长5.0%；日均进站量同比增加26万人次，同比增长5.3%。在暑运加持以及新线效应的持续释放下，全市轨道交通全年客流有望再创新高。<img src="/SMARTC/upload/image/20260921/1789984235081038774.jpg" title="1789984235081038774.jpg" alt="16号线坪山站.jpg"/></span></p><p><br/></p>									<p style=";text-align: justify;font-family: 等线;font-size: 14px;white-space: normal;text-indent: 43px;line-height: 37px"><span style="font-family: 仿宋_GB2312;font-size: 21px">2026年6月28日，深圳市城市轨道交通13号线二期北延段开门迎客！至此，深圳城市轨道交通运营里程达到653.7公里，车站452座。</span></p><p style=";text-align: justify;font-family: 等线;font-size: 14px;white-space: normal;text-indent: 43px;line-height: 37px"><span style="font-family: 仿宋_GB2312;font-size: 21px">13</span><span style="font-family: 仿宋_GB2312;font-size: 21px">号线二期北延段开通后，与一期贯通运营，成为了串联南山、宝安、光明的南北向交通动脉，将深圳湾口岸、后海中心区、南山科技园、留仙洞总部基地、石岩、光明科学城等核心片区串珠成链，为区域发展注入强劲动力，同时也为深圳高质量发展和粤港澳大湾区深度融合注入新动能。<br/><img src="/SMARTC/upload/image/20260630/1782789645798000896.jpg" title="1782789645798000896.jpg" alt="微信图片_20260630100247_179_286.jpg"/></span></p><p style=";text-align: justify;font-family: 等线;font-size: 14px;white-space: normal;text-indent: 43px;line-height: 37px"><strong><span style="font-family: 仿宋_GB2312;font-size: 21px">45分钟串联南山光明核心区</span></strong></p><p style=";text-align: justify;font-family: 等线;font-size: 14px;white-space: normal;text-indent: 43px;line-height: 37px"><span style="font-family: 仿宋_GB2312;font-size: 21px"><span style="font-family:仿宋_GB2312">上午</span><span style="font-family:仿宋_GB2312">11时18分，13号线二期北延段新车站正式开门迎客，吸引了大波前来抢“鲜”体验的市民乘客。</span></span></p><p style=";text-align: justify;font-family: 等线;font-size: 14px;white-space: normal;text-indent: 43px;line-height: 37px"><span style="font-family: 仿宋_GB2312;font-size: 21px">“一直盼着家门口的1</span><span style="font-family: 仿宋_GB2312;font-size: 21px">3</span><span style="font-family: 仿宋_GB2312;font-size: 21px"><span style="font-family:仿宋_GB2312">号线新车站开通，以前每天开车通勤，单程就要一个多小时，遇上早晚高峰堵车更糟心。现在地铁直达，通勤又快又省心。</span><span style="font-family:仿宋_GB2312">” 家住凤凰城片区、往返南山科技园通勤的李女士高兴不已。家住南山的王先生则表示：“周末经常自驾带孩子到李松蓢参加足赛训练，现在地铁直达。训练结束在光明吃个乳鸽、逛个公园，想想就惬意。”</span></span></p><p style=";text-align: justify;font-family: 等线;font-size: 14px;white-space: normal;text-indent: 43px;line-height: 37px"><span style="font-family: 仿宋_GB2312;font-size: 21px"><span style="font-family:仿宋_GB2312">13号线二期北延段起自一期上屋站（不含），终至李松蓢站，全长约19.25公里，共设11座地下车站。与13号线一期贯通运营后，市民从光明中心到南山中心仅需45分钟。线路同时与1号线、2号线、5号线、6号线、9号线、11号线等多条线路便捷换乘，市民跨区出行效率实现突破，无论是日常通勤还是休闲出游都更加省时从容。</span></span></p><p style=";text-align: justify;font-family: 等线;font-size: 14px;white-space: normal;text-indent: 43px;line-height: 37px"><span style="font-family: 仿宋_GB2312;font-size: 21px"><span style="font-family:仿宋_GB2312">线路贯通后，运营时间与既有线网保持一致，每天</span><span style="font-family:仿宋_GB2312">6：30-23:00。工作日早晚高峰期间，行车间隔不高于5分钟，客流尖峰时段将适时增加上线列车。工作日平峰时段、周末及节假日行车间隔为6分钟。<br/><img src="/SMARTC/upload/image/20260630/1782785409214057442.jpg" title="1782785409214057442.jpg" alt="微信图片_20260630100243_176_286.jpg"/></span></span></p><p style=";text-align: justify;font-family: 等线;font-size: 14px;white-space: normal;text-indent: 43px;line-height: 37px"><strong><span style="font-family: 仿宋_GB2312;font-size: 21px">“轨道+”重构生活新图景</span></strong></p><p style=";text-align: justify;font-family: 等线;font-size: 14px;white-space: normal;text-indent: 43px;line-height: 37px"><span style="font-family: 仿宋_GB2312;font-size: 21px"><span style="font-family:仿宋_GB2312">13号线二期北延段延续“阳光+共享”的设计理念，兼顾实用功能与人文体验，打造了凤凰城站、新庄站、红坳公园站等一批特色车站，吸引了众多市民乘客驻足打卡。</span></span></p><p style=";text-align: justify;font-family: 等线;font-size: 14px;white-space: normal;text-indent: 43px;line-height: 37px"><span style="font-family: 仿宋_GB2312;font-size: 21px"><span style="font-family:仿宋_GB2312">其中，凤凰城站建设融入凤凰羽翼、凤尾等元素，展现吉祥东方意象；新庄站以科技与星空未来感为主题，设置渐变蓝紫色星空天幕模拟银河流动；红坳公园站采用温润木色基调并融入中式建筑美学</span><span style="font-family:仿宋_GB2312">……不仅如此，线路各站还设有不同主题的艺术品装置，仿佛一座流动的美术馆。</span></span></p><p style=";text-align: justify;font-family: 等线;font-size: 14px;white-space: normal;text-indent: 43px;line-height: 37px"><span style="font-family: 仿宋_GB2312;font-size: 21px"><span style="font-family:仿宋_GB2312">走出车站，市民还能解锁</span><span style="font-family:仿宋_GB2312">“轨道+公园”的城市复合空间新体验——13号线二期北延段配套建设的公明车辆段占地约36万㎡，是目前亚洲规模最大的下沉式地铁车辆段。车辆段上方正同步建设光明区凤凰文体公园，涵盖文体场馆、体育公园、商业配套等多元业态，实现了轨道交通与城市公共服务的深度融合。以后市民除了搭地铁快捷出行，走出车站还能直达城市公园休闲放松。</span></span></p><p style=";text-align: justify;font-family: 等线;font-size: 14px;white-space: normal;text-indent: 43px;line-height: 37px"><span style="font-family: 仿宋_GB2312;font-size: 21px">此外，月亮路站、下村站等站点深度践行站城一体化理念，建设阶段便预留与周边商业住宅、办公地块的衔接通道，推动轨道交通与城市生活融合，激活片区发展活力。线路同时预留与东莞地铁衔接的条件，进一步助力城市发展和粤港澳大湾区互联互通。<br/><img src="/SMARTC/upload/image/20260630/1782785421562076531.jpg" title="1782785421562076531.jpg" alt="微信图片_20260630100244_177_286.jpg"/></span></p><p style=";text-align: justify;font-family: 等线;font-size: 14px;white-space: normal;text-indent: 43px;line-height: 37px"><strong><span style="font-family: 仿宋_GB2312;font-size: 21px"><span style="font-family:仿宋_GB2312">智慧赋能</span> <span style="font-family:仿宋_GB2312">解锁出行新体验</span></span></strong></p><p style=";text-align: justify;font-family: 等线;font-size: 14px;white-space: normal;text-indent: 43px;line-height: 37px"><span style="font-family: 仿宋_GB2312;font-size: 21px"><span style="font-family:仿宋_GB2312">颜值出众的同时，</span><span style="font-family:仿宋_GB2312">13号线二期北延段还是一条智慧地铁线路。不仅建设过程中积极应用装配式车站、双模盾构、BIM数字化管理等技术手段，同时还运用多项黑科技全面升级出行体验。</span></span></p><p style=";text-align: justify;font-family: 等线;font-size: 14px;white-space: normal;text-indent: 43px;line-height: 37px"><span style="font-family: 仿宋_GB2312;font-size: 21px"><span style="font-family:仿宋_GB2312">如列车搭载智能鹰眼系统，采用</span><span style="font-family:仿宋_GB2312">GOA4级全自动运行系统，运行更安全、准点；全线车控室一体化大屏，实现 “一键操作、全景监控、故障直连、数据可视化” 四位一体管控，实现故障快速响应功能；智能环控与照明系统可自动调节温湿度、灯光亮度，在营造舒适候车环境的同时节能降碳，兼顾体验与环保。</span></span></p><p style=";text-align: justify;font-family: 等线;font-size: 14px;white-space: normal;text-indent: 43px;line-height: 37px"><span style="font-family: 仿宋_GB2312;font-size: 21px"><span style="font-family:仿宋_GB2312">此外，各站均设有开放式智能客服中心、智能票务终端、自助票务处理机等设施，搭载</span><span style="font-family:仿宋_GB2312">AI智能问询系统并支持远程客服，可以对乘客票务办理、信息咨询等需求实现智能化、高效化响应。各站均设有第三卫生间及母婴室，开放式智能客服中心设有低位服务台，可以为有需要的乘客提供更贴心的服务。<br/><img src="/SMARTC/upload/image/20260630/1782785431027082190.jpg" title="1782785431027082190.jpg" alt="微信图片_20260630100246_178_286.jpg"/></span></span></p><p style=";text-align: justify;font-family: 等线;font-size: 14px;white-space: normal;text-indent: 43px;line-height: 37px"><strong><span style="font-family: 仿宋_GB2312;font-size: 21px"><span style="font-family:仿宋_GB2312">轨道</span><span style="font-family:仿宋_GB2312">“握手</span></span></strong><strong><span style="font-family: 仿宋_GB2312;font-size: 21px">”</span></strong><strong><span style="font-family: 仿宋_GB2312;font-size: 21px">&nbsp;<span style="font-family:仿宋_GB2312">深港</span><span style="font-family:仿宋_GB2312">“连心”</span></span></strong></p><p style=";text-align: justify;font-family: 等线;font-size: 14px;white-space: normal;text-indent: 43px;line-height: 37px"><span style="font-family: 仿宋_GB2312;font-size: 21px"><span style="font-family:仿宋_GB2312">铁轨延伸纵横，串联发展脉搏。</span><span style="font-family:仿宋_GB2312">13号线二期北延段的开通，不仅是深圳城市轨道交通网络的一次重要延伸，更是深港融合在轨道交通领域的生动实践。</span></span></p><p style=";text-align: justify;font-family: 等线;font-size: 14px;white-space: normal;text-indent: 43px;line-height: 37px"><span style="font-family: 仿宋_GB2312;font-size: 21px"><span style="font-family:仿宋_GB2312">13号线二期北延段由深圳市地铁集团有限公司和港铁中铁电化轨道交通（深圳）有限公司合作运营。随着“港思维”与“深智慧”深度融合，将推动双方在管理与服务上深度互鉴、共同提升，为深港两地及粤港澳大湾区的发展新篇提供更强助力。</span></span></p><p style=";text-align: justify;font-family: 等线;font-size: 14px;white-space: normal;text-indent: 43px;line-height: 37px"><span style="font-family: 仿宋_GB2312;font-size: 21px"><span style="font-family:仿宋_GB2312">从兼具中式韵味、漫天星河的特色车站，到建在车辆段上方的城市公园，再到全方位覆盖的智慧运营体系，</span><span style="font-family:仿宋_GB2312">13号线二期北延段不止是一条集颜值、科技与生态于一体的地铁线路，更是一座流动的城市文化和便民休闲新空间。随着线路往北延伸，13号线还将续写“人随线走、产随线聚、城随线兴”的发展故事，在支撑深圳南北发展轴带的同时，也让粤港澳大湾区“一小时交通圈”的蓝图进一步拓展。<br/><img src="/SMARTC/upload/image/20260630/1782789634451005982.jpg" title="1782789634451005982.jpg" alt="微信图片_20260630100242_175_286.jpg"/></span></span></p><p style=";text-align: justify;font-family: 等线;font-size: 14px;white-space: normal;text-indent: 43px;line-height: 37px"><span style="font-family: 仿宋_GB2312;font-size: 21px">&nbsp;</span></p><p><br/></p>																											<p style=";text-align: justify;font-family: Calibri;font-size: 14px;white-space: normal;text-indent: 37px"><span style="font-family: 仿宋_GB2312;font-size: 19px">随着城市化进程加速，轨道交通的运营里程与智慧化程度已成为衡量一座城市现代化治理水平的关键指标。</span></p><p style=";text-align: justify;font-family: Calibri;font-size: 14px;white-space: normal;text-indent: 37px"><span style="font-family: 仿宋_GB2312;font-size: 19px">2026年6月3日，“智联轨行.共创未来----深圳地铁车地</span><span style="font-family: 仿宋_GB2312;font-size: 19px">Wi-Fi</span><span style="font-family: 仿宋_GB2312;font-size: 19px">&nbsp;<span style="font-family:仿宋_GB2312">7联合发布暨全球样板点建设启动活动</span></span><span style="font-family: 仿宋_GB2312;font-size: 19px">”</span><span style="font-family: 仿宋_GB2312;font-size: 19px"><span style="font-family:仿宋_GB2312">在深圳举行。会上，深圳地铁集团与华为首发业界领先的</span><span style="font-family:仿宋_GB2312">Wi-Fi7轨交车地无线创新成果，双方联合共建的全球行业标杆样板点建设</span></span><span style="font-family: 仿宋_GB2312;font-size: 19px">同步启动</span><span style="font-family: 仿宋_GB2312;font-size: 19px">。本次发布的创新成果</span><span style="font-family: 仿宋_GB2312;font-size: 19px">破解了轨道交通</span><span style="font-family: 仿宋_GB2312;font-size: 19px"><span style="font-family:仿宋_GB2312">通信多厂商兼容痛点，引领轨道交通向高带宽、低时延，全兼容新一代架构演进，为全国轨道交通高质量发展输出了</span><span style="font-family:仿宋_GB2312">“深圳方案”。</span></span></p><p style=";text-align: justify;font-family: Calibri;font-size: 14px;white-space: normal"><span style="font-family: 仿宋_GB2312;font-size: 19px"><img src="/SMARTC/upload/image/20260605/1780629656891085302.jpg" title="1780629656891085302.jpg" alt="微信图片_20260603192729_272_492.jpg"/>&nbsp;</span></p><p style=";text-align: justify;font-family: Calibri;font-size: 14px;white-space: normal;text-indent: 37px"><span style="font-family: 仿宋_GB2312;font-size: 19px">目前，深圳</span><span style="font-family: 仿宋_GB2312;font-size: 19px"><span style="font-family:仿宋_GB2312">城市轨道交通运营总里程达到</span><span style="font-family:仿宋_GB2312">634.5公里，</span></span><span style="font-family: 仿宋_GB2312;font-size: 19px"><span style="font-family:仿宋_GB2312">日均客流</span><span style="font-family:仿宋_GB2312">908.53万人次。同时，</span></span><span style="font-family: 仿宋_GB2312;font-size: 19px">线网密度</span><span style="font-family: 仿宋_GB2312;font-size: 19px">、</span><span style="font-family: 仿宋_GB2312;font-size: 19px">客流强度等多个指标</span><span style="font-family: 仿宋_GB2312;font-size: 19px">稳居全国内地城市第一。对于</span><span style="font-family: 仿宋_GB2312;font-size: 19px">轨道交通</span><span style="font-family: 仿宋_GB2312;font-size: 19px">日均客运量</span><span style="font-family: 仿宋_GB2312;font-size: 19px">近千万人次</span><span style="font-family: 仿宋_GB2312;font-size: 19px">的深圳而言，单纯的</span><span style="font-family: 仿宋_GB2312;font-size: 19px">轨道</span><span style="font-family: 仿宋_GB2312;font-size: 19px"><span style="font-family:仿宋_GB2312">里程增长已不再是唯一目标。面对客流的持续增长与乘客对高质量出行体验的期待，深圳地铁集团携手华为从</span><span style="font-family:仿宋_GB2312">“规模倍增”全面转向“智慧跃升”，试图破解超大线网运营下的数智化难题。</span></span></p><p style=";text-align: justify;font-family: Calibri;font-size: 14px;white-space: normal;text-indent: 37px"><span style="font-family: 仿宋_GB2312;font-size: 19px">对于国内轨道交通目前普遍采用的</span><span style="font-family: 仿宋_GB2312;font-size: 19px">WiFi 6与传</span><span style="font-family: 仿宋_GB2312;font-size: 19px">统</span><span style="font-family: 仿宋_GB2312;font-size: 19px">车地方案，</span><span style="font-family: 仿宋_GB2312;font-size: 19px">深圳地铁与华为此次发布的</span><span style="font-family: 仿宋_GB2312;font-size: 19px">WiFi 7车载A</span><span style="font-family: 仿宋_GB2312;font-size: 19px">P方案有哪些创新之处？</span><strong><span style="font-family: 仿宋_GB2312;font-size: 19px">华为数据通信产品</span></strong><strong><span style="font-family: 仿宋_GB2312;font-size: 19px">相关负责人</span></strong><span style="font-family: 仿宋_GB2312;font-size: 19px"><span style="font-family:仿宋_GB2312">表示，单车</span><span style="font-family:仿宋_GB2312">160时速稳定吞吐1000Mbps；通过五重软切换技术，切换时延降至30ms 以内；最大8链路并存冗余备份，切换零丢包，车辆段抗干扰能力提升50%以上。在</span></span><span style="font-family: 仿宋_GB2312;font-size: 19px">轨道交通</span><span style="font-family: 仿宋_GB2312;font-size: 19px">高速运行、高干扰、高并发的复杂环境下，这款</span><span style="font-family: 仿宋_GB2312;font-size: 19px">产品</span><span style="font-family: 仿宋_GB2312;font-size: 19px"><span style="font-family:仿宋_GB2312">从射频、算法、组网、天线四层构建</span> <span style="font-family:仿宋_GB2312">“</span></span><span style="font-family: 仿宋_GB2312;font-size: 19px">轨交</span><span style="font-family: 仿宋_GB2312;font-size: 19px"><span style="font-family:仿宋_GB2312">级可靠性</span><span style="font-family:仿宋_GB2312">”，保障海量数据实时回传、高速移动场景无卡顿、高精度定位等。</span></span></p><p style=";text-align: justify;font-family: Calibri;font-size: 14px;white-space: normal;text-indent: 37px"><strong><span style="font-family: 仿宋_GB2312;font-size: 19px">华为指出，</span></strong><span style="font-family: 仿宋_GB2312;font-size: 19px"><span style="font-family:仿宋_GB2312">本次合作是</span><span style="font-family:仿宋_GB2312">Wi-Fi 7 技术在国内</span></span><span style="font-family: 仿宋_GB2312;font-size: 19px">轨道交通</span><span style="font-family: 仿宋_GB2312;font-size: 19px">车地无线场景实现行业首次落地应用。双方提前完成了全场景技术预验证，实现了前沿技术的超前落地</span><span style="font-family: 仿宋_GB2312;font-size: 19px">。</span><span style="font-family: 仿宋_GB2312;font-size: 19px">双方</span><span style="font-family: 仿宋_GB2312;font-size: 19px">还</span><span style="font-family: 仿宋_GB2312;font-size: 19px"><span style="font-family:仿宋_GB2312">探索跨场景联合创新，将</span> <span style="font-family:仿宋_GB2312">Wi-Fi 7 技术延伸至办公领域。目前 Wi-Fi 密盾、CSI 智能空间感知等功能已完成实地测试，后续将在</span></span><span style="font-family: 仿宋_GB2312;font-size: 19px">轨道交通</span><span style="font-family: 仿宋_GB2312;font-size: 19px">行业逐步落地推广，全面提升园区无线办公安全水平，并助力</span><span style="font-family: 仿宋_GB2312;font-size: 19px">轨道交通</span><span style="font-family: 仿宋_GB2312;font-size: 19px">行业绿色低碳运营。</span></p><p style=";text-align: justify;font-family: Calibri;font-size: 14px;white-space: normal;text-indent: 37px"><span style="font-family: 仿宋_GB2312;font-size: 19px">深圳地铁集团和华为于</span><span style="font-family: 仿宋_GB2312;font-size: 19px">2018年</span><span style="font-family: 仿宋_GB2312;font-size: 19px">达成</span><span style="font-family: 仿宋_GB2312;font-size: 19px"><span style="font-family:仿宋_GB2312">战略合作以来，双方在数字化转型的道路上并肩前行。特别是</span><span style="font-family:仿宋_GB2312">2019年成立的联合创新实验室，</span></span><span style="font-family: 仿宋_GB2312;font-size: 19px">成为</span><span style="font-family: 仿宋_GB2312;font-size: 19px">新技术与</span><span style="font-family: 仿宋_GB2312;font-size: 19px">轨道交通</span><span style="font-family: 仿宋_GB2312;font-size: 19px"><span style="font-family:仿宋_GB2312">场景深度适配的</span><span style="font-family:仿宋_GB2312">“孵化器”</span></span><span style="font-family: 仿宋_GB2312;font-size: 19px">。</span><span style="font-family: 仿宋_GB2312;font-size: 19px">据介绍，该实验室</span><span style="font-family: 仿宋_GB2312;font-size: 19px">深度聚焦</span><span style="font-family: 仿宋_GB2312;font-size: 19px">轨道交通</span><span style="font-family: 仿宋_GB2312;font-size: 19px">车地无线技术研发，从首个</span><span style="font-family: 仿宋_GB2312;font-size: 19px">轨道交通</span><span style="font-family: 仿宋_GB2312;font-size: 19px"><span style="font-family:仿宋_GB2312">数智底座，到首条</span><span style="font-family:仿宋_GB2312">Wi-Fi 6自动驾驶线路，不断突破行业技术边界。WiFi 7 </span></span><span style="font-family: 仿宋_GB2312;font-size: 19px">轨道交通</span><span style="font-family: 仿宋_GB2312;font-size: 19px"><span style="font-family:仿宋_GB2312">车载</span><span style="font-family:仿宋_GB2312">AP，正是依托该实验室孵化的创新成果。</span></span></p><p style=";text-align: justify;font-family: Calibri;font-size: 14px;white-space: normal"><span style="font-family: 仿宋_GB2312;font-size: 19px">&nbsp;<img src="/SMARTC/upload/image/20260605/1780629670311044869.jpg" title="1780629670311044869.jpg" alt="微信图片_20260603192730_273_492.jpg"/></span></p><p style=";text-align: justify;font-family: Calibri;font-size: 14px;white-space: normal;text-indent: 37px"><strong><span style="font-family: 仿宋_GB2312;font-size: 19px">深铁集团</span></strong><strong><span style="font-family: 仿宋_GB2312;font-size: 19px">相关负责人</span></strong><span style="font-family: 仿宋_GB2312;font-size: 19px"><span style="font-family:仿宋_GB2312">表示，针对城际铁路跨线运营模式下多品牌网络设备兼容互通的行业痛点，深铁集团联合华为开展全场景技术验证，破解异构设备互联互通瓶颈，构建了自主可控、开放可靠的车地通信基础平台，同时为后续</span><span style="font-family:仿宋_GB2312">AI智能分析、鸿蒙生态终端协同等智能化应用预留升级空间。在乘客服务方面，依托新一代车地通信底座，能够更好地支撑电客车智能化应用，结合鸿蒙生态协同能力，为乘客提供更加方便快捷的智慧出行服务。在运营管理方面，Wi-Fi7大带宽、低时延、高可靠的通信能力，能够保障车载设备运行数据高速实时回传，结合集团已建成的数字化平台和管理体系，为AI设备状态研判、预测性智能运维提供可靠的数据支撑，推动运维模式从事后抢修向主动预警转变，进一步提升运营安全性，</span></span><span style="font-family: 仿宋_GB2312;font-size: 19px">缓解</span><span style="font-family: 仿宋_GB2312;font-size: 19px">运维压力。</span></p><p style=";text-align: justify;font-family: Calibri;font-size: 14px;white-space: normal;text-indent: 37px"><span style="font-family: 仿宋_GB2312;font-size: 19px">当天活动上，深圳地铁集团与华为</span><span style="font-family: 仿宋_GB2312;font-size: 19px">还</span><span style="font-family: 仿宋_GB2312;font-size: 19px">举行了全球样板点建设开工启动</span><span style="font-family: 仿宋_GB2312;font-size: 19px">仪式</span><span style="font-family: 仿宋_GB2312;font-size: 19px">。该样板点建成后，将成为新一代智慧</span><span style="font-family: 仿宋_GB2312;font-size: 19px">轨道交通</span><span style="font-family: 仿宋_GB2312;font-size: 19px">落地的实景示范。</span></p><p style=";text-align: justify;font-family: Calibri;font-size: 14px;white-space: normal;text-indent: 37px"><span style="font-family: 仿宋_GB2312;font-size: 19px">合作双方均表示</span><span style="font-family: 仿宋_GB2312;font-size: 19px">，</span><span style="font-family: 仿宋_GB2312;font-size: 19px">本次</span><span style="font-family: 仿宋_GB2312;font-size: 19px">深铁与华为的</span><span style="font-family: 仿宋_GB2312;font-size: 19px">联合创新，实现了行业关键性突破</span><span style="font-family: 仿宋_GB2312;font-size: 19px">。</span><span style="font-family: 仿宋_GB2312;font-size: 19px"><span style="font-family:仿宋_GB2312">依托新建线路场景完成国内首批</span> <span style="font-family:仿宋_GB2312">WiFi7 技术超前验证与创新落地，在严守轨交最高安全规范的前提下，攻克多厂商设备互联互通难题；同时沉淀出成熟、稳定、可规模化推广的新一代车地无线建设方案，为行业技术迭代升级提供了可靠路径。</span></span></p><p style=";text-align: justify;font-family: Calibri;font-size: 14px;white-space: normal;text-indent: 37px"><span style="font-family: 仿宋_GB2312;font-size: 19px">未来</span><span style="font-family: 仿宋_GB2312;font-size: 19px">，</span><span style="font-family: 仿宋_GB2312;font-size: 19px">双方</span><span style="font-family: 仿宋_GB2312;font-size: 19px"><span style="font-family:仿宋_GB2312">将持续深化</span><span style="font-family:仿宋_GB2312">Wi-Fi 7 在</span></span><span style="font-family: 仿宋_GB2312;font-size: 19px">轨道交通</span><span style="font-family: 仿宋_GB2312;font-size: 19px"><span style="font-family:仿宋_GB2312">领域的落地应用。根据规划，样板点短期内将优先落地北上广深及新一线城市新建</span><span style="font-family:仿宋_GB2312">/改造线路，并向省会城市、区域中心</span></span><span style="font-family: 仿宋_GB2312;font-size: 19px">轨道交通</span><span style="font-family: 仿宋_GB2312;font-size: 19px">网络规模部署，长</span><span style="font-family: 仿宋_GB2312;font-size: 19px">远来看将</span><span style="font-family: 仿宋_GB2312;font-size: 19px"><span style="font-family:仿宋_GB2312">扩展至高铁、城际、机场、港口、园区通勤等大交通场景，打造</span> <span style="font-family:仿宋_GB2312">“WiFi 7+5G” 双网融合的新一代交通无线基础设施，支撑自动驾驶、车路协同、全域高清监控等未来业务。</span></span></p><p style=";text-align: justify;font-family: Calibri;font-size: 14px;white-space: normal;text-indent: 37px"><span style="font-family: 仿宋_GB2312;font-size: 19px">深铁与华为</span><span style="font-family: 仿宋_GB2312;font-size: 19px">还将</span><span style="font-family: 仿宋_GB2312;font-size: 19px">继续深化</span><span style="font-family: 仿宋_GB2312;font-size: 19px">沉淀技术规范，助力行业统一标准体系建设，带动行业生态开放协同发展</span><span style="font-family: 仿宋_GB2312;font-size: 19px">。</span><span style="font-family: 仿宋_GB2312;font-size: 19px"><span style="font-family:仿宋_GB2312">依托已经建成的深圳地铁数智底座，深度探索</span> <span style="font-family:仿宋_GB2312">AI、大数据、鸿蒙物联网等创新技术与</span></span><span style="font-family: 仿宋_GB2312;font-size: 19px">轨道交通</span><span style="font-family: 仿宋_GB2312;font-size: 19px">场景的融合，聚焦智能运维、自动化检修、乘客服务体验升级等领域，支撑降本、提质、增效，在极致保障轨交安全运营的基础上，持续加速深圳地铁全线网智慧化、数字化转型升级。</span></p><p style=";text-align: justify;font-family: Calibri;font-size: 14px;white-space: normal"><span style="font-family: 宋体;font-size: 14px">&nbsp;</span></p><p><br/></p></div>
+            </div>
+        </li>
+        <li>
+            <div class="title">
+                <h3>公司公告</h3>
+                <a href="/home/xinwenzhongxin/gongsigonggao/">更多</a>
+            </div>
+            <div class="news_img"><img src="https://www.szmc.net/home/xinwenzhongxin/gongsigonggao/a/C1598956488182S.png" alt=""></div>
+            <div class="news_list">
+                
+                <a href="/home/xinwenzhongxin/gongsigonggao/202612/106458.html" title="新建深圳至茂名铁路深圳至江门段220kV荆廷荆沥甲乙线及500kV东荆甲乙线迁改工程生态环境影响报告书报批前信息公开" target="_blank">
+                    <h3>新建深圳至茂名铁路深圳至江门段220kV荆廷荆沥甲乙线及500kV东荆甲乙线迁改工程生态环境影响报告书报批前信息公开</h3>
+                    <button><img src="/styles/index/images/icon_right.png" alt=""></button>
+                </a>
+                
+                <a href="/home/xinwenzhongxin/gongsigonggao/202611/106293.html" title="深圳地铁运营集团有限公司校园招聘公告" target="_blank">
+                    <h3>深圳地铁运营集团有限公司校园招聘公告</h3>
+                    <button><img src="/styles/index/images/icon_right.png" alt=""></button>
+                </a>
+                
+                <a href="/home/xinwenzhongxin/gongsigonggao/202611/106297.html" title="深圳市市政设计研究院有限公司校园招聘公告" target="_blank">
+                    <h3>深圳市市政设计研究院有限公司校园招聘公告</h3>
+                    <button><img src="/styles/index/images/icon_right.png" alt=""></button>
+                </a>
+                
+                <a href="/home/xinwenzhongxin/gongsigonggao/202611/106301.html" title="深圳地铁置业集团有限公司校园招聘公告" target="_blank">
+                    <h3>深圳地铁置业集团有限公司校园招聘公告</h3>
+                    <button><img src="/styles/index/images/icon_right.png" alt=""></button>
+                </a>
+                
+                <a href="/home/xinwenzhongxin/gongsigonggao/202611/106295.html" title="广东深莞惠城际铁路运营有限公司校园招聘公告" target="_blank">
+                    <h3>广东深莞惠城际铁路运营有限公司校园招聘公告</h3>
+                    <button><img src="/styles/index/images/icon_right.png" alt=""></button>
+                </a>
+                
+                <a href="/home/xinwenzhongxin/gongsigonggao/202611/106299.html" title="深圳市地铁集团城市服务有限公司校园招聘公告" target="_blank">
+                    <h3>深圳市地铁集团城市服务有限公司校园招聘公告</h3>
+                    <button><img src="/styles/index/images/icon_right.png" alt=""></button>
+                </a>
+                
+            </div>
+        </li>
+        <li>
+            <div class="title">
+                <h3>集团概况</h3>
+                <a href="/jituagaikuang/">更多</a>
+            </div>
+            <div class="news_img"><img src="https://www.szmc.net/jituagaikuang/a/C1585278325888.png" alt=""></div>
+            <div class="news_list">
+                
+                <a href="/jituagaikuang/banner8/">
+                    <h3>集团概况轮播图</h3>
+                    <button><img src="/styles/index/images/icon_right.png" alt=""></button>
+                </a>
+                
+                <a href="/jituagaikuang/jituanjianjie/">
+                    <h3>集团简介</h3>
+                    <button><img src="/styles/index/images/icon_right.png" alt=""></button>
+                </a>
+                
+                <a href="/jituagaikuang/djyd/">
+                    <h3>党建园地 </h3>
+                    <button><img src="/styles/index/images/icon_right.png" alt=""></button>
+                </a>
+                
+                <a href="/jituagaikuang/touzizheguanxi/">
+                    <h3>信息披露</h3>
+                    <button><img src="/styles/index/images/icon_right.png" alt=""></button>
+                </a>
+                
+                <a href="/jituagaikuang/qiyewenhua/">
+                    <h3>品牌文化</h3>
+                    <button><img src="/styles/index/images/icon_right.png" alt=""></button>
+                </a>
+                
+                <a href="/jituagaikuang/qiyerongyu/">
+                    <h3>企业荣誉</h3>
+                    <button><img src="/styles/index/images/icon_right.png" alt=""></button>
+                </a>
+                
+                <a href="/jituagaikuang/tourongziyewu/">
+                    <h3>投融资业务</h3>
+                    <button><img src="/styles/index/images/icon_right.png" alt=""></button>
+                </a>
+                
+            </div>
+        </li>
+        <li>
+            <div class="title title_orange">
+                <h3>深铁运营</h3>
+                <a href="/shentieyunying/">更多</a>
+            </div>
+            <div class="news_img"><img src="https://www.szmc.net/shentieyunying/a/C1585278010102.png" alt=""></div>
+            <div class="news_list news_list_orange">
+                
+                <a href="/shentieyunying/yunyingfuwu/"> 
+                    <h3>运营服务</h3>
+                    <button><img src="/styles/index/images/icon_right.png" alt=""></button>
+                </a>
+                
+                <a href="/shentieyunying/yunyingzixun/"> 
+                    <h3>运营资讯</h3>
+                    <button><img src="/styles/index/images/icon_right.png" alt=""></button>
+                </a>
+                
+                <a href="/shentieyunying/youguidianche/"> 
+                    <h3>有轨电车</h3>
+                    <button><img src="/styles/index/images/icon_right.png" alt=""></button>
+                </a>
+                
+            </div>
+        </li>
+        <li>
+            <div class="title title_blue">
+                <h3>深铁建设</h3>
+                <a href="/shentiejianshe/">更多</a>
+            </div>
+            <div class="news_img"><img src="https://www.szmc.net/shentiejianshe/a/C1598956957437.png" alt=""></div>
+            <div class="news_list news_list_blue">
+                
+                <a href="/shentiejianshe/banner3/">
+                    <h3>深铁建设轮播图</h3>
+                    <button><img src="/styles/index/images/icon_right.png" alt=""></button>
+                </a>
+                
+                <a href="/shentiejianshe/ditieguihua/">
+                    <h3>地铁规划</h3>
+                    <button><img src="/styles/index/images/icon_right.png" alt=""></button>
+                </a>
+                
+                <a href="/shentiejianshe/ditiejianshe/">
+                    <h3>地铁建设</h3>
+                    <button><img src="/styles/index/images/icon_right.png" alt=""></button>
+                </a>
+                
+                <a href="/shentiejianshe/ditiebaohu/">
+                    <h3>地铁保护</h3>
+                    <button><img src="/styles/index/images/icon_right.png" alt=""></button>
+                </a>
+                
+                <a href="/shentiejianshe/ditiejishubolan/">
+                    <h3>地铁技术博览</h3>
+                    <button><img src="/styles/index/images/icon_right.png" alt=""></button>
+                </a>
+                
+            </div>
+        </li>
+
+        <li>
+            <div class="title title_blue">
+               <h3>深铁投</h3>
+                <a href="/stt/">更多</a>
+            </div>
+            <div class="news_img"><img src="https://www.szmc.net/stt/a/C1594974416828.png" alt=""></div>
+            <div class="news_list news_list_blue">
+                
+                <a href="/stt/sttlbt/">
+                    <h3>深铁投轮播图</h3>
+                    <button><img src="/styles/index/images/icon_right.png" alt=""></button>
+                </a>
+                
+                <a href="/stt/ttgk/">
+                    <h3>铁投概况 </h3>
+                    <button><img src="/styles/index/images/icon_right.png" alt=""></button>
+                </a>
+                
+                <a href="/stt/xwzx/">
+                    <h3>新闻中心 </h3>
+                    <button><img src="/styles/index/images/icon_right.png" alt=""></button>
+                </a>
+                
+                <a href="/stt/zdjsxm/">
+                    <h3>主导建设项目 </h3>
+                    <button><img src="/styles/index/images/icon_right.png" alt=""></button>
+                </a>
+                
+                <a href="/stt/cgxm/">
+                    <h3>参股项目 </h3>
+                    <button><img src="/styles/index/images/icon_right.png" alt=""></button>
+                </a>
+                
+            </div>
+        </li>
+
+        <li>
+            <div class="title title_brown">
+                <h3>深铁置业</h3>
+                <a href="/shentiezhiye/">更多</a>
+            </div>
+            <div class="news_img"><img src="https://www.szmc.net/shentiezhiye/a/C1585277850263.jpg" alt=""></div>
+            <div class="news_list news_list_brown">
+                
+                <a href="/shentiezhiye/banner4/">
+                    <h3>深铁置业轮播图</h3>
+                    <button><img src="/styles/index/images/icon_right.png" alt=""></button>
+                </a>
+                
+                <a href="/shentiezhiye/zhiyegaikuang/">
+                    <h3>置业概况</h3>
+                    <button><img src="/styles/index/images/icon_right.png" alt=""></button>
+                </a>
+                
+                <a href="/shentiezhiye/xiangmuzhongxin/">
+                    <h3>项目中心</h3>
+                    <button><img src="/styles/index/images/icon_right.png" alt=""></button>
+                </a>
+                
+                <a href="/shentiezhiye/pinpaizhongxin/">
+                    <h3>品牌中心</h3>
+                    <button><img src="/styles/index/images/icon_right.png" alt=""></button>
+                </a>
+                
+                <a href="/shentiezhiye/kehuzhongxin/">
+                    <h3>客户中心</h3>
+                    <button><img src="/styles/index/images/icon_right.png" alt=""></button>
+                </a>
+                
+            </div>
+        </li>
+        <li>
+            <div class="title title_purple">
+               <h3>深铁商业</h3>
+                <a href="/shentieshangye/">更多</a>
+            </div>
+            <div class="news_img"><img src="https://www.szmc.net/shentieshangye/a/C1585277832740.jpg" alt=""></div>
+            <div class="news_list news_list_purple">
+                
+                <a href="/shentieshangye/banner5/">
+                    <h3>深铁商业轮播图</h3>
+                    <button><img src="/styles/index/images/icon_right.png" alt=""></button>
+                </a>
+                
+                <a href="/shentieshangye/gongsigaikuang/">
+                    <h3>商业概况</h3>
+                    <button><img src="/styles/index/images/icon_right.png" alt=""></button>
+                </a>
+                
+                <a href="/shentieshangye/shangyejingying/">
+                    <h3>商业经营</h3>
+                    <button><img src="/styles/index/images/icon_right.png" alt=""></button>
+                </a>
+                
+                <a href="/shentieshangye/meitiziyuan/">
+                    <h3>媒体广告</h3>
+                    <button><img src="/styles/index/images/icon_right.png" alt=""></button>
+                </a>
+                
+                <a href="/shentieshangye/tongxinxinxi/">
+                    <h3>通信科创</h3>
+                    <button><img src="/styles/index/images/icon_right.png" alt=""></button>
+                </a>
+                
+                <a href="/shentieshangye/wenchuangchanpin/">
+                    <h3>文创产品</h3>
+                    <button><img src="/styles/index/images/icon_right.png" alt=""></button>
+                </a>
+                
+            </div>
+        </li>
+	<li>
+            <div class="title title_purple">
+                <h3>深铁酒店</h3>
+                <a href="/shentiejiudian/">更多</a>
+            </div>
+            <div class="news_img"><img src="https://www.szmc.net/shentiejiudian/a/C1752633737831.jpg" alt=""></div>
+            <div class="news_list news_list_purple">
+                
+                <a href="/shentiejiudian/shentiejiudianlunbotu/">
+                    <h3>深铁酒店轮播图</h3>
+                    <button><img src="/styles/index/images/icon_right.png" alt=""></button>
+                </a>
+                
+                <a href="/shentiejiudian/shentiejiudiangaikuang/">
+                    <h3>酒店概况</h3>
+                    <button><img src="/styles/index/images/icon_right.png" alt=""></button>
+                </a>
+                
+                <a href="/shentiejiudian/xiangmujieshao/">
+                    <h3>项目介绍</h3>
+                    <button><img src="/styles/index/images/icon_right.png" alt=""></button>
+                </a>
+                
+                <a href="/shentiejiudian/jiudianqiyerongyu/">
+                    <h3>企业荣誉</h3>
+                    <button><img src="/styles/index/images/icon_right.png" alt=""></button>
+                </a>
+                
+                <a href="/shentiejiudian/shehuizeren/">
+                    <h3>社会责任</h3>
+                    <button><img src="/styles/index/images/icon_right.png" alt=""></button>
+                </a>
+                
+            </div>
+        </li>
+        <li>
+            <div class="title">
+               <h3>市政院</h3>
+                <a href="/szy/">更多</a>
+            </div>
+            <div class="news_img"><img src="https://www.szmc.net/szy/a/C1598956987464.jpg" alt=""></div>
+            <div class="news_list">
+                
+                <a href="/szy/szylbt/">
+                    <h3>市政院轮播图</h3>
+                    <button><img src="/styles/index/images/icon_right.png" alt=""></button>
+                </a>
+                
+                <a href="/szy/szygk/">
+                    <h3>市政院概况</h3>
+                    <button><img src="/styles/index/images/icon_right.png" alt=""></button>
+                </a>
+                
+                <a href="/szy/gsdt/">
+                    <h3>公司动态 </h3>
+                    <button><img src="/styles/index/images/icon_right.png" alt=""></button>
+                </a>
+                
+                <a href="/szy/xmzs/">
+                    <h3>项目展示</h3>
+                    <button><img src="/styles/index/images/icon_right.png" alt=""></button>
+                </a>
+                
+                <a href="/szy/hjcg/">
+                    <h3>获奖成果</h3>
+                    <button><img src="/styles/index/images/icon_right.png" alt=""></button>
+                </a>
+                
+            </div>
+        </li>
+
+        <li>
+            <div class="title title_orange">
+               <h3>深铁国际</h3>
+                <a href="/stgj/">更多</a>
+            </div>
+            <div class="news_img"><img src="https://www.szmc.net/stgj/a/C1640585728904.jpg" alt=""></div>
+            <div class="news_list news_list_orange">
+                
+                <a href="/stgj/stgjlbt/">
+                    <h3>深铁国际轮播图</h3>
+                    <button><img src="/styles/index/images/icon_right.png" alt=""></button>
+                </a>
+                
+                <a href="/stgj/gjgk/">
+                    <h3>深铁国际概况</h3>
+                    <button><img src="/styles/index/images/icon_right.png" alt=""></button>
+                </a>
+                
+                <a href="/stgj/xwzx/">
+                    <h3>新闻资讯</h3>
+                    <button><img src="/styles/index/images/icon_right.png" alt=""></button>
+                </a>
+                
+                <a href="/stgj/xmjj/">
+                    <h3>项目简介 </h3>
+                    <button><img src="/styles/index/images/icon_right.png" alt=""></button>
+                </a>
+                
+                <a href="/stgj/fwqd/">
+                    <h3>服务清单 </h3>
+                    <button><img src="/styles/index/images/icon_right.png" alt=""></button>
+                </a>
+                
+            </div>
+        </li>
+
+        <li>
+            <div class="title title_purple">
+                <h3>深铁城服</h3>
+                <a href="/shentiewuye/">更多</a>
+            </div>
+            <div class="news_img"><img src="https://www.szmc.net/shentiewuye/a/C1585278083066.png" alt=""></div>
+            <div class="news_list news_list_purple">
+                
+                <a href="/shentiewuye/banner6/">
+                    <h3>深铁城服轮播图</h3>
+                    <button><img src="/styles/index/images/icon_right.png" alt=""></button>
+                </a>
+                
+                <a href="/shentiewuye/wuyegaikuang/">
+                    <h3>城服概况</h3>
+                    <button><img src="/styles/index/images/icon_right.png" alt=""></button>
+                </a>
+                
+                <a href="/shentiewuye/wuyedongtai/">
+                    <h3>城服动态</h3>
+                    <button><img src="/styles/index/images/icon_right.png" alt=""></button>
+                </a>
+                
+                <a href="/shentiewuye/xiangmuguanli/">
+                    <h3>项目管理</h3>
+                    <button><img src="/styles/index/images/icon_right.png" alt=""></button>
+                </a>
+                
+                <a href="/shentiewuye/kehufuwu/">
+                    <h3>客户服务</h3>
+                    <button><img src="/styles/index/images/icon_right.png" alt=""></button>
+                </a>
+                
+                <a href="/shentiewuye/shequwenhua/">
+                    <h3>社区文化 </h3>
+                    <button><img src="/styles/index/images/icon_right.png" alt=""></button>
+                </a>
+                
+            </div>
+        </li>
+
+        <li>
+            <div class="title title_blue">
+               <h3>深铁咨询</h3>
+                <a href="/stzx/">更多</a>
+            </div>
+            <div class="news_img"><img src="https://www.szmc.net/stzx/a/C1594973931664.jpg" alt=""></div>
+            <div class="news_list news_list_blue">
+                
+                <a href="/stzx/stzxlbt/">
+                    <h3>深铁咨询轮播图</h3>
+                    <button><img src="/styles/index/images/icon_right.png" alt=""></button>
+                </a>
+                
+                <a href="/stzx/gsgk/">
+                    <h3>深铁咨询概况</h3>
+                    <button><img src="/styles/index/images/icon_right.png" alt=""></button>
+                </a>
+                
+                <a href="/stzx/xwzx/">
+                    <h3>新闻资讯 </h3>
+                    <button><img src="/styles/index/images/icon_right.png" alt=""></button>
+                </a>
+                
+                <a href="/stzx/gszz/">
+                    <h3>公司资质 </h3>
+                    <button><img src="/styles/index/images/icon_right.png" alt=""></button>
+                </a>
+                
+                <a href="/stzx/gsyj/">
+                    <h3>公司业绩 </h3>
+                    <button><img src="/styles/index/images/icon_right.png" alt=""></button>
+                </a>
+                
+            </div>
+        </li>
+
+        <li>
+            <div class="title title_orange">
+               <h3>运营管理办公室</h3>
+                <a href="/yyglbgs/">更多</a>
+            </div>
+            <div class="news_img"><img src="https://www.szmc.net/yyglbgs/a/C1598957006517.jpg" alt=""></div>
+            <div class="news_list news_list_orange">
+                
+                <a href="/yyglbgs/yyglbgslbt/">
+                    <h3>运营管理办公室轮播图</h3>
+                    <button><img src="/styles/index/images/icon_right.png" alt=""></button>
+                </a>
+                
+                <a href="/yyglbgs/yxyw/">
+                    <h3>一线业务 </h3>
+                    <button><img src="/styles/index/images/icon_right.png" alt=""></button>
+                </a>
+                
+                <a href="/yyglbgs/abqgl/">
+                    <h3>安保区管理 </h3>
+                    <button><img src="/styles/index/images/icon_right.png" alt=""></button>
+                </a>
+                
+                <a href="/yyglbgs/kjyy/">
+                    <h3>科技运管 </h3>
+                    <button><img src="/styles/index/images/icon_right.png" alt=""></button>
+                </a>
+                
+                <a href="/yyglbgs/flfg/">
+                    <h3>法律法规 </h3>
+                    <button><img src="/styles/index/images/icon_right.png" alt=""></button>
+                </a>
+                
+            </div>
+        </li>
+
+        <li>
+            <div class="title title_orange">
+                <h3>地铁义工联</h3>
+                <a href="/home/dtyigonglian/">更多</a>
+            </div>
+            <div class="news_img"><img src="https://www.szmc.net/home/dtyigonglian/a/C1598956588210S.png" alt=""></div>
+            <div class="news_list news_list_orange">
+                
+                <a href="/home/dtyigonglian/dtyigongjianjie/">
+                    <h3>地铁义工联合会简介</h3>
+                    <button><img src="/styles/index/images/icon_right.png" alt=""></button>
+                </a>
+                
+                <a href="/home/dtyigonglian/dtyigongtese/">
+                    <h3>地铁义工特色</h3>
+                    <button><img src="/styles/index/images/icon_right.png" alt=""></button>
+                </a>
+                
+                <a href="/home/dtyigonglian/dtyigongyiwufuwu/">
+                    <h3>地铁义工的义务与服务</h3>
+                    <button><img src="/styles/index/images/icon_right.png" alt=""></button>
+                </a>
+                
+                <a href="/home/dtyigonglian/dtyigongxys/">
+                    <h3>地铁义工工作协议书</h3>
+                    <button><img src="/styles/index/images/icon_right.png" alt=""></button>
+                </a>
+                
+                <a href="/home/dtyigonglian/dtyigongbmc/">
+                    <h3>地铁义工报名处</h3>
+                    <button><img src="/styles/index/images/icon_right.png" alt=""></button>
+                </a>
+                
+                <a href="/home/dtyigonglian/dtyigongmz/">
+                    <h3>深圳市地铁义工联免责</h3>
+                    <button><img src="/styles/index/images/icon_right.png" alt=""></button>
+                </a>
+                
+            </div>
+        </li>
+        <li>
+            <div class="title">
+                <h3>招标招商</h3>
+                <a href="/zhaobiaozhaoshang/">更多</a>
+            </div>
+            <div class="news_img"><img src="https://www.szmc.net/zhaobiaozhaoshang/a/C1586485391251.png" alt=""></div>
+            <div class="news_list">
+                
+                <a href="/zhaobiaozhaoshang/banner7/">
+                    <h3>招标招商轮播图</h3>
+                    <button><img src="/styles/index/images/icon_right.png" alt=""></button>
+                </a>
+                
+                <a href="/zhaobiaozhaoshang/zhaobiaogonggao/">
+                    <h3>招标公告</h3>
+                    <button><img src="/styles/index/images/icon_right.png" alt=""></button>
+                </a>
+                
+                <a href="/zhaobiaozhaoshang/zhaoshanggonggao/">
+                    <h3>招商公告</h3>
+                    <button><img src="/styles/index/images/icon_right.png" alt=""></button>
+                </a>
+                
+            </div>
+        </li>
+        <li>
+            <div class="title">
+                <h3>人力资源</h3>
+                <a href="https://www.szmc.net/rl">更多</a>
+            </div>
+            <div class="news_img"><img src="https://www.szmc.net/renliziyua/a/C1586829509935.png" alt=""></div>
+            <div class="news_list luobo">                
+                <!--<a href="">
+                    <h3></h3>
+                    <button><img src="" alt=""></button>
+                </a>-->
+            </div>
+        </li>
+        <li>
+            <div class="title">
+                <h3>地铁保护</h3>
+                <a href="/shentiejianshe/ditiebaohu/">更多</a>
+            </div>
+            <div class="news_img"><img src="https://www.szmc.net/shentiejianshe/ditiebaohu/a/C1598958351152S.png" alt=""></div>
+            <div class="news_list">
+                
+                <a href="/shentiejianshe/ditiebaohu/anbaoqu/">
+                    <h3>安保区范围图</h3>
+                    <button><img src="/styles/index/images/icon_right.png" alt=""></button>
+                </a>
+                
+                <a href="/shentiejianshe/ditiebaohu/gzszwfw/">
+                    <h3>广东省政务服务网</h3>
+                    <button><img src="/styles/index/images/icon_right.png" alt=""></button>
+                </a>
+                
+                <a href="/shentiejianshe/ditiebaohu/biaogexiazai/">
+                    <h3>表格下载</h3>
+                    <button><img src="/styles/index/images/icon_right.png" alt=""></button>
+                </a>
+                
+                <a href="/shentiejianshe/ditiebaohu/falvfagui2/">
+                    <h3>法律法规</h3>
+                    <button><img src="/styles/index/images/icon_right.png" alt=""></button>
+                </a>
+                
+                <a href="/shentiejianshe/ditiebaohu/banshizhinan/">
+                    <h3>办事须知</h3>
+                    <button><img src="/styles/index/images/icon_right.png" alt=""></button>
+                </a>
+                
+                <a href="/shentiejianshe/ditiebaohu/abqxmsbrk/">
+                    <h3>安保区项目申报入口</h3>
+                    <button><img src="/styles/index/images/icon_right.png" alt=""></button>
+                </a>
+                
+            </div>
+        </li>
+    </ul>
+</div>
+<!-- 右侧悬浮框 -->
+    <div id="tel_right" style="position:fixed;right:10px;top:60%;z-index:10001">
+    	<a id="closeA" style="width: 18px;height: 18px;position:absolute;top:0px;right:4px;text-decoration: none;color: #333;font-size: 12px;background: url(/styles/index/images/close-zw.png) no-repeat center center;title=" 关闭""="" href="javascript:void(0);" onclick="ShowH()"></a>
+    	
+    	<a href="http://www.gdzwfw.gov.cn/portal/branch-hall?orgCode=708437873" title="广东省政务服务网" target="_blank">
+    		<img src="https://www.szmc.net/shentiejianshe/ditiebaohu/gzszwfw/a/A93928_1634361520939.png" width="180">
+    	</a>
+    	 
+    </div>
+    <script type="text/javascript">function ShowH(){document.getElementById('tel_right').style.display='none';}</script>
+    <!-- 右侧悬浮框 end -->
+	
+		<!-- 右侧悬浮框 -->
+    <div id="tel2_right" style="position:fixed;right:10px;top:70%;z-index:10001">
+    	<a id="closeB" style="width: 18px;height: 18px;position:absolute;top:0px;right:4px;text-decoration: none;color: #333;font-size: 12px;background: url(/styles/index/images/close-zw.png) no-repeat center center;title=" 关闭""="" href="javascript:void(0);" onclick="ShowH2()"></a>
+    	
+    	<a href="https://szmc-intweb.shenzhenmc.com/app/feature/feedback-metro/#/" title="董事长信箱" target="_blank">
+    		<img src="https://www.szmc.net/shentiejianshe/ditiebaohu/gzszwfw/a/C93928_1634361520939.png" width="180">
+    	</a>
+    	 
+    </div>
+    <script type="text/javascript">function ShowH2(){document.getElementById('tel2_right').style.display='none';}</script>
+    <!-- 右侧悬浮框 end -->
+	
+<div class="footer">
+        <div class="inner clearfix">
+        <div class="footer_left clearfix">
+            <p class="on">
+                友情链接：
+                
+                <a href="https://cg.shenzhenmc.com/" target="_blank">深圳地铁智能招采管理平台</a>
+                
+                <a href="http://www.shenzhentong.com/" target="_blank">深圳通</a>
+                
+                <a href="http://fgw.sz.gov.cn/" target="_blank">深圳发改委</a>
+                
+                <a href="http://pnr.sz.gov.cn/" target="_blank">深圳市规划和自然资源局</a>
+                
+                <a href="http://www.gdzwfw.gov.cn/portal/branch-hall?orgCode=708437873" target="_blank">广东省政务网</a>
+                
+                <a href="http://www.gzmtr.com/" target="_blank">广州地铁</a>
+                
+            </p>
+            <p class="active">
+                
+                <a href="/mianzetiaokuan/">免责条款</a>
+                
+                <a href="/sitemap/">网站地图</a>
+                
+                <a href="javascript:;">隐私安全</a>
+                
+                <a href="javascript:;">版权所有</a>
+                
+                <a href="/shentieyunying/yunyingfuwu/changjianwenti/">常见问题</a>
+                
+            </p>
+            
+            <p>深圳市地铁集团有限公司  版权所有</p>
+            <p>																																																															<p><a href="http://beian.miit.gov.cn/" target="_blank" title="粤ICP备11086602号" style="white-space: normal; color: rgb(127, 127, 127);">粤ICP备11086602号</a>&nbsp; &nbsp;<br/></p></p>
+            
+        </div>
+        <ul class="footer_right clearfix">
+            
+            <li>
+                <img src="https://www.szmc.net/dibuweihu/erweima/a/A83795_1598957547250.png" alt="公众号">
+                <p>公众号</p>
+            </li>
+            
+            <li>
+                <img src="https://www.szmc.net/dibuweihu/erweima/a/A83793_1598957524801.png" alt="APP">
+                <p>APP</p>
+            </li>
+            
+            <li>
+                <img src="https://www.szmc.net/dibuweihu/erweima/a/A83791_1598957506453.png" alt="微博">
+                <p>微博</p>
+            </li>
+            
+        </ul>
+    </div>
+<script>
+var siteurl = "https://www.szmc.net/szmc_m";
+if ((navigator.userAgent.match(/(phone|pad|pod|iPhone|iPod|ios|iPad|Android|Mobile|BlackBerry|IEMobile|MQQBrowser|JUC|Fennec|wOSBrowser|BrowserNG|WebOS|Symbian|Windows Phone)/i))) {
+				   window.location.href=siteurl;
+				}
+
+	$(function(){
+		
+		//数字 字母 汉字
+		function search_v(obj){obj.value = obj.value.replace(/[^\w\u4E00-\u9FA5]/g,"");}
+		//处理ios 产品无法连续输入文字
+		function Input_ValidateCEN(valDom) {
+		    var isInputZh = false;
+		    var search = document.querySelector(valDom);
+		    if(search){
+		    search.addEventListener('compositionstart', function (e) {
+		        isInputZh = true;
+		    }, false);
+		    search.addEventListener('compositionend', function (e) {
+		        isInputZh = false;       
+		        var value = this;
+		        search_v(value );
+		    }, false);
+		    search.addEventListener('input', function (e) {
+		        if (isInputZh) return;
+		        var value = this;
+		        search_v(value );
+		    }, false); 
+		    }
+		}
+		Input_ValidateCEN('.header_search input');
+		
+	    //搜索框交互
+		$('.header_search input').keydown(function(){
+	          if(event.keyCode == 13){  
+					  $('.header_search button').click();
+	          }
+	     });
+		
+		$(document).on('click','.header_search button',function(){
+	          var inval = $.trim($('.header_search input').val());
+	          inval = encodeURI(inval);
+	          window.location.href="https://www.szmc.net/search_resulet/?"+inval;
+	     });
+
+	})	
+</script>
+</div>
+<script>
+	$(function(){
+
+    if($('#sz_OneImg img').length>0){
+        var oneimg = $('#sz_OneImg img')[0].src;
+        //$('.news_img.OneImg>img').attr('src',oneimg);
+        $('#OneImg').html($('#sz_OneImg img')[0]);
+    }
+
+    //处理首页下的子栏目是轮播图的隐藏
+    $('html>body>.news_content>.news_ul>li>.news_list>a>h3').each(function(i,v){
+        var gettxt=$.trim($(this).text());
+        if(gettxt.indexOf("轮播图")!=-1){
+            $(this).parent('a').remove();
+        }
+    });
+
+    //处理首页下的子栏目是投融资业务的隐藏
+    $('html>body>.news_content>.news_ul>li>.news_list>a>h3').each(function(i,v){
+        var gettxt=$.trim($(this).text());
+        if(gettxt.indexOf("投融资业务")!=-1){
+            $(this).parent('a').remove();
+        }
+    });
+
+		$.ajax({
+			type:"post",
+			url:"https://www.szmc.net/rl/humanPost/humanPost_index.do",
+			async:true,
+			success:function(resp){
+				console.log(resp);
+				var str='';
+				$.each(resp, function(i,v) {
+					str+='<a href="https://www.szmc.net/rl/humanFront/humanPC_zhiwei.do?humanPost.fdPostId='+resp[i].id+'&humanPost.fdPostStatus=0">'+
+		                    '<h3>'+resp[i].name+'</h3>'+
+		                    '<button><img src="/styles/index/images/icon_right.png" alt=""></button>'+
+		                '</a>'
+				});
+				$('.news_list.luobo').html(str);
+			}
+		});
+
+	})
+</script>
+<div class="dsnone"><script type="text/javascript">document.write(unescape("%3Cspan id='cnzz_stat_icon_1000120440'%3E%3C/span%3E%3Cscript src='https://s22.cnzz.com/z_stat.php%3Fid%3D1000120440%26show%3Dpic1' type='text/javascript'%3E%3C/script%3E"));</script></div>
+</body>
+</html>

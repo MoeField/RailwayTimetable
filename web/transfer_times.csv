@@ -1,0 +1,2 @@
+id,from_station,to_station,from_line,to_line,transfer_type,walk_minutes,run_minutes,source,contributor,measured_at,note
+T001,琶洲,琶洲,地铁,城际,in_station,10,,实测,项目用户,2026-12-22,反向（地铁→城际）实测至少10分钟；未细分8号线/11号线，暂按统一10分钟

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>深圳地铁</title>
+    <meta name="keywords" content="深圳地铁">
+    <meta name="description" content="深圳地铁">
+    <meta name="renderer" content="webkit">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <link rel="stylesheet" href="/styles/index/css/all.css">
+    <script type="text/javascript" src="/styles/index/js/jquery-1.11.3.min.js"></script>
+    <script type="text/javascript" src="/styles/index/js/base.js"></script>
+</head>
+<body><h1 align="center">此网页不允许被查看详细或页面不存在<h1/>
+<div class="header clearfix">
+    
+<script>
+var siteurl = "www.szmc.net";
+if ((navigator.userAgent.match(/(phone|pad|pod|iPhone|iPod|ios|iPad|Android|Mobile|BlackBerry|IEMobile|MQQBrowser|JUC|Fennec|wOSBrowser|BrowserNG|WebOS|Symbian|Windows Phone)/i))) {
+				   window.location.href=siteurl;
+				}
+
+	$(function(){
+		
+		//数字 字母 汉字
+		function search_v(obj){obj.value = obj.value.replace(/[^\w\u4E00-\u9FA5]/g,"");}
+		//处理ios 产品无法连续输入文字
+		function Input_ValidateCEN(valDom) {
+		    var isInputZh = false;
+		    var search = document.querySelector(valDom);
+		    if(search){
+		    search.addEventListener('compositionstart', function (e) {
+		        isInputZh = true;
+		    }, false);
+		    search.addEventListener('compositionend', function (e) {
+		        isInputZh = false;       
+		        var value = this;
+		        search_v(value );
+		    }, false);
+		    search.addEventListener('input', function (e) {
+		        if (isInputZh) return;
+		        var value = this;
+		        search_v(value );
+		    }, false); 
+		    }
+		}
+		Input_ValidateCEN('.header_search input');
+		
+	    //搜索框交互
+		$('.header_search input').keydown(function(){
+	          if(event.keyCode == 13){  
+					  $('.header_search button').click();
+	          }
+	     });
+		
+		$(document).on('click','.header_search button',function(){
+	          var inval = $.trim($('.header_search input').val());
+	          inval = encodeURI(inval);
+	          window.location.href="https://www.szmc.net/search_resulet/?"+inval;
+	     });
+	})	
+</script>
+</div>
+</body>
+</html>
+<script type="text/javascript">
+   //栏目访问,访问类型(1为栏目,2为文章)
+     function columnStat(columnId){
+      try {
+        $.get("siteStatistics/siteStatistics_add_save.do?fdStatType=1&fdStatTargetId=" 
+           + columnId + "&rd="+ Math.random());
+         } catch (error) {
+        }
+      }
+
+    //文章访问,访问类型(1为栏目,2为文章)
+     function articleStat(articleId){
+      try {
+        $.get("siteStatistics/siteStatistics_add_save.do?fdStatType=2&fdStatTargetId=" 
+       + articleId + "&rd="+ Math.random());
+       } catch (error) {
+      }
+    }
+    $(function() {
+      var coluId="3169";
+      columnStat(coluId);
+   })
+</script>

@@ -1,0 +1,401 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API via overpass-rust v.0.3.6",
+  "osm3s": {
+    "timestamp_osm_base": "2026-12-21T15:36:47Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "node",
+  "id": 3141113475,
+  "lat": 23.1882242,
+  "lon": 112.8497011,
+  "tags": {
+    "alt_name": "三水西站;Sanshui West;Sanshui West Railway Station;Sanshuixi Railway Station",
+    "name": "三水西",
+    "name:en": "Sanshuixi",
+    "name:zh": "三水西",
+    "operator": "中国铁路广州局集团有限公司",
+    "railway": "station",
+    "railway:ref": "24095",
+    "railway:traffic_mode": "freight",
+    "train": "yes",
+    "wikidata": "Q17012872",
+    "wikipedia": "zh:三水西站"
+  }
+},
+{
+  "type": "node",
+  "id": 3676379819,
+  "lat": 23.5876168,
+  "lon": 112.4209761,
+  "tags": {
+    "alt_name": "广宁站;广宁火车站;Guangning Railway Station",
+    "name": "广宁",
+    "name:en": "Guangning",
+    "name:zh": "广宁",
+    "operator": "中国铁路广州局集团有限公司",
+    "public_transport": "station",
+    "railway": "station",
+    "start_date": "2014-12-26",
+    "train": "yes",
+    "wikidata": "Q19852479"
+  }
+},
+{
+  "type": "node",
+  "id": 5652318543,
+  "lat": 23.2205097,
+  "lon": 112.8405188,
+  "tags": {
+    "alt_name": "云东海站;云东海火车站;Yundonghai Railway Station",
+    "name": "云东海",
+    "name:en": "Yundonghai",
+    "name:zh": "云东海",
+    "public_transport": "station",
+    "railway": "station",
+    "train": "yes",
+    "wikidata": "Q28415070"
+  }
+},
+{
+  "type": "node",
+  "id": 5652369240,
+  "lat": 23.1133832,
+  "lon": 112.5083491,
+  "tags": {
+    "alt_name": "端州站;端州火车站;Duanzhou Railway Station",
+    "name": "端州",
+    "name:en": "Duanzhou",
+    "name:zh": "端州",
+    "public_transport": "station",
+    "railway": "station",
+    "train": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 5652369253,
+  "lat": 23.1998391,
+  "lon": 112.5646573,
+  "tags": {
+    "alt_name": "水坑站;水坑火车站;Shuikeng Railway Station",
+    "name": "水坑",
+    "name:en": "Shuikeng",
+    "name:zh": "水坑",
+    "railway": "station",
+    "railway:ref": "24107",
+    "train": "yes",
+    "wikidata": "Q17028433",
+    "wikipedia": "zh:水坑站"
+  }
+},
+{
+  "type": "node",
+  "id": 5652369262,
+  "lat": 23.2731227,
+  "lon": 112.7493259,
+  "tags": {
+    "alt_name": "四会站;四会火车站;Sihui Railway Station",
+    "name": "四会",
+    "name:en": "Sihui",
+    "name:zh": "四会",
+    "public_transport": "station",
+    "railway": "station",
+    "train": "yes",
+    "wikidata": "Q16220509"
+  }
+},
+{
+  "type": "node",
+  "id": 5652369315,
+  "lat": 23.2509550,
+  "lon": 112.7656057,
+  "tags": {
+    "alt_name": "大沙站;大沙火车站;Dasha Railway Station",
+    "name": "大沙",
+    "name:en": "Dasha",
+    "name:zh": "大沙",
+    "railway": "station",
+    "railway:ref": "24098",
+    "train": "yes",
+    "wikidata": "Q17023658",
+    "wikipedia": "zh:大沙站"
+  }
+},
+{
+  "type": "node",
+  "id": 5652369316,
+  "lat": 23.2713714,
+  "lon": 112.7013923,
+  "tags": {
+    "alt_name": "依坑站;依坑火车站;Yikeng Railway Station",
+    "name": "依坑",
+    "name:en": "Yikeng",
+    "name:zh": "依坑",
+    "railway": "station",
+    "railway:ref": "24101",
+    "train": "yes",
+    "wikidata": "Q17017859",
+    "wikipedia": "zh:依坑站"
+  }
+},
+{
+  "type": "node",
+  "id": 6169134982,
+  "lat": 23.2563323,
+  "lon": 112.8071078,
+  "tags": {
+    "alt_name": "大旺站;大旺火车站;Dawang Railway Station",
+    "name": "大旺",
+    "name:en": "Dawang",
+    "name:zh": "大旺",
+    "public_transport": "station",
+    "railway": "station",
+    "train": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 6961702890,
+  "lat": 23.1766514,
+  "lon": 112.5819817,
+  "tags": {
+    "alt_name": "鼎湖山站;鼎湖山火车站;Dinghushan Railway Station",
+    "name": "鼎湖山",
+    "name:en": "Dinghushan",
+    "name:zh": "鼎湖山",
+    "public_transport": "station",
+    "railway": "station",
+    "train": "yes",
+    "wikidata": "Q28410415"
+  }
+},
+{
+  "type": "node",
+  "id": 7453106321,
+  "lat": 23.0847101,
+  "lon": 112.4458361,
+  "tags": {
+    "alt_name": "肇庆站;肇庆火车站;Zhaoqing Railway Station",
+    "name": "肇庆",
+    "name:en": "Zhaoqing",
+    "name:zh": "肇庆",
+    "operator": "中国铁路广州局集团有限公司",
+    "public_transport": "station",
+    "railway": "station",
+    "railway:ref": "24113;23857",
+    "train": "yes",
+    "wikidata": "Q8070610",
+    "wikipedia": "zh:肇庆站"
+  }
+},
+{
+  "type": "node",
+  "id": 7463907644,
+  "lat": 23.0135699,
+  "lon": 112.8948904,
+  "tags": {
+    "alt_name": "丹灶站;丹灶火车站;Danzao Railway Station",
+    "name": "丹灶",
+    "name:en": "Danzao",
+    "operator": "中国铁路广州局集团有限公司",
+    "public_transport": "station",
+    "railway": "station",
+    "train": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 8440342290,
+  "lat": 22.9542655,
+  "lon": 112.4032496,
+  "tags": {
+    "name": "新桥镇",
+    "name:en": "Xinqiaozhen",
+    "name:zh": "新桥镇",
+    "railway": "station",
+    "railway:ref": "24125",
+    "wikidata": "Q17025394",
+    "wikipedia": "zh:新桥镇站"
+  }
+},
+{
+  "type": "node",
+  "id": 8440342291,
+  "lat": 23.0162761,
+  "lon": 112.4364504,
+  "tags": {
+    "name": "高要",
+    "name:en": "Gaoyao",
+    "name:zh": "高要",
+    "railway": "station",
+    "railway:ref": "24122",
+    "wikidata": "Q17062236",
+    "wikipedia": "zh:高要站"
+  }
+},
+{
+  "type": "node",
+  "id": 8440342292,
+  "lat": 23.1553919,
+  "lon": 112.5475180,
+  "tags": {
+    "name": "鼎湖",
+    "name:en": "Dinghu",
+    "name:zh": "鼎湖",
+    "public_transport": "station",
+    "railway": "station",
+    "wikidata": "Q17062792",
+    "wikipedia": "zh:鼎湖站"
+  }
+},
+{
+  "type": "node",
+  "id": 8440342293,
+  "lat": 23.1625620,
+  "lon": 112.8829658,
+  "tags": {
+    "alt_name": "三水火车站",
+    "name": "三水",
+    "name:en": "Sanshui",
+    "name:zh": "三水",
+    "operator": "中国铁路广州局集团有限公司",
+    "railway": "station",
+    "railway:ref": "24062",
+    "train": "yes",
+    "wikidata": "Q17012861",
+    "wikipedia": "zh:三水站"
+  }
+},
+{
+  "type": "node",
+  "id": 9195330007,
+  "lat": 23.2173959,
+  "lon": 112.6581162,
+  "tags": {
+    "name": "肇庆东",
+    "name:en": "Zhaoqingdong",
+    "name:zh": "肇庆东",
+    "public_transport": "station",
+    "railway": "station",
+    "railway:ref": "23909",
+    "wikidata": "Q18658087"
+  }
+},
+{
+  "type": "node",
+  "id": 9195330008,
+  "lat": 23.2166847,
+  "lon": 112.6549780,
+  "tags": {
+    "name": "鼎湖东",
+    "name:en": "Dinghu East",
+    "name:zh": "鼎湖东",
+    "public_transport": "station",
+    "railway": "station"
+  }
+},
+{
+  "type": "node",
+  "id": 9195330012,
+  "lat": 23.1874040,
+  "lon": 112.9135497,
+  "tags": {
+    "name": "三水北",
+    "name:en": "Sanshui North",
+    "name:zh": "三水北",
+    "operator": "广东城际铁路运营有限公司",
+    "public_transport": "station",
+    "railway": "station",
+    "wikidata": "Q28415073",
+    "wikimedia_commons": "Category:Sanshuibei Railway Station",
+    "wikipedia": "en:Sanshui North railway station"
+  }
+},
+{
+  "type": "node",
+  "id": 9527375843,
+  "lat": 23.1158845,
+  "lon": 112.8659875,
+  "tags": {
+    "alt_name": "三水南站",
+    "name": "三水南",
+    "name:en": "Sanshuinan",
+    "name:zh": "三水南",
+    "operator": "中国铁路广州局集团有限公司",
+    "public_transport": "station",
+    "railway": "station",
+    "train": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 11607169593,
+  "lat": 22.8871377,
+  "lon": 112.8000601,
+  "tags": {
+    "name": "高明",
+    "public_transport": "station",
+    "railway": "station",
+    "train": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 11610116803,
+  "lat": 22.8693979,
+  "lon": 112.5692198,
+  "tags": {
+    "name": "佛肇",
+    "public_transport": "station",
+    "railway": "station",
+    "railway:position:exact:广湛高速": "84.799",
+    "train": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 12214147621,
+  "lat": 23.0742347,
+  "lon": 112.3279474,
+  "tags": {
+    "name": "肇庆西",
+    "operator": "中国铁路广州局集团有限公司",
+    "public_transport": "no",
+    "railway": "station",
+    "train": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 12382150910,
+  "lat": 23.0474967,
+  "lon": 112.7589989,
+  "tags": {
+    "name": "金利",
+    "public_transport": "station",
+    "railway": "station",
+    "train": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 12509433759,
+  "lat": 23.1468845,
+  "lon": 112.9357252,
+  "tags": {
+    "construction": "station",
+    "name": "莲子塘",
+    "operator": "佛山市地铁运营有限公司",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes"
+  }
+}
+
+  ]
+}

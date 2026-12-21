@@ -1,0 +1,82 @@
+import unittest
+
+from fastapi.testclient import TestClient
+
+from railwaytimetable.api import app
+
+
+class ApiTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.client = TestClient(app)
+
+    def test_health(self):
+        r = self.client.get("/api/health")
+        self.assertEqual(r.status_code, 200)
+        body = r.json()
+        self.assertEqual(body["status"], "ok")
+        self.assertEqual(body["service_date"], "2026-12-22")
+        self.assertEqual(body["intercity_stations"], 105)
+        self.assertEqual(body["bus_intercity_lines"], 6)
+        self.assertEqual(body["ticket_12306_lines"], 4)
+        self.assertEqual(body["intercity_trips"], 467)
+        self.assertEqual(body["intercity_trips_by_service_class"], {"bus_intercity": 327, "ticket_12306": 140})
+        self.assertEqual(body["metro_patterns"], 80)
+        self.assertGreaterEqual(body["transfer_time_entries"], 1)
+        self.assertEqual(body["transfer_time_errors"], [])
+
+    def test_plan(self):
+        r = self.client.post(
+            "/api/plan",
+            json={
+                "origin": "metro:广州:广州东站",
+                "destination": "rail:深圳",
+                "departure_time": "08:30",
+            },
+        )
+        self.assertEqual(r.status_code, 200)
+        body = r.json()
+        self.assertEqual(body["arrival_time"], "09:57")
+        self.assertEqual(body["service_date"], "2026-12-22")
+        self.assertEqual(body["legs"][0]["type"], "walk")
+
+    def test_unknown_station_is_404(self):
+        r = self.client.post(
+            "/api/plan",
+            json={"origin": "rail:不存在", "destination": "rail:深圳", "departure_time": "08:00"},
+        )
+        self.assertEqual(r.status_code, 404)
+
+    def test_plan_transfer_mode(self):
+        r = self.client.post(
+            "/api/plan",
+            json={
+                "origin": "rail:广州长隆",
+                "destination": "metro:广州:汉溪长隆",
+                "departure_time": "08:00",
+                "transfer_mode": "run",
+            },
+        )
+        self.assertEqual(r.status_code, 200)
+        body = r.json()
+        self.assertEqual(body["transfer_mode"], "run")
+        self.assertEqual(body["legs"][0]["transfer_type"], "out_of_station")
+        self.assertLess(body["legs"][0]["minutes"], 10.0)
+
+    def test_station_categories(self):
+        r = self.client.get("/api/stations")
+        self.assertEqual(r.status_code, 200)
+        by_id = {s["id"]: s for s in r.json()}
+        self.assertEqual(by_id["rail:广州白云"]["service_class"], "both")
+        self.assertEqual(by_id["rail:广州东"]["service_class"], "ticket_12306")
+        self.assertEqual(by_id["rail:惠州北"]["service_class"], "bus_intercity")
+        self.assertEqual(by_id["rail:佛山西"]["service_class"], "bus_intercity")
+
+    def test_map_page(self):
+        r = self.client.get("/map.html")
+        self.assertEqual(r.status_code, 200)
+        self.assertIn("路径规划", r.text)
+
+
+if __name__ == "__main__":
+    unittest.main()

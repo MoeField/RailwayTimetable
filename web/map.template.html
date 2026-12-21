@@ -1,0 +1,536 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>广州—东莞—深圳 公交化城际 + 仅12306 + 地铁 整合地图与路径规划</title>
+  <link rel="stylesheet" href="./vendor/leaflet/leaflet.css">
+  <style>
+    :root {
+      --ink: #0f172a;
+      --muted: #64748b;
+      --paper: #f8fafc;
+      --rail: #b91c1c;
+      --metro: #334155;
+      --line: #e2e8f0;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; color: var(--ink); background: var(--paper); }
+    #app { display: flex; height: 100%; }
+    #sidebar { width: 370px; flex: 0 0 370px; height: 100%; overflow: auto; background: #fff; border-right: 1px solid var(--line); padding: 20px 18px 26px; z-index: 1000; }
+    #map { flex: 1; height: 100%; background: #eef2f6; }
+    h1 { font-size: 20px; line-height: 1.35; margin: 0 0 6px; letter-spacing: .01em; }
+    .sub { color: var(--muted); font-size: 12px; line-height: 1.6; margin-bottom: 14px; }
+    .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 12px 0 16px; }
+    .stat { background: #f8fafc; border: 1px solid var(--line); border-radius: 9px; padding: 9px 10px; }
+    .stat b { display: block; font-size: 18px; line-height: 1.2; }
+    .stat span { color: var(--muted); font-size: 11px; }
+    .basemap-control { background: #f8fafc; border: 1px solid var(--line); border-radius: 9px; padding: 9px 10px 8px; margin: 0 0 16px; }
+    .basemap-control label { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 11.5px; color: var(--muted); margin-bottom: 6px; }
+    .basemap-control output { color: #334155; font-variant-numeric: tabular-nums; }
+    .basemap-control input[type="range"] { width: 100%; margin: 0; accent-color: #0f172a; cursor: pointer; }
+    .basemap-control input[type="range"]:disabled { cursor: not-allowed; opacity: .45; }
+    .static-note { margin: 0 0 8px; padding: 7px 9px; border-radius: 7px; background: #fff7ed; border: 1px solid #fed7aa; color: #9a3412; font-size: 11.5px; line-height: 1.55; }
+    .search-wrap { position: relative; margin: 0 0 14px; }
+    #search { width: 100%; font: inherit; font-size: 14px; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 9px; outline: none; background: #fff; }
+    #search:focus { border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37,99,235,.12); }
+    .hint { color: var(--muted); font-size: 11px; margin-top: 5px; }
+    .section-title { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 18px 0 8px; }
+    #details { border: 1px solid var(--line); background: #f8fafc; border-radius: 10px; padding: 11px 12px; font-size: 12.5px; line-height: 1.65; min-height: 92px; }
+    #details .name { font-size: 15px; font-weight: 700; margin-bottom: 2px; }
+    #details .muted { color: var(--muted); }
+    #details .lines { margin: 6px 0; }
+    #details .coords { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; color: #334155; }
+    .station-actions { display: flex; gap: 6px; margin-top: 9px; }
+    .station-actions button { flex: 1; font: inherit; font-size: 11px; line-height: 1.2; padding: 6px 7px; border: 1px solid #cbd5e1; border-radius: 6px; background: #fff; color: #0f172a; cursor: pointer; }
+    .station-actions button:hover { border-color: #0f172a; background: #f8fafc; }
+    .station-actions button[data-station-role="origin"] { border-color: #86efac; color: #166534; }
+    .station-actions button[data-station-role="destination"] { border-color: #fca5a5; color: #991b1b; }
+    .planner { border: 1px solid var(--line); border-radius: 10px; padding: 10px; background: #fff; margin-bottom: 16px; }
+    .planner input { width: 100%; font: inherit; font-size: 13px; padding: 9px 10px; border: 1px solid #cbd5e1; border-radius: 8px; outline: none; background: #fff; margin-bottom: 8px; }
+    .planner input:focus { border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37,99,235,.12); }
+    .planner-row { display: flex; gap: 8px; align-items: center; }
+    .planner-row input[type="time"] { width: 112px; flex: 0 0 112px; margin-bottom: 0; }
+    .planner-row button { flex: 1; font: inherit; font-size: 14px; font-weight: 700; padding: 9px 10px; border: 0; border-radius: 8px; background: #0f172a; color: #fff; cursor: pointer; }
+    .planner-row button:hover { background: #1e293b; }
+    .planner-row button:disabled { background: #94a3b8; cursor: wait; }
+    .planner-options { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 9px; color: var(--muted); font-size: 12px; }
+    .planner-options select { font: inherit; font-size: 12px; padding: 6px 9px; border: 1px solid #cbd5e1; border-radius: 7px; background: #fff; color: #0f172a; }
+    #plan-result { margin-top: 10px; font-size: 12px; line-height: 1.55; }
+    .plan-head { font-weight: 700; margin-bottom: 8px; }
+    .plan-head span { display: block; font-weight: 400; color: var(--muted); margin-top: 2px; }
+    .plan-leg { border-left: 3px solid #cbd5e1; padding: 2px 0 2px 8px; margin: 8px 0; }
+    .plan-leg .plan-leg-top { font-size: 13px; }
+    .plan-leg .badge { display: inline-block; font-size: 10px; font-weight: 700; padding: 1px 5px; border-radius: 4px; margin-right: 5px; vertical-align: 1px; }
+    .plan-leg .badge.bus_intercity { background: #dcfce7; color: #166534; }
+    .plan-leg .badge.ticket_12306 { background: #fee2e2; color: #991b1b; }
+    .plan-leg .badge.metro { background: #e2e8f0; color: #334155; }
+    .plan-leg .plan-line { color: var(--muted); font-size: 11px; }
+    .plan-leg .plan-route { margin: 2px 0; }
+    .plan-leg .plan-meta { color: var(--muted); font-size: 11px; }
+    .plan-leg.transfer { border-left-color: #94a3b8; color: #475569; font-size: 11.5px; }
+    .plan-error { color: #b91c1c; background: #fef2f2; border: 1px solid #fecaca; border-radius: 8px; padding: 8px 9px; }
+    .plan-empty { color: var(--muted); }
+    .legend { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; font-size: 12px; margin: 6px 0 12px; }
+    .legend div { display: flex; align-items: center; gap: 7px; }
+    .dot { width: 11px; height: 11px; border-radius: 50%; display: inline-block; border: 2px solid #fff; box-shadow: 0 0 0 1px #94a3b8; }
+    .line-swatch { width: 18px; height: 0; border-top: 3px solid; display: inline-block; }
+    .line-swatch.dashed { border-top-style: dashed; }
+    .note { color: var(--muted); font-size: 11.5px; line-height: 1.7; border-top: 1px solid var(--line); padding-top: 12px; }
+    .note b { color: #334155; }
+    a.button { display: inline-block; margin-top: 12px; padding: 8px 11px; border: 1px solid #cbd5e1; border-radius: 8px; color: #0f172a; text-decoration: none; font-size: 12px; background: #fff; }
+    a.button:hover { border-color: #94a3b8; }
+    .leaflet-tooltip.rail-label { display: none !important; background: rgba(255,255,255,.88) !important; border: 0 !important; box-shadow: none !important; color: #7f1d1d !important; font-size: 10.5px !important; font-weight: 600; padding: 1px 3px !important; pointer-events: none; white-space: nowrap; }
+    #map.show-rail-labels .leaflet-tooltip.rail-label { display: block !important; }
+    .leaflet-tooltip.rail-label.bus_intercity { color: #047857 !important; }
+    .leaflet-tooltip.rail-label.ticket_12306 { color: #b91c1c !important; }
+    .leaflet-tooltip.rail-label.both { color: #6d28d9 !important; }
+    .rail-label::before { display: none !important; }
+    .metro-tip { background: rgba(15,23,42,.9) !important; color: #fff !important; border: 0 !important; font-size: 11px !important; }
+    .popup { min-width: 190px; font-size: 12.5px; line-height: 1.6; color: #0f172a; }
+    .popup .pname { font-size: 15px; font-weight: 700; }
+    .popup .pmuted { color: #64748b; font-size: 11.5px; }
+    .popup .pcoords { font-family: ui-monospace, Menlo, monospace; font-size: 11px; margin-top: 5px; color: #334155; }
+    .leaflet-control-layers { border-radius: 10px !important; box-shadow: 0 6px 22px rgba(15,23,42,.16) !important; }
+    .leaflet-control-layers-expanded { padding: 10px 12px !important; font-size: 12px; }
+    .leaflet-control-attribution { font-size: 10px; }
+    @media (max-width: 780px) {
+      #app { flex-direction: column-reverse; }
+      #sidebar { width: 100%; flex: 0 0 44vh; height: 44vh; border-right: 0; border-top: 1px solid var(--line); padding: 14px 14px 22px; }
+      #map { height: 56vh; flex: 1 1 auto; width: 100%; }
+      .stats { grid-template-columns: repeat(4, 1fr); }
+      .stat b { font-size: 15px; }
+      .stat span { font-size: 10px; }
+    }
+  </style>
+</head>
+<body>
+<div id="app">
+  <aside id="sidebar">
+    <h1>广州—东莞—深圳<br>公交化城际 · 仅12306 · 地铁<br>整合地图与路径规划</h1>
+    <div class="sub">数据日期 2026-12-22 · 公交化城际六线完整 · 仅12306城际 · 地铁 · 底图：高德 GCJ-02</div>
+    <div class="stats">
+      <div class="stat"><b id="stat-rail">—</b><span>城际/国铁站</span></div>
+      <div class="stat"><b id="stat-metro">—</b><span>地铁站</span></div>
+      <div class="stat"><b id="stat-lines">—</b><span>线路</span></div>
+      <div class="stat"><b id="stat-total">—</b><span>车站合计</span></div>
+    </div>
+    <div class="basemap-control">
+      <label for="basemap-opacity">高德底图透明度 <output id="basemap-opacity-value">100%</output></label>
+      <input id="basemap-opacity" type="range" min="0" max="100" value="100" step="1" aria-label="高德底图透明度">
+    </div>
+    <div class="section-title">路径规划</div>
+    <div class="planner">
+      <div id="static-note" class="static-note" hidden>GitHub Pages 静态版：地图、车站和换乘数据可浏览；路径规划需要本地运行 FastAPI 服务。</div>
+      <input id="plan-origin" list="station-list" autocomplete="off" placeholder="起点，例如：广州东 / 体育西路 / 佛山西">
+      <input id="plan-dest" list="station-list" autocomplete="off" placeholder="终点，例如：深圳机场 / 深圳北站 / 肇庆">
+      <div class="planner-row">
+        <input id="plan-time" type="time" value="08:00" aria-label="出发时间">
+        <button id="plan-go" type="button">规划路径</button>
+      </div>
+      <div class="planner-options">
+        <label for="plan-transfer-mode">换乘方式</label>
+        <select id="plan-transfer-mode" aria-label="换乘方式">
+          <option value="walk">走路</option>
+          <option value="run">跑步</option>
+        </select>
+      </div>
+      <div class="hint">运行图：2026-12-22（周二）。城际为 12306 逐班时刻；地铁按首末班 + 行车间隔模型。点击地图车站可设为起点/终点；换乘未实测时按默认时间估算。</div>
+      <div id="plan-result"></div>
+    </div>
+    <div class="search-wrap">
+      <input id="search" list="station-list" autocomplete="off" placeholder="搜索站名，例如：番禺 / 佛山西 / 惠州北">
+      <datalist id="station-list"></datalist>
+      <div class="hint">输入后按 Enter 定位；从列表中选择后也按 Enter。同名站已用城市区分。</div>
+    </div>
+    <div class="section-title">车站详情</div>
+    <div id="details"><span class="muted">点击地图上的车站查看线路、坐标与数据来源。</span></div>
+    <div class="section-title">图例</div>
+    <div class="legend">
+      <div><span class="dot" style="background:#fff;border-color:#047857;box-shadow:0 0 0 1px #047857"></span>公交化城际站</div>
+      <div><span class="dot" style="background:#fff;border-color:#b91c1c;box-shadow:0 0 0 1px #b91c1c"></span>仅12306站</div>
+      <div><span class="dot" style="background:#fff;border-color:#7c3aed;box-shadow:0 0 0 1px #7c3aed"></span>同站两类都有</div>
+      <div><span class="dot" style="background:#fff;border-color:#334155;box-shadow:0 0 0 1px #334155"></span>地铁站</div>
+      <div><span class="line-swatch" style="border-color:#047857"></span>公交化城际</div>
+      <div><span class="line-swatch dashed" style="border-color:#b91c1c"></span>仅12306</div>
+      <div><span class="line-swatch" style="border-color:#2563eb"></span>地铁</div>
+    </div>
+    <div class="hint">“同站两类都有”指同一站名同时有公交化城际和仅12306线路；虎门/虎门北、广州南/番禺等是两个站名，通过站外换乘连接。</div>
+    <div class="note">
+      <b>公交化城际：</b>穗深、广惠、广肇、广清、广州东环、琶莲六线完整，含佛山、惠州、肇庆、清远各站。<br>
+      <b>仅12306：</b>广深铁路 C、广深港/赣深/厦深 C 字头，仍保留三市范围；G / D 字头未纳入。<br>
+      <b>地铁：</b>广州、深圳、东莞运营线路；广佛线与 7 号线含佛山段，佛山站已标为范围外。<br>
+      <b>未纳入：</b>12 号线中段、13 号线西段计划 2026-12-30 开通；4 号线官桥站预计 2026 年底开通；14 号线广州火车站段未开通；白云机场南站目前飞站。<br>
+      <b>线形：</b>当前为站间示意连线，不是实际轨道线形。路径规划已接入：城际按 12306 逐班时刻，地铁按首末班 + 行车间隔的高频模型；地铁逐班时刻仍需后续替换。底图使用高德公开瓦片（GCJ-02），车站与线路按 GCJ-02 坐标绘制。
+    </div>
+    <a class="button" href="./stations.csv">下载车站经纬度表（CSV）</a><br>
+    <a class="button" href="./transfer_times.csv">下载换乘时间文件（CSV）</a>
+  </aside>
+  <main id="map"></main>
+</div>
+
+<script src="./vendor/leaflet/leaflet.js"></script>
+<script>
+const NETWORK = /*__NETWORK_JSON__*/null;
+
+const esc = (v) => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const stationById = new Map(NETWORK.stations.map(s => [s.id, s]));
+const railByName = new Map(NETWORK.stations.filter(s => s.kind === 'intercity').map(s => [s.name, s]));
+const markerById = new Map();
+
+const map = L.map('map', {
+  zoomControl: true,
+  preferCanvas: true,
+  minZoom: 8,
+  maxZoom: 18,
+  attributionControl: true
+}).setView([22.95, 113.95], 9);
+
+function updateRailLabels() {
+  map.getContainer().classList.toggle('show-rail-labels', map.getZoom() >= 13);
+}
+map.on('zoomend', updateRailLabels);
+
+const amap = L.tileLayer('https://webrd0{s}.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=1&style=8&x={x}&y={y}&z={z}', {
+  subdomains: ['1', '2', '3', '4'],
+  maxZoom: 19,
+  attribution: '&copy; 高德地图'
+});
+const blank = L.layerGroup();
+amap.addTo(map);
+
+const basemapOpacity = document.getElementById('basemap-opacity');
+const basemapOpacityValue = document.getElementById('basemap-opacity-value');
+function updateBasemapOpacity() {
+  const percent = Number(basemapOpacity.value);
+  amap.setOpacity(percent / 100);
+  basemapOpacityValue.textContent = `${percent}%`;
+}
+basemapOpacity.addEventListener('input', updateBasemapOpacity);
+updateBasemapOpacity();
+
+map.createPane('metroPane'); map.getPane('metroPane').style.zIndex = 350;
+map.createPane('intercityPane'); map.getPane('intercityPane').style.zIndex = 360;
+map.createPane('routePane'); map.getPane('routePane').style.zIndex = 380;
+
+const routeLayer = L.layerGroup().addTo(map);
+const metroLinesLayer = L.layerGroup().addTo(map);
+const busLinesLayer = L.layerGroup().addTo(map);
+const ticketLinesLayer = L.layerGroup().addTo(map);
+const metroStationsLayer = L.layerGroup().addTo(map);
+const intercityStationsLayer = L.layerGroup().addTo(map);
+
+// Metro lines: draw each distinct stopping pattern.  The same pattern in both
+// directions is drawn once.
+for (const line of NETWORK.metro_lines) {
+  const seen = new Set();
+  for (const p of line.patterns) {
+    const key = p.stop_ids.slice().sort().join('|');
+    if (seen.has(key)) continue;
+    seen.add(key);
+    const coords = p.stop_ids.map(id => stationById.get(id)).filter(Boolean).map(s => [s.lat_gcj02, s.lon_gcj02]);
+    if (p.loop && coords.length > 2) coords.push(coords[0]);
+    if (coords.length < 2) continue;
+    L.polyline(coords, {
+      color: line.color || '#64748b',
+      weight: 3,
+      opacity: 0.76,
+      lineJoin: 'round',
+      pane: 'metroPane',
+      interactive: false
+    }).addTo(metroLinesLayer);
+  }
+}
+
+// Intercity corridors, split into the two service classes.
+for (const line of NETWORK.intercity_lines) {
+  const coords = line.stations.map(name => railByName.get(name)).filter(Boolean).map(s => [s.lat_gcj02, s.lon_gcj02]);
+  if (coords.length < 2) continue;
+  const isBus = line.service_class === 'bus_intercity';
+  L.polyline(coords, {
+    color: line.color || (isBus ? '#047857' : '#b91c1c'),
+    weight: isBus ? 5 : 4,
+    opacity: isBus ? 0.94 : 0.86,
+    dashArray: isBus ? null : '10 6',
+    lineJoin: 'round',
+    pane: 'intercityPane',
+    interactive: false
+  }).addTo(isBus ? busLinesLayer : ticketLinesLayer);
+}
+
+function kindLabel(kind) { return kind === 'intercity' ? '城际/国铁' : '地铁'; }
+function categoryLabel(s) {
+  if (s.kind === 'metro') return '地铁';
+  return s.service_class_label || '城际/国铁';
+}
+function railMarkerColor(s) {
+  if (s.service_class === 'bus_intercity') return '#047857';
+  if (s.service_class === 'ticket_12306') return '#b91c1c';
+  if (s.service_class === 'both') return '#7c3aed';
+  return '#b91c1c';
+}
+function lineList(s) { return s.lines ? s.lines.split('|').join(' / ') : '—'; }
+function stationLabel(s) { return `${s.name} · ${s.city} · ${categoryLabel(s)}`; }
+function stationActions(s) {
+  return `<div class="station-actions">
+    <button type="button" data-station-id="${esc(s.id)}" data-station-role="origin">设为起点</button>
+    <button type="button" data-station-id="${esc(s.id)}" data-station-role="destination">设为终点</button>
+  </div>`;
+}
+
+function popupHtml(s) {
+  return `<div class="popup">
+    <div class="pname">${esc(s.name)}</div>
+    <div class="pmuted">${esc(s.city)} · ${categoryLabel(s)}</div>
+    <div style="margin-top:4px">${esc(lineList(s))}</div>
+    <div class="pcoords">WGS-84 ${s.lat_wgs84}, ${s.lon_wgs84}<br>GCJ-02 ${s.lat_gcj02}, ${s.lon_gcj02}</div>
+    <div class="pmuted" style="margin-top:5px">${esc(s.source)}</div>
+    ${stationActions(s)}
+  </div>`;
+}
+
+function detailsHtml(s) {
+  return `<div class="name">${esc(s.name)}</div>
+    <div class="muted">${esc(s.city)} · ${categoryLabel(s)}${s.in_scope === false ? ' · 地铁延伸段' : ''}</div>
+    <div class="lines">${esc(lineList(s))}</div>
+    <div class="coords">WGS-84&nbsp; ${s.lat_wgs84}, ${s.lon_wgs84}<br>GCJ-02&nbsp; ${s.lat_gcj02}, ${s.lon_gcj02}</div>
+    <div class="muted" style="margin-top:5px">${esc(s.source)}</div>
+    ${stationActions(s)}`;
+}
+
+for (const s of NETWORK.stations) {
+  const rail = s.kind === 'intercity';
+  const outOfScope = s.in_scope === false;
+  const marker = L.circleMarker([s.lat_gcj02, s.lon_gcj02], {
+    radius: rail ? 4.5 : 3,
+    color: outOfScope ? '#94a3b8' : (rail ? railMarkerColor(s) : '#334155'),
+    weight: rail ? 2 : 1.2,
+    fillColor: outOfScope ? '#f8fafc' : '#fff',
+    fillOpacity: 1,
+    pane: 'markerPane'
+  });
+  marker.bindPopup(popupHtml(s), { maxWidth: 300 });
+  marker.on('click', () => { document.getElementById('details').innerHTML = detailsHtml(s); });
+  if (rail) {
+    marker.bindTooltip(s.name, {
+      permanent: true,
+      direction: 'top',
+      offset: [0, -7],
+      className: `rail-label ${s.service_class || ''}`,
+      opacity: 1
+    });
+    marker.addTo(intercityStationsLayer);
+  } else {
+    marker.bindTooltip(s.name, { direction: 'top', offset: [0, -4], opacity: 0.95, className: 'metro-tip' });
+    marker.addTo(metroStationsLayer);
+  }
+  markerById.set(s.id, marker);
+}
+
+// Search / datalist.
+const list = document.getElementById('station-list');
+const optionToStation = new Map();
+for (const s of NETWORK.stations.slice().sort((a, b) => a.name.localeCompare(b.name, 'zh-Hans-CN'))) {
+  const label = stationLabel(s);
+  if (optionToStation.has(label)) continue;
+  optionToStation.set(label, s);
+  const opt = document.createElement('option');
+  opt.value = label;
+  list.appendChild(opt);
+}
+
+function resolveStation(q) {
+  const text = (q || '').trim();
+  if (!text) return null;
+  let s = optionToStation.get(text);
+  if (s) return s;
+  const exact = NETWORK.stations.filter(x => x.name === text);
+  if (exact.length) return exact[0];
+  const hits = NETWORK.stations.filter(x => x.name.includes(text) || `${x.name}${x.city}`.includes(text));
+  return hits[0] || null;
+}
+
+function focusStation(s) {
+  if (!s) return;
+  map.setView([s.lat_gcj02, s.lon_gcj02], Math.max(map.getZoom(), 13), { animate: true });
+  const m = markerById.get(s.id);
+  if (m) m.openPopup();
+  document.getElementById('details').innerHTML = detailsHtml(s);
+}
+
+const search = document.getElementById('search');
+function submitSearch() {
+  const s = resolveStation(search.value);
+  if (s) focusStation(s);
+  else {
+    document.getElementById('details').innerHTML = '<span class="muted">没有找到这个站名。试试完整站名，例如“深圳机场北”。</span>';
+  }
+}
+search.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); submitSearch(); } });
+
+// Journey planner.  The API is served by the FastAPI app; if this page is
+// opened as a standalone file the request fails and a helpful message is shown.
+const planOrigin = document.getElementById('plan-origin');
+const planDest = document.getElementById('plan-dest');
+const planTime = document.getElementById('plan-time');
+const planTransferMode = document.getElementById('plan-transfer-mode');
+const planGo = document.getElementById('plan-go');
+const planResult = document.getElementById('plan-result');
+const staticPages = /\.github\.io$/i.test(window.location.hostname);
+if (staticPages) document.getElementById('static-note').hidden = false;
+
+function setStationRole(stationId, role) {
+  const s = stationById.get(stationId);
+  if (!s) return;
+  const input = role === 'origin' ? planOrigin : planDest;
+  input.value = stationLabel(s);
+  input.focus();
+  routeLayer.clearLayers();
+  const ready = resolveStation(planOrigin.value) && resolveStation(planDest.value);
+  planResult.innerHTML = ready
+    ? '<div class="plan-empty">起点和终点已就绪，点击“规划路径”搜索。</div>'
+    : `<div class="plan-empty">已设为${role === 'origin' ? '起点' : '终点'}：${esc(s.name)}。${role === 'origin' ? '选择终点' : '选择起点'}后点击“规划路径”。</div>`;
+}
+
+document.addEventListener('click', (event) => {
+  const btn = event.target.closest('button[data-station-role]');
+  if (!btn) return;
+  event.preventDefault();
+  event.stopPropagation();
+  setStationRole(btn.dataset.stationId, btn.dataset.stationRole);
+}, true);
+
+function renderJourney(j) {
+  const legs = j.legs.map(leg => {
+    if (leg.type === 'ride') {
+      const service = leg.service_class || (leg.mode === 'intercity' ? 'ticket_12306' : 'metro');
+      const modeLabel = service === 'bus_intercity' ? '公交化城际' : service === 'ticket_12306' ? '仅12306' : '地铁';
+      const wait = leg.wait_min >= 1 ? `候车 ${Math.round(leg.wait_min)} 分` : '立即上车';
+      const stopCount = (leg.stop_ids || leg.stops || []).length;
+      const name = leg.mode === 'intercity' ? (leg.trip_code || leg.line_name) : leg.line_name;
+      const subtitle = leg.mode === 'intercity' ? leg.line_name : '地铁 · 按行车间隔发车';
+      return `<div class="plan-leg" style="border-left-color:${esc(leg.color || '#cbd5e1')}">
+        <div class="plan-leg-top"><span class="badge ${service}">${modeLabel}</span> <b>${esc(name)}</b></div>
+        <div class="plan-line">${esc(subtitle)}</div>
+        <div class="plan-route">${esc(leg.from.name)} <span style="color:#94a3b8">→</span> ${esc(leg.to.name)}</div>
+        <div class="plan-meta">${esc(leg.depart)} → ${esc(leg.arrive)} · ${wait} · 经 ${stopCount} 站</div>
+      </div>`;
+    }
+    if (leg.type === 'transfer') {
+      const target = leg.to ? ` → ${esc(leg.to.name)}` : '';
+      const src = leg.source && leg.source !== '默认' ? ` · ${esc(leg.source)}` : '';
+      return `<div class="plan-leg transfer"><b>${leg.mode === 'walk+transfer' ? '步行换乘' : '换乘'}</b> · ${esc(leg.station.name)}${target} · ${Math.round(leg.minutes)} 分${src}</div>`;
+    }
+    if (leg.type === 'walk') {
+      const out = leg.transfer_type === 'out_of_station';
+      const same = leg.from.name === leg.to.name;
+      const src = leg.source && leg.source !== '默认' ? ` · ${esc(leg.source)}` : '';
+      const route = same ? esc(leg.from.name) : `${esc(leg.from.name)} → ${esc(leg.to.name)}`;
+      return `<div class="plan-leg transfer"><b>${out ? '出站换乘' : '站内换乘'}</b> · ${route} · ${Math.round(leg.minutes)} 分${src}</div>`;
+    }
+    return '';
+  }).join('');
+  planResult.innerHTML = `<div class="plan-head">${esc(j.departure_time)} → ${esc(j.arrival_time)}<span>${Math.round(j.duration_min)} 分钟 · 换乘 ${j.transfers} 次 · ${j.transfer_mode === 'run' ? '跑步换乘' : '走路换乘'} · 运行图 ${esc(j.service_date || '')}</span></div>${legs}`;
+}
+
+function drawJourney(j) {
+  routeLayer.clearLayers();
+  const coordsAll = [];
+  for (const leg of j.legs) {
+    if (leg.type === 'ride') {
+      const stops = (leg.stop_ids || []).map(id => stationById.get(id)).filter(Boolean);
+      const coords = stops.map(s => [s.lat_gcj02, s.lon_gcj02]);
+      if (coords.length >= 2) {
+        L.polyline(coords, { color: '#ffffff', weight: 9, opacity: 0.95, pane: 'routePane', interactive: false }).addTo(routeLayer);
+        L.polyline(coords, { color: leg.color || '#2563eb', weight: 5, opacity: 0.98, pane: 'routePane', interactive: false }).addTo(routeLayer);
+        coordsAll.push(...coords);
+      }
+    } else {
+      const a = leg.type === 'walk' ? stationById.get(leg.from.id) : stationById.get(leg.station.id);
+      const b = leg.to ? stationById.get(leg.to.id) : null;
+      if (a && b && a.id !== b.id) {
+        const coords = [[a.lat_gcj02, a.lon_gcj02], [b.lat_gcj02, b.lon_gcj02]];
+        L.polyline(coords, { color: '#64748b', weight: 3, dashArray: '6 6', opacity: 0.9, pane: 'routePane', interactive: false }).addTo(routeLayer);
+        coordsAll.push(...coords);
+      }
+    }
+  }
+  const start = stationById.get(j.origin.id);
+  const end = stationById.get(j.destination.id);
+  if (start) L.circleMarker([start.lat_gcj02, start.lon_gcj02], { radius: 7, color: '#fff', weight: 2, fillColor: '#16a34a', fillOpacity: 1, pane: 'routePane' }).addTo(routeLayer);
+  if (end) L.circleMarker([end.lat_gcj02, end.lon_gcj02], { radius: 7, color: '#fff', weight: 2, fillColor: '#dc2626', fillOpacity: 1, pane: 'routePane' }).addTo(routeLayer);
+  if (coordsAll.length) map.fitBounds(L.latLngBounds(coordsAll), { padding: [35, 35] });
+}
+
+async function planJourney() {
+  const origin = resolveStation(planOrigin.value);
+  const destination = resolveStation(planDest.value);
+  if (!origin || !destination) {
+    planResult.innerHTML = '<div class="plan-error">请先选择两个车站，例如“广州东”和“深圳机场”。</div>';
+    return;
+  }
+  const departure = planTime.value || '08:00';
+  planGo.disabled = true;
+  planResult.innerHTML = '<div class="plan-empty">正在按时刻表搜索…</div>';
+  try {
+    const resp = await fetch('/api/plan', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ origin: origin.id, destination: destination.id, departure_time: departure, transfer_mode: planTransferMode.value })
+    });
+    if (!resp.ok) {
+      const body = await resp.json().catch(() => ({}));
+      throw new Error(body.detail || `HTTP ${resp.status}`);
+    }
+    const journey = await resp.json();
+    renderJourney(journey);
+    drawJourney(journey);
+  } catch (err) {
+    routeLayer.clearLayers();
+    const fileMode = window.location.protocol === 'file:';
+    if (staticPages) {
+      planResult.innerHTML = '<div class="plan-error">当前是 GitHub Pages 静态版，规划 API 不可用。请用本地 FastAPI 服务打开地图，或把 API 另行部署。</div>';
+    } else {
+      planResult.innerHTML = `<div class="plan-error">${fileMode ? '当前是本地文件打开，无法调用规划 API。请用 FastAPI 服务访问，或运行：uv run uvicorn railwaytimetable.api:app --host 0.0.0.0 --port 8765' : '规划服务暂不可用：'}${fileMode ? '' : esc(err.message)}</div>`;
+    }
+  } finally {
+    planGo.disabled = false;
+  }
+}
+
+planGo.addEventListener('click', planJourney);
+for (const el of [planOrigin, planDest, planTime, planTransferMode]) {
+  el.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); planJourney(); } });
+}
+
+L.control.layers(
+  { '高德地图': amap, '无底图': blank },
+  {
+    '公交化城际': busLinesLayer,
+    '仅12306': ticketLinesLayer,
+    '地铁': metroLinesLayer,
+    '城际车站 / 站名': intercityStationsLayer,
+    '地铁车站': metroStationsLayer
+  },
+  { collapsed: false, position: 'topright' }
+).addTo(map);
+
+map.on('baselayerchange', (event) => {
+  basemapOpacity.disabled = event.layer !== amap;
+});
+
+const allCoords = NETWORK.stations.map(s => [s.lat_gcj02, s.lon_gcj02]);
+if (allCoords.length) map.fitBounds(L.latLngBounds(allCoords), { padding: [24, 24] });
+
+// Fill the header counters from the embedded network so that future rebuilds
+// do not leave stale numbers in the sidebar.
+const railCount = NETWORK.stations.filter(s => s.kind === 'intercity').length;
+const metroCount = NETWORK.stations.filter(s => s.kind === 'metro').length;
+document.getElementById('stat-rail').textContent = railCount;
+document.getElementById('stat-metro').textContent = metroCount;
+document.getElementById('stat-lines').textContent = NETWORK.intercity_lines.length + NETWORK.metro_lines.length;
+document.getElementById('stat-total').textContent = railCount + metroCount;
+updateRailLabels();
+</script>
+</body>
+</html>

@@ -1,0 +1,3491 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API via overpass-rust v.0.3.6",
+  "osm3s": {
+    "timestamp_osm_base": "2026-12-21T15:36:47Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "node",
+  "id": 2460428936,
+  "lat": 23.0945192,
+  "lon": 114.3576175,
+  "tags": {
+    "alt_name": "惠州西站;Huizhou West;Huizhou West Railway Station;Huizhouxi Railway Station",
+    "name": "惠州西",
+    "name:zh": "惠州西",
+    "operator": "中国铁路广州局集团有限公司",
+    "passenger": "no",
+    "railway": "station",
+    "station": "freight",
+    "train": "yes",
+    "wikipedia": "zh:惠州西站"
+  }
+},
+{
+  "type": "node",
+  "id": 2719758933,
+  "lat": 22.7866481,
+  "lon": 114.4879114,
+  "tags": {
+    "departures_board": "realtime",
+    "departures_board:speech_output": "no",
+    "description": "2023年4月10日，本站由惠州南站更名为惠阳站",
+    "name": "惠阳",
+    "name:en": "Huiyang",
+    "name:zh": "惠阳",
+    "name:zh-Latn-pinyin": "Huìyáng",
+    "old_name": "惠州南",
+    "old_name:en": "Huizhounan",
+    "old_name:zh": "惠州南",
+    "old_name:zh-Latn-pinyin": "Huìzhōu Nán",
+    "public_transport": "station",
+    "railway": "station",
+    "train": "yes",
+    "wikidata": "Q5935297"
+  }
+},
+{
+  "type": "node",
+  "id": 3617131451,
+  "lat": 22.6591092,
+  "lon": 114.0001724,
+  "tags": {
+    "name": "元芬",
+    "name:en": "Yuanfen",
+    "name:zh": "元芬",
+    "name:zh-Hans": "元芬",
+    "network": "深圳地铁",
+    "operator": "深圳地铁运营集团有限公司",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes",
+    "wheelchair": "yes",
+    "wikidata": "Q96008676"
+  }
+},
+{
+  "type": "node",
+  "id": 3617131554,
+  "lat": 22.6707384,
+  "lon": 113.9866003,
+  "tags": {
+    "name": "阳台山东",
+    "name:en": "Yangtai Mountain East",
+    "name:zh": "阳台山东",
+    "name:zh-Hans": "阳台山东",
+    "network": "深圳地铁",
+    "old_name": "羊台山东",
+    "operator": "深圳地铁运营集团有限公司",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes",
+    "wheelchair": "yes",
+    "wikidata": "Q95995478"
+  }
+},
+{
+  "type": "node",
+  "id": 3677430195,
+  "lat": 23.1126949,
+  "lon": 114.4125411,
+  "tags": {
+    "alt_name": "云山站;云山火车站;Yunshan Railway Station",
+    "name": "云山",
+    "name:en": "Yunshan",
+    "name:zh": "云山",
+    "operator": "广东城际铁路运营有限公司",
+    "operator:en": "Guangdong Intercity Railway Operation Co., Ltd.",
+    "operator:wikidata": "Q104443987",
+    "operator:zh": "广东城际铁路运营有限公司",
+    "owner": "广东珠三角城际轨道交通有限公司",
+    "public_transport": "station",
+    "railway": "station",
+    "ref": "7322",
+    "start_date": "2016-03-30",
+    "station": "suburban",
+    "train": "yes",
+    "wikidata": "Q15907890",
+    "wikipedia": "zh:云山站 (中国)"
+  }
+},
+{
+  "type": "node",
+  "id": 3693383858,
+  "lat": 23.0890524,
+  "lon": 114.3958371,
+  "tags": {
+    "alt_name": "西湖东站;Xihu East;Xihu East Railway Station;Xihudong Railway Station",
+    "name": "西湖东",
+    "name:en": "Xihudong",
+    "name:zh": "西湖东",
+    "network": "珠三角城际轨道",
+    "operator": "广东城际铁路运营有限公司",
+    "operator:en": "Guangdong Intercity Railway Operation Co., Ltd.",
+    "operator:wikidata": "Q104443987",
+    "operator:zh": "广东城际铁路运营有限公司",
+    "owner": "广东珠三角城际轨道交通有限公司",
+    "public_transport": "station",
+    "railway": "station",
+    "ref": "7321",
+    "start_date": "2016-03-30",
+    "station": "suburban",
+    "train": "yes",
+    "wikidata": "Q15907890"
+  }
+},
+{
+  "type": "node",
+  "id": 4502133906,
+  "lat": 22.9871798,
+  "lon": 114.0003801,
+  "tags": {
+    "alt_name": "常平站;常平火车站;Changping Railway Station",
+    "name": "常平",
+    "name:de": "Changping",
+    "name:en": "Changping",
+    "name:zh": "常平",
+    "old_name": "东莞",
+    "operator": "中国铁路广州局集团有限公司",
+    "public_transport": "station",
+    "railway": "station",
+    "train": "yes",
+    "wikidata": "Q5952651",
+    "wikipedia": "zh:常平站"
+  }
+},
+{
+  "type": "node",
+  "id": 4637933741,
+  "lat": 22.7986994,
+  "lon": 114.0972058,
+  "tags": {
+    "alt_name": "塘头厦站;塘头厦火车站;Tangtousha Railway Station",
+    "name": "塘头厦",
+    "name:de": "Tangtouxia",
+    "name:en": "Tangtouxia",
+    "name:zh": "塘头厦",
+    "operator": "中国铁路广州局集团有限公司",
+    "public_transport": "station",
+    "railway": "station",
+    "railway:position:exact:广深": "114.655",
+    "train": "yes",
+    "wikidata": "Q7683160"
+  }
+},
+{
+  "type": "node",
+  "id": 4637945401,
+  "lat": 22.6948818,
+  "lon": 114.1195271,
+  "tags": {
+    "alt_name": "平湖站;平湖火车站;Pinghu Railway Station",
+    "name": "平湖",
+    "name:de": "Pinghu",
+    "name:en": "Pinghu",
+    "name:zh": "平湖",
+    "operator": "中国铁路广州局集团有限公司",
+    "public_transport": "station",
+    "railway": "station",
+    "train": "yes",
+    "wikidata": "Q7195781",
+    "wikipedia": "zh:平湖站"
+  }
+},
+{
+  "type": "node",
+  "id": 4638676682,
+  "lat": 22.9043667,
+  "lon": 114.0626375,
+  "tags": {
+    "alt_name": "樟木头站;樟木头火车站;Zhangmutou Railway Station",
+    "name": "樟木头",
+    "name:en": "Zhangmutou",
+    "name:zh": "樟木头",
+    "operator": "中国铁路广州局集团有限公司",
+    "public_transport": "station",
+    "railway": "station",
+    "train": "yes",
+    "wikidata": "Q8070476",
+    "wikipedia": "zh:樟木头站"
+  }
+},
+{
+  "type": "node",
+  "id": 4641554944,
+  "lat": 22.9697892,
+  "lon": 114.0339740,
+  "tags": {
+    "alt_name": "东莞东站;Dongguan East;Dongguan East Railway Station;Dongguandong Railway Station",
+    "name": "东莞东",
+    "name:de": "Dongguan Ost",
+    "name:en": "Dongguandong",
+    "name:fr": "l'Est de Dongguan",
+    "name:zh": "东莞东",
+    "old_name": "常平东",
+    "operator": "中国铁路广州局集团有限公司",
+    "public_transport": "station",
+    "railway": "station",
+    "railway:position:exact:京九": "2308.365",
+    "railway:ref": "25880",
+    "train": "yes",
+    "wikidata": "Q5295902",
+    "wikipedia": "zh:东莞东站"
+  }
+},
+{
+  "type": "node",
+  "id": 5214690111,
+  "lat": 22.7197393,
+  "lon": 114.2498000,
+  "tags": {
+    "name": "龙城广场",
+    "name:en": "Longcheng Square",
+    "name:zh": "龙城广场",
+    "operator": "深圳地铁运营集团有限公司",
+    "platforms": "2",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes",
+    "wikidata": "Q5940733",
+    "wikipedia": "zh:龍城廣場站"
+  }
+},
+{
+  "type": "node",
+  "id": 5214690114,
+  "lat": 22.7316172,
+  "lon": 114.2726386,
+  "tags": {
+    "name": "双龙",
+    "name:en": "Shuanglong",
+    "name:zh": "双龙",
+    "network": "深圳地铁",
+    "network:en": "Shenzhen Metro",
+    "network:wikidata": "Q867680",
+    "network:zh": "深圳地铁",
+    "operator": "深圳地铁运营集团有限公司",
+    "platforms": "2",
+    "public_transport": "station",
+    "railway": "station",
+    "start_date": "2010-12-28",
+    "station": "subway",
+    "subway": "yes",
+    "wikidata": "Q1208969",
+    "wikipedia": "zh:雙龍站 (深圳市)"
+  }
+},
+{
+  "type": "node",
+  "id": 5214690116,
+  "lat": 22.7248176,
+  "lon": 114.2607467,
+  "tags": {
+    "name": "南联",
+    "name:en": "Nanlian",
+    "name:zh": "南联",
+    "operator": "深圳地铁运营集团有限公司",
+    "platforms": "2",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes",
+    "wikidata": "Q5941572",
+    "wikipedia": "zh:南聯站"
+  }
+},
+{
+  "type": "node",
+  "id": 5214690522,
+  "lat": 22.7003234,
+  "lon": 114.2296120,
+  "tags": {
+    "name": "爱联",
+    "name:en": "Ailian",
+    "name:zh": "爱联",
+    "operator": "深圳地铁运营集团有限公司",
+    "platforms": "2",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes",
+    "wikidata": "Q4697066",
+    "wikipedia": "zh:愛聯站"
+  }
+},
+{
+  "type": "node",
+  "id": 5214690525,
+  "lat": 22.6885420,
+  "lon": 114.2233087,
+  "tags": {
+    "name": "大运",
+    "name:en": "Universiade",
+    "name:zh": "大运",
+    "name:zh-Latn-pinyin": "dàyùn zhàn",
+    "network": "深圳地铁",
+    "operator": "深圳地铁运营集团有限公司",
+    "platforms": "2",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes",
+    "wikidata": "Q5941447",
+    "wikipedia": "zh:大運站"
+  }
+},
+{
+  "type": "node",
+  "id": 5214690528,
+  "lat": 22.6759094,
+  "lon": 114.2194854,
+  "tags": {
+    "name": "荷坳",
+    "name:en": "He'ao",
+    "name:zh": "荷坳",
+    "operator": "深圳地铁运营集团有限公司",
+    "platforms": "2",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes",
+    "wikidata": "Q5688566",
+    "wikipedia": "zh:荷坳站"
+  }
+},
+{
+  "type": "node",
+  "id": 5214690531,
+  "lat": 22.6618394,
+  "lon": 114.2132222,
+  "tags": {
+    "name": "永湖",
+    "name:en": "Yonghu",
+    "name:zh": "永湖",
+    "operator": "深圳地铁运营集团有限公司",
+    "platforms": "2",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes",
+    "wikidata": "Q5940806",
+    "wikipedia": "zh:永湖站"
+  }
+},
+{
+  "type": "node",
+  "id": 5214690534,
+  "lat": 22.6512666,
+  "lon": 114.2041621,
+  "tags": {
+    "name": "横岗",
+    "name:en": "Henggang",
+    "name:zh": "横岗",
+    "operator": "深圳地铁运营集团有限公司",
+    "platforms": "2",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes",
+    "wikidata": "Q5941999",
+    "wikipedia": "zh:橫崗站 (深圳地鐵)"
+  }
+},
+{
+  "type": "node",
+  "id": 5214753183,
+  "lat": 22.6667447,
+  "lon": 114.0314394,
+  "tags": {
+    "name": "清湖",
+    "name:en": "Qinghu",
+    "operator": "港铁轨道交通（深圳）有限公司",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes",
+    "wikidata": "Q1085806"
+  }
+},
+{
+  "type": "node",
+  "id": 5214753186,
+  "lat": 22.6543198,
+  "lon": 114.0173562,
+  "tags": {
+    "name": "龙华",
+    "name:en": "Longhua",
+    "name:zh": "龙华",
+    "name:zh-Hans": "龙华",
+    "name:zh-Hant": "龍華",
+    "operator": "港铁轨道交通（深圳）有限公司",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes",
+    "wikidata": "Q1089266"
+  }
+},
+{
+  "type": "node",
+  "id": 5590889820,
+  "lat": 23.1539233,
+  "lon": 114.4104932,
+  "tags": {
+    "alt_name": "惠州站;惠州火车站;Huizhou Railway Station",
+    "name": "惠州",
+    "name:en": "Huizhou",
+    "name:zh": "惠州",
+    "public_transport": "station",
+    "railway": "station",
+    "train": "yes",
+    "wikidata": "Q5935301"
+  }
+},
+{
+  "type": "node",
+  "id": 6164244012,
+  "lat": 23.0087456,
+  "lon": 114.3218713,
+  "tags": {
+    "alt_name": "仲恺站;仲恺火车站;Zhongkai Railway Station",
+    "name": "陈江南",
+    "name:en": "Chenjiangnan",
+    "name:zh": "陈江南",
+    "note": "根据2021年《国铁集团关于公布赣州至深圳高速铁路有关名称的通知》，仲恺站将于2021年9月30日正式更名为陈江南站，届时，“仲恺站”名称转移至京港高速铁路潼侨镇境内客运站。",
+    "operator": "广东城际铁路运营有限公司",
+    "operator:en": "Guangdong Intercity Railway Operation Co., Ltd.",
+    "operator:wikidata": "Q104443987",
+    "operator:zh": "广东城际铁路运营有限公司",
+    "public_transport": "station",
+    "railway": "station",
+    "ref": "7318",
+    "start_date": "2016-03-30",
+    "train": "yes",
+    "wikidata": "Q15907890"
+  }
+},
+{
+  "type": "node",
+  "id": 6164244049,
+  "lat": 22.9817700,
+  "lon": 114.2248548,
+  "tags": {
+    "alt_name": "沥林北站;Lilin North;Lilin North Railway Station;Lilinbei Railway Station",
+    "name": "沥林北",
+    "name:en": "Lilinbei",
+    "name:zh": "沥林北",
+    "operator": "广东城际铁路运营有限公司",
+    "operator:en": "Guangdong Intercity Railway Operation Co., Ltd.",
+    "operator:wikidata": "Q104443987",
+    "operator:zh": "广东城际铁路运营有限公司",
+    "owner": "广东珠三角城际轨道交通有限公司",
+    "public_transport": "station",
+    "railway": "station",
+    "ref": "7317",
+    "start_date": "2016-03-30",
+    "train": "yes",
+    "wikidata": "Q15907890"
+  }
+},
+{
+  "type": "node",
+  "id": 6164592089,
+  "lat": 22.9692197,
+  "lon": 114.1515158,
+  "tags": {
+    "alt_name": "银瓶站;银瓶火车站;Yinping Railway Station",
+    "name": "银瓶",
+    "name:en": "Yinping",
+    "name:zh": "银瓶",
+    "operator": "广东城际铁路运营有限公司",
+    "operator:en": "Guangdong Intercity Railway Operation Co., Ltd.",
+    "operator:wikidata": "Q104443987",
+    "operator:zh": "广东城际铁路运营有限公司",
+    "owner": "广东珠三角城际轨道交通有限公司",
+    "public_transport": "station",
+    "railway": "station",
+    "start_date": "2016-03-30",
+    "train": "yes",
+    "wikidata": "Q15907890"
+  }
+},
+{
+  "type": "node",
+  "id": 6164592109,
+  "lat": 23.0659300,
+  "lon": 114.3896876,
+  "tags": {
+    "alt_name": "龙丰站;龙丰火车站;Longfeng Railway Station",
+    "name": "龙丰",
+    "name:en": "Longfeng",
+    "name:zh": "龙丰",
+    "operator": "广东城际铁路运营有限公司",
+    "operator:en": "Guangdong Intercity Railway Operation Co., Ltd.",
+    "operator:wikidata": "Q104443987",
+    "operator:zh": "广东城际铁路运营有限公司",
+    "owner": "广东珠三角城际轨道交通有限公司",
+    "public_transport": "station",
+    "railway": "station",
+    "ref": "7320",
+    "start_date": "2016-03-30",
+    "train": "yes",
+    "wikidata": "Q15907890"
+  }
+},
+{
+  "type": "node",
+  "id": 6165448992,
+  "lat": 22.9607253,
+  "lon": 114.1001335,
+  "tags": {
+    "alt_name": "樟木头东站;Zhangmutou East;Zhangmutou East Railway Station;Zhangmutoudong Railway Station",
+    "name": "樟木头东",
+    "name:en": "Zhangmutoudong",
+    "name:zh": "樟木头东",
+    "operator": "广东城际铁路运营有限公司",
+    "operator:en": "Guangdong Intercity Railway Operation Co., Ltd.",
+    "operator:wikidata": "Q104443987",
+    "operator:zh": "广东城际铁路运营有限公司",
+    "owner": "广东珠三角城际轨道交通有限公司",
+    "public_transport": "station",
+    "railway": "station",
+    "start_date": "2016-03-30",
+    "train": "yes",
+    "wikidata": "Q15907890"
+  }
+},
+{
+  "type": "node",
+  "id": 6165855572,
+  "lat": 22.9650597,
+  "lon": 114.0354609,
+  "tags": {
+    "alt_name": "常平东站;Changping East;Changping East Railway Station;Changpingdong Railway Station",
+    "name": "常平东",
+    "name:en": "Changpingdong",
+    "name:zh": "常平东",
+    "operator": "广东城际铁路运营有限公司",
+    "operator:en": "Guangdong Intercity Railway Operation Co., Ltd.",
+    "operator:wikidata": "Q104443987",
+    "operator:zh": "广东城际铁路运营有限公司",
+    "owner": "广东珠三角城际轨道交通有限公司",
+    "public_transport": "station",
+    "railway": "station",
+    "start_date": "2016-03-30",
+    "train": "yes",
+    "wikidata": "Q24841583"
+  }
+},
+{
+  "type": "node",
+  "id": 6169449259,
+  "lat": 23.0326635,
+  "lon": 114.3610058,
+  "tags": {
+    "alt_name": "惠环站;惠环火车站;Huihuan Railway Station",
+    "name": "惠环",
+    "name:en": "Huihuan",
+    "name:zh": "惠环",
+    "operator": "广东城际铁路运营有限公司",
+    "operator:en": "Guangdong Intercity Railway Operation Co., Ltd.",
+    "operator:wikidata": "Q104443987",
+    "operator:zh": "广东城际铁路运营有限公司",
+    "owner": "广东珠三角城际轨道交通有限公司",
+    "public_transport": "station",
+    "railway": "station",
+    "ref": "7319",
+    "start_date": "2016-03-30",
+    "train": "yes",
+    "wikidata": "Q15907890"
+  }
+},
+{
+  "type": "node",
+  "id": 6222320312,
+  "lat": 22.6750063,
+  "lon": 114.0354054,
+  "tags": {
+    "name": "清湖北",
+    "name:en": "Qinghu North",
+    "name:zh": "清湖北",
+    "operator": "港铁轨道交通（深圳）有限公司",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes",
+    "wikidata": "Q15933345"
+  }
+},
+{
+  "type": "node",
+  "id": 6222320327,
+  "lat": 22.6895676,
+  "lon": 114.0351793,
+  "tags": {
+    "name": "竹村",
+    "name:en": "Zhucun",
+    "operator": "港铁轨道交通（深圳）有限公司",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes",
+    "wheelchair": "yes",
+    "wikidata": "Q15933461"
+  }
+},
+{
+  "type": "node",
+  "id": 6222320336,
+  "lat": 22.7006976,
+  "lon": 114.0361803,
+  "tags": {
+    "name": "茜坑",
+    "name:en": "Xikeng",
+    "name:zh": "茜坑",
+    "name:zh-Hans": "茜坑",
+    "name:zh-Hant": "茜坑",
+    "operator": "港铁轨道交通（深圳）有限公司",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes",
+    "wikidata": "Q104882174"
+  }
+},
+{
+  "type": "node",
+  "id": 6222320387,
+  "lat": 22.7135204,
+  "lon": 114.0395846,
+  "tags": {
+    "name": "长湖",
+    "name:en": "Changhu",
+    "name:zh": "长湖",
+    "operator": "港铁轨道交通（深圳）有限公司",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes",
+    "wikidata": "Q41089093"
+  }
+},
+{
+  "type": "node",
+  "id": 6222320418,
+  "lat": 22.7179901,
+  "lon": 114.0498690,
+  "tags": {
+    "name": "观澜",
+    "name:en": "Guanlan",
+    "name:zh": "观澜",
+    "operator": "港铁轨道交通（深圳）有限公司",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes",
+    "wheelchair": "yes",
+    "wikidata": "Q15931951"
+  }
+},
+{
+  "type": "node",
+  "id": 6222340011,
+  "lat": 22.7244021,
+  "lon": 114.0715019,
+  "tags": {
+    "name": "观澜湖",
+    "name:en": "Mission Hills",
+    "name:zh": "观澜湖",
+    "operator": "港铁轨道交通（深圳）有限公司",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes",
+    "wikidata": "Q24839199"
+  }
+},
+{
+  "type": "node",
+  "id": 6222340013,
+  "lat": 22.7237695,
+  "lon": 114.0596364,
+  "tags": {
+    "name": "松元厦",
+    "name:en": "Songyuanxia",
+    "name:zh": "松元厦",
+    "operator": "港铁轨道交通（深圳）有限公司",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes",
+    "wikidata": "Q24839207"
+  }
+},
+{
+  "type": "node",
+  "id": 6222340026,
+  "lat": 22.7265964,
+  "lon": 114.0825092,
+  "tags": {
+    "name": "牛湖",
+    "name:en": "Niuhu",
+    "name:zh": "牛湖",
+    "operator": "港铁轨道交通（深圳）有限公司",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes",
+    "wikidata": "Q28090345"
+  }
+},
+{
+  "type": "node",
+  "id": 6289527666,
+  "lat": 22.9570397,
+  "lon": 113.9437471,
+  "tags": {
+    "alt_name": "大朗镇站;大朗镇火车站;Dalangzhen Railway Station",
+    "name": "大朗镇",
+    "name:en": "Dalangzhen",
+    "name:zh": "大朗镇",
+    "operator": "广东城际铁路运营有限公司",
+    "operator:en": "Guangdong Intercity Railway Operation Co., Ltd.",
+    "operator:wikidata": "Q104443987",
+    "operator:zh": "广东城际铁路运营有限公司",
+    "owner": "广东珠三角城际轨道交通有限公司",
+    "public_transport": "station",
+    "railway": "station",
+    "start_date": "2017-12-28",
+    "train": "yes",
+    "wikidata": "Q15907890"
+  }
+},
+{
+  "type": "node",
+  "id": 6503518107,
+  "lat": 22.7123307,
+  "lon": 114.2395268,
+  "tags": {
+    "name": "吉祥",
+    "name:en": "Jixiang",
+    "name:zh": "吉祥",
+    "operator": "深圳地铁运营集团有限公司",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes",
+    "wikidata": "Q5940176",
+    "wikipedia": "zh:吉祥站"
+  }
+},
+{
+  "type": "node",
+  "id": 6708684808,
+  "lat": 22.7103736,
+  "lon": 114.3221962,
+  "tags": {
+    "alt_name": "深圳坪山站;深圳坪山火车站;Shenzhenpingshan Railway Station",
+    "name": "深圳坪山",
+    "name:de": "Shenzhen Pingshan",
+    "name:en": "Shenzhenpingshan",
+    "name:zh": "深圳坪山",
+    "name:zh-Latn-pinyin": "Shēnzhèn Píngshān",
+    "operator": "中国铁路广州局集团有限公司",
+    "public_transport": "station",
+    "railway": "station",
+    "train": "yes",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 7101114420,
+  "lat": 22.9752531,
+  "lon": 113.9979563,
+  "tags": {
+    "alt_name": "常平南站;Changping South;Changping South Railway Station;Changpingnan Railway Station",
+    "name": "常平南",
+    "name:en": "Changpingnan",
+    "name:zh": "常平南",
+    "operator": "广东城际铁路运营有限公司",
+    "operator:en": "Guangdong Intercity Railway Operation Co., Ltd.",
+    "operator:wikidata": "Q104443987",
+    "operator:zh": "广东城际铁路运营有限公司",
+    "owner": "广东珠三角城际轨道交通有限公司",
+    "public_transport": "station",
+    "railway": "station",
+    "start_date": "2017-12-28",
+    "train": "yes",
+    "wikidata": "Q15907890",
+    "wikipedia": "zh:常平南站"
+  }
+},
+{
+  "type": "node",
+  "id": 7103617869,
+  "lat": 22.7355800,
+  "lon": 113.9499003,
+  "tags": {
+    "alt_name": "光明城站;光明城火车站;Guangmingcheng Railway Station",
+    "name": "光明城",
+    "name:en": "Guangmingcheng",
+    "name:zh": "光明城",
+    "operator": "中国铁路广州局集团有限公司",
+    "public_transport": "station",
+    "railway": "station",
+    "train": "yes",
+    "wikidata": "Q4392986"
+  }
+},
+{
+  "type": "node",
+  "id": 7703982669,
+  "lat": 22.6610012,
+  "lon": 114.1318845,
+  "tags": {
+    "alt_name": "平湖南站;Pinghu South;Pinghu South Railway Station;Pinghunan Railway Station",
+    "name": "平湖南",
+    "name:en": "Pinghunan",
+    "name:zh": "平湖南",
+    "operator": "中国铁路广州局集团有限公司",
+    "public_transport": "station",
+    "railway": "station",
+    "train": "yes",
+    "wikidata": "Q11061135"
+  }
+},
+{
+  "type": "node",
+  "id": 7725723554,
+  "lat": 22.6726222,
+  "lon": 114.1173404,
+  "tags": {
+    "name": "木古",
+    "name:en": "Mugu",
+    "name:zh": "木古",
+    "name:zh-Hans": "木古",
+    "name:zh-Hant": "木古",
+    "operator": "深圳地铁运营集团有限公司",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes",
+    "wikidata": "Q96202627"
+  }
+},
+{
+  "type": "node",
+  "id": 7725723555,
+  "lat": 22.6566764,
+  "lon": 114.1218689,
+  "tags": {
+    "name": "上李朗",
+    "name:en": "Shanglilang",
+    "operator": "深圳地铁运营集团有限公司",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes",
+    "wikidata": "Q96196628"
+  }
+},
+{
+  "type": "node",
+  "id": 7725723557,
+  "lat": 22.7011655,
+  "lon": 114.1277003,
+  "tags": {
+    "name": "双拥街",
+    "name:en": "Shuangyong Street",
+    "operator": "深圳地铁运营集团有限公司",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 7725723558,
+  "lat": 22.6964501,
+  "lon": 114.1208844,
+  "tags": {
+    "name": "平湖",
+    "name:en": "Pinghu",
+    "operator": "深圳地铁运营集团有限公司",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes",
+    "wikidata": "Q96202442"
+  }
+},
+{
+  "type": "node",
+  "id": 7725723559,
+  "lat": 22.6891196,
+  "lon": 114.1159797,
+  "tags": {
+    "name": "禾花",
+    "operator": "深圳地铁运营集团有限公司",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes",
+    "wikidata": "Q96202468"
+  }
+},
+{
+  "type": "node",
+  "id": 7725723560,
+  "lat": 22.6785574,
+  "lon": 114.1172129,
+  "tags": {
+    "name": "华南城",
+    "name:en": "Huanancheng",
+    "operator": "深圳地铁运营集团有限公司",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 7828966416,
+  "lat": 22.6503232,
+  "lon": 114.1009526,
+  "tags": {
+    "name": "甘坑",
+    "name:en": "Gankeng",
+    "operator": "深圳地铁运营集团有限公司",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes",
+    "wikidata": "Q96196652"
+  }
+},
+{
+  "type": "node",
+  "id": 7828966417,
+  "lat": 22.6597064,
+  "lon": 114.0736029,
+  "tags": {
+    "name": "雪象",
+    "name:en": "Xuexiang",
+    "operator": "深圳地铁运营集团有限公司",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes",
+    "wikidata": "Q96196654"
+  }
+},
+{
+  "type": "node",
+  "id": 7828966418,
+  "lat": 22.6595311,
+  "lon": 114.0666044,
+  "tags": {
+    "name": "岗头",
+    "name:en": "Gangtou",
+    "operator": "深圳地铁运营集团有限公司",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 7828966419,
+  "lat": 22.6531258,
+  "lon": 114.0620241,
+  "tags": {
+    "name": "华为",
+    "name:en": "Huawei",
+    "operator": "深圳地铁运营集团有限公司",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes",
+    "wikidata": "Q96202357"
+  }
+},
+{
+  "type": "node",
+  "id": 8073204172,
+  "lat": 22.8037884,
+  "lon": 114.5017469,
+  "tags": {
+    "alt_name": "惠阳东站",
+    "alt_name:en": "Huiyang East Railway Station",
+    "alt_name:zh": "惠阳东站",
+    "description": "2023年4月10日，本站由惠阳站更名为惠阳东站",
+    "name": "惠阳东",
+    "name:en": "Huiyang East",
+    "name:zh": "惠阳东",
+    "old_name": "惠阳",
+    "old_name:en": "Huiyang",
+    "old_name:zh": "惠阳",
+    "public_transport": "station",
+    "railway": "station",
+    "train": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 8073204173,
+  "lat": 22.7582556,
+  "lon": 114.5416814,
+  "tags": {
+    "alt_name": "大亚湾站;大亚湾火车站;Dayawan Railway Station",
+    "name": "大亚湾",
+    "name:en": "Dayawan",
+    "name:zh": "大亚湾",
+    "public_transport": "station",
+    "railway": "station",
+    "train": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 8270551258,
+  "lat": 23.1824891,
+  "lon": 114.3756307,
+  "tags": {
+    "alt_name": "Huizhou North;Huizhou North Railway Station",
+    "name": "惠州北",
+    "name:en": "Huizhoubei",
+    "name:zh": "惠州北",
+    "note": "站内主体由国铁运营，一部分由城际运营",
+    "official_name": "惠州北站",
+    "official_name:en": "Huizhoubei Railway Station",
+    "official_name:zh": "惠州北站",
+    "operator": "中国铁路广州局集团有限公司",
+    "public_transport": "station",
+    "railway": "station",
+    "train": "yes",
+    "wikidata": "Q85880107"
+  }
+},
+{
+  "type": "node",
+  "id": 8270586790,
+  "lat": 22.8480574,
+  "lon": 114.0635360,
+  "tags": {
+    "int_name": "Dongguan South",
+    "name": "东莞南",
+    "name:de": "Dongguan Süd",
+    "name:en": "Dongguannan",
+    "name:zh": "东莞南",
+    "operator": "中国铁路广州局集团有限公司",
+    "public_transport": "station",
+    "railway": "station",
+    "train": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 8301434852,
+  "lat": 22.9354967,
+  "lon": 114.7371846,
+  "tags": {
+    "name": "惠东",
+    "name:en": "Huidong",
+    "name:zh": "惠东",
+    "public_transport": "station",
+    "railway": "station",
+    "train": "yes",
+    "wikidata": "Q83935369"
+  }
+},
+{
+  "type": "node",
+  "id": 8417536175,
+  "lat": 23.3052366,
+  "lon": 114.4605634,
+  "tags": {
+    "name": "泰美",
+    "railway": "station"
+  }
+},
+{
+  "type": "node",
+  "id": 8417536176,
+  "lat": 23.0134982,
+  "lon": 114.3032605,
+  "tags": {
+    "addr:city": "惠州市",
+    "addr:district": "惠城区",
+    "addr:province": "广东省",
+    "name": "陈江",
+    "name:en": "Chenjiang",
+    "operator": "中国铁路广州局集团有限公司",
+    "public_transport": "station",
+    "railway": "station",
+    "wikipedia": "zh:陈江站"
+  }
+},
+{
+  "type": "node",
+  "id": 8417536177,
+  "lat": 22.9624412,
+  "lon": 114.1632110,
+  "tags": {
+    "name": "谢岗",
+    "operator": "中国铁路广州局集团有限公司",
+    "railway": "station"
+  }
+},
+{
+  "type": "node",
+  "id": 8601667023,
+  "lat": 22.7504601,
+  "lon": 113.9280264,
+  "tags": {
+    "name": "凤凰城",
+    "name:en": "Fenghuang Town",
+    "name:zh": "凤凰城",
+    "name:zh-Hans": "凤凰城",
+    "name:zh-Hant": "鳳凰城",
+    "operator": "深圳地铁运营集团有限公司",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes",
+    "wikidata": "Q96279659",
+    "wikimedia_commons": "Category:Fenghuang Town Station",
+    "wikipedia": "凤凰城站 (深圳市)"
+  }
+},
+{
+  "type": "node",
+  "id": 8722619828,
+  "lat": 23.0294187,
+  "lon": 114.2618454,
+  "tags": {
+    "name": "仲恺",
+    "name:en": "Zhongkai",
+    "operator": "中国铁路广州局集团有限公司",
+    "public_transport": "station",
+    "railway": "station",
+    "train": "yes",
+    "wikidata": "Q85875094",
+    "wikipedia": "zh:仲恺站 (赣深铁路)"
+  }
+},
+{
+  "type": "node",
+  "id": 9062166389,
+  "lat": 22.7809074,
+  "lon": 113.9018787,
+  "tags": {
+    "name": "红花山",
+    "name:en": "Honghuashan",
+    "name:zh": "红花山",
+    "network": "深圳地铁",
+    "operator": "深圳市地铁集团",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "train": "yes",
+    "wikidata": "Q96279547"
+  }
+},
+{
+  "type": "node",
+  "id": 9062166390,
+  "lat": 22.7789528,
+  "lon": 113.9185386,
+  "tags": {
+    "name": "楼村",
+    "name:en": "Loucun",
+    "name:zh": "楼村",
+    "name:zh-Hans": "楼村",
+    "name:zh-Hant": "樓村",
+    "network": "深圳地铁",
+    "operator": "深圳地铁运营集团有限公司",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes",
+    "train": "yes",
+    "wikidata": "Q96279562"
+  }
+},
+{
+  "type": "node",
+  "id": 9062166391,
+  "lat": 22.7804966,
+  "lon": 113.9292440,
+  "tags": {
+    "name": "科学公园",
+    "name:en": "Science Park",
+    "name:zh": "科学公园",
+    "name:zh-Hans": "科学公园",
+    "name:zh-Hant": "科學公園",
+    "network": "深圳地铁",
+    "operator": "深圳地铁运营集团有限公司",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes",
+    "train": "yes",
+    "wikidata": "Q96279552"
+  }
+},
+{
+  "type": "node",
+  "id": 9062166392,
+  "lat": 22.7747902,
+  "lon": 113.9403109,
+  "tags": {
+    "name": "光明",
+    "name:en": "Guangming",
+    "name:zh": "光明",
+    "network": "深圳地铁",
+    "operator": "深圳地铁运营集团有限公司",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes",
+    "wikidata": "Q96279585"
+  }
+},
+{
+  "type": "node",
+  "id": 9062166393,
+  "lat": 22.7650404,
+  "lon": 113.9379399,
+  "tags": {
+    "name": "光明大街",
+    "name:en": "Guangming St",
+    "name:zh": "光明大街",
+    "name:zh-Hans": "光明大街",
+    "name:zh-Hant": "光明大街",
+    "network": "深圳地铁",
+    "operator": "深圳市地铁集团",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "train": "yes",
+    "wikidata": "Q96279606",
+    "wikimedia_commons": "Category:Guangming Street Station",
+    "wikipedia": "zh:光明大街站"
+  }
+},
+{
+  "type": "node",
+  "id": 9062166394,
+  "lat": 22.7293188,
+  "lon": 113.9260629,
+  "tags": {
+    "name": "长圳",
+    "name:en": "Changzhen",
+    "name:zh": "长圳",
+    "name:zh-Hans": "长圳",
+    "name:zh-Hant": "長圳",
+    "network": "深圳地铁",
+    "operator": "深圳地铁运营集团有限公司",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes",
+    "train": "yes",
+    "wheelchair": "yes",
+    "wikidata": "Q95951888"
+  }
+},
+{
+  "type": "node",
+  "id": 9062166395,
+  "lat": 22.6920966,
+  "lon": 113.9336428,
+  "tags": {
+    "name": "上屋",
+    "name:en": "Shangwu",
+    "name:zh": "上屋",
+    "name:zh-Hans": "上屋",
+    "name:zh-Hant": "上屋",
+    "network": "深圳地铁",
+    "operator": "深圳地铁运营集团有限公司",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes",
+    "wikidata": "Q95951814",
+    "wikimedia_commons": "Category:Shangwu Station",
+    "wikipedia": "zh:上屋站"
+  }
+},
+{
+  "type": "node",
+  "id": 9062166396,
+  "lat": 22.6862306,
+  "lon": 113.9448250,
+  "tags": {
+    "name": "官田",
+    "name:en": "Guantian",
+    "name:zh": "官田",
+    "network": "深圳地铁",
+    "operator": "深圳地铁运营集团有限公司",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes",
+    "wheelchair": "yes",
+    "wikidata": "Q95951813",
+    "wikimedia_commons": "Category:Guantian Station",
+    "wikipedia": "zh:官田站"
+  }
+},
+{
+  "type": "node",
+  "id": 9063423499,
+  "lat": 22.6891212,
+  "lon": 114.1160105,
+  "tags": {
+    "name": "禾花",
+    "name:en": "Hehua",
+    "operator": "深圳地铁运营集团有限公司",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 9063423502,
+  "lat": 22.6964830,
+  "lon": 114.1208569,
+  "tags": {
+    "name": "平湖",
+    "operator": "深圳地铁运营集团有限公司",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 9196767920,
+  "lat": 23.1543456,
+  "lon": 114.4132051,
+  "tags": {
+    "alt_name": "小金口站;小金口火车站;Xiaojinkou Railway Station",
+    "name": "小金口",
+    "name:en": "Xiaojinkou",
+    "name:zh": "小金口",
+    "operator": "广东城际铁路运营有限公司",
+    "operator:en": "Guangdong Intercity Railway Operation Co., Ltd.",
+    "operator:wikidata": "Q104443987",
+    "operator:zh": "广东城际铁路运营有限公司",
+    "owner": "广东珠三角城际轨道交通有限公司",
+    "public_transport": "station",
+    "railway": "station",
+    "ref": "7323",
+    "start_date": "2016-03-30",
+    "train": "yes",
+    "wikidata": "Q15907890"
+  }
+},
+{
+  "type": "node",
+  "id": 9198249297,
+  "lat": 23.0470602,
+  "lon": 114.3594629,
+  "tags": {
+    "name": "惠环西",
+    "operator": "中铁（惠州）铁路有限公司",
+    "public_transport": "station",
+    "railway": "station"
+  }
+},
+{
+  "type": "node",
+  "id": 10033646263,
+  "lat": 22.6682046,
+  "lon": 114.0321348,
+  "tags": {
+    "light_rail": "yes",
+    "name": "清湖",
+    "name:en": "Qinghu",
+    "name:zh": "清湖",
+    "network": "深圳有轨电车",
+    "operator": "深圳市现代有轨电车有限公司",
+    "public_transport": "station",
+    "railway": "station",
+    "shelter": "yes",
+    "station": "light_rail",
+    "wikidata": "Q55491681",
+    "wikimedia_commons": "Category:Qinghu Station (Shenzhen Tram)",
+    "wikipedia": "zh:清湖站 (有轨电车)"
+  }
+},
+{
+  "type": "node",
+  "id": 10033646268,
+  "lat": 22.7174358,
+  "lon": 114.0502113,
+  "tags": {
+    "light_rail": "yes",
+    "name": "新澜",
+    "network": "深圳有轨电车",
+    "operator": "深圳市现代有轨电车有限公司",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "light_rail",
+    "wikidata": "Q55491606",
+    "wikimedia_commons": "Category:Xinlan Station",
+    "wikipedia": "zh:新澜站"
+  }
+},
+{
+  "type": "node",
+  "id": 10033646269,
+  "lat": 22.7139679,
+  "lon": 114.0519010,
+  "tags": {
+    "addr:city": "深圳市",
+    "addr:district": "深圳市",
+    "addr:housenumber": "24",
+    "addr:province": "广东省",
+    "addr:street": "平安路",
+    "light_rail": "yes",
+    "name": "石角头",
+    "network": "深圳有轨电车",
+    "operator": "深圳市现代有轨电车有限公司",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "light_rail",
+    "wikidata": "Q93277414",
+    "wikimedia_commons": "Category:Shijiaotou Station",
+    "wikipedia": "zh:石角头站"
+  }
+},
+{
+  "type": "node",
+  "id": 10033646270,
+  "lat": 22.7111590,
+  "lon": 114.0554144,
+  "tags": {
+    "light_rail": "yes",
+    "name": "河东",
+    "network": "深圳有轨电车",
+    "operator": "深圳市现代有轨电车有限公司",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "light_rail",
+    "wikidata": "Q93277615",
+    "wikimedia_commons": "Category:Hedong Station (Shenzhen)",
+    "wikipedia": "zh:河东站 (深圳)"
+  }
+},
+{
+  "type": "node",
+  "id": 10033646271,
+  "lat": 22.7076198,
+  "lon": 114.0607057,
+  "tags": {
+    "light_rail": "yes",
+    "name": "大布头",
+    "network": "深圳有轨电车",
+    "public_transport": "station",
+    "railway": "station",
+    "shelter": "yes",
+    "station": "light_rail",
+    "wikidata": "Q93277410",
+    "wikimedia_commons": "Category:Dabutou Station",
+    "wikipedia": "zh:大布头站"
+  }
+},
+{
+  "type": "node",
+  "id": 10033646272,
+  "lat": 22.7040516,
+  "lon": 114.0569120,
+  "tags": {
+    "light_rail": "yes",
+    "name": "观城",
+    "network": "深圳有轨电车",
+    "operator": "深圳市现代有轨电车有限公司",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "light_rail",
+    "wikidata": "Q93169909",
+    "wikimedia_commons": "Category:Guancheng Station",
+    "wikipedia": "zh:观城站"
+  }
+},
+{
+  "type": "node",
+  "id": 10033646273,
+  "lat": 22.7036921,
+  "lon": 114.0514679,
+  "tags": {
+    "light_rail": "yes",
+    "name": "河西",
+    "network": "深圳有轨电车",
+    "operator": "深圳市现代有轨电车有限公司",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "light_rail",
+    "wikidata": "Q93169773",
+    "wikimedia_commons": "Category:Hexi Station",
+    "wikipedia": "zh:河西站 (深圳)"
+  }
+},
+{
+  "type": "node",
+  "id": 10033646274,
+  "lat": 22.7037628,
+  "lon": 114.0440098,
+  "tags": {
+    "light_rail": "yes",
+    "name": "锦鲤",
+    "operator": "深圳市现代有轨电车有限公司",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "light_rail",
+    "wikidata": "Q93169387",
+    "wikimedia_commons": "Category:Jinli Station",
+    "wikipedia": "zh:锦鲤站"
+  }
+},
+{
+  "type": "node",
+  "id": 10033646275,
+  "lat": 22.6979175,
+  "lon": 114.0444090,
+  "tags": {
+    "light_rail": "yes",
+    "name": "世纪广场",
+    "operator": "深圳市现代有轨电车有限公司",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "light_rail",
+    "wikidata": "Q55526005",
+    "wikimedia_commons": "Category:Century Plaza Station",
+    "wikipedia": "zh:世纪广场站 (深圳)"
+  }
+},
+{
+  "type": "node",
+  "id": 10033646276,
+  "lat": 22.6931463,
+  "lon": 114.0446664,
+  "tags": {
+    "light_rail": "yes",
+    "name": "大和",
+    "network": "深圳有轨电车",
+    "operator": "深圳市现代有轨电车有限公司",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "light_rail",
+    "wikidata": "Q51952119",
+    "wikimedia_commons": "Category:Dahe Station",
+    "wikipedia": "zh:大和站 (深圳)"
+  }
+},
+{
+  "type": "node",
+  "id": 10033646277,
+  "lat": 22.6891601,
+  "lon": 114.0443997,
+  "tags": {
+    "light_rail": "yes",
+    "name": "文澜",
+    "operator": "深圳市现代有轨电车有限公司",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "light_rail",
+    "wikidata": "Q92495875",
+    "wikimedia_commons": "Category:Wenlan Station",
+    "wikipedia": "zh:文澜站"
+  }
+},
+{
+  "type": "node",
+  "id": 10033646278,
+  "lat": 22.6787025,
+  "lon": 114.0431213,
+  "tags": {
+    "light_rail": "yes",
+    "name": "梅龙北",
+    "name:en": "Meilong North",
+    "operator": "深圳市现代有轨电车有限公司",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "light_rail",
+    "wikidata": "Q93169593",
+    "wikimedia_commons": "Category:Meilong North Station",
+    "wikipedia": "zh:梅龙北站"
+  }
+},
+{
+  "type": "node",
+  "id": 10033646279,
+  "lat": 22.6734329,
+  "lon": 114.0394584,
+  "tags": {
+    "light_rail": "yes",
+    "name": "清湖学校",
+    "name:en": "Qinghu School",
+    "operator": "深圳市现代有轨电车有限公司",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "light_rail",
+    "wikidata": "Q56754980",
+    "wikimedia_commons": "Category:Qinghu School Station",
+    "wikipedia": "zh:清湖学校站"
+  }
+},
+{
+  "type": "node",
+  "id": 10033646280,
+  "lat": 22.6679330,
+  "lon": 114.0374928,
+  "tags": {
+    "light_rail": "yes",
+    "name": "清龙",
+    "name:en": "Qinglong",
+    "name:zh": "清龙",
+    "operator": "深圳市现代有轨电车有限公司",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "light_rail",
+    "wikidata": "Q55527405",
+    "wikimedia_commons": "Category:Qinglong Station",
+    "wikipedia": "zh:清龙站"
+  }
+},
+{
+  "type": "node",
+  "id": 10033646281,
+  "lat": 22.6935058,
+  "lon": 114.0724110,
+  "tags": {
+    "light_rail": "yes",
+    "name": "下围",
+    "name:en": "Xiawei",
+    "network": "深圳有轨电车",
+    "operator": "深圳市现代有轨电车有限公司",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "light_rail",
+    "wikidata": "Q55539498",
+    "wikimedia_commons": "Category:Xiawei Station",
+    "wikipedia": "zh:下围站"
+  }
+},
+{
+  "type": "node",
+  "id": 10095563966,
+  "lat": 22.7587003,
+  "lon": 114.3955296,
+  "tags": {
+    "name": "沙田",
+    "name:en": "Shatian",
+    "operator": "深圳地铁运营集团有限公司",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes",
+    "wikidata": "Q113510426"
+  }
+},
+{
+  "type": "node",
+  "id": 10095643509,
+  "lat": 22.7479630,
+  "lon": 114.3659273,
+  "tags": {
+    "name": "坑梓",
+    "name:en": "Kengzi",
+    "name:zh": "坑梓",
+    "name:zh-Hans": "坑梓",
+    "name:zh-Hant": "坑梓",
+    "operator": "深圳地铁运营集团有限公司",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes",
+    "wikidata": "Q113510427"
+  }
+},
+{
+  "type": "node",
+  "id": 10095666539,
+  "lat": 22.7114263,
+  "lon": 114.3472175,
+  "tags": {
+    "name": "坪山中心",
+    "name:en": "Pingshan Center",
+    "name:zh": "坪山中心",
+    "name:zh-Hans": "坪山中心",
+    "name:zh-Hant": "坪山中心",
+    "operator": "深圳地铁运营集团有限公司",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes",
+    "wikidata": "Q114455758"
+  }
+},
+{
+  "type": "node",
+  "id": 10095666547,
+  "lat": 22.7043154,
+  "lon": 114.3437061,
+  "tags": {
+    "name": "坪山广场",
+    "name:en": "Pingshan Square",
+    "operator": "深圳地铁运营集团有限公司",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes",
+    "wikidata": "Q114876171"
+  }
+},
+{
+  "type": "node",
+  "id": 10095666552,
+  "lat": 22.6939867,
+  "lon": 114.3387403,
+  "tags": {
+    "name": "坪山围",
+    "name:en": "Pingshanwei",
+    "operator": "深圳地铁运营集团有限公司",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes",
+    "wikidata": "Q114876259"
+  }
+},
+{
+  "type": "node",
+  "id": 10095666557,
+  "lat": 22.6829134,
+  "lon": 114.3289793,
+  "tags": {
+    "name": "锦龙",
+    "name:en": "Jinlong",
+    "name:zh": "锦龙",
+    "name:zh-Hans": "锦龙",
+    "name:zh-Hant": "錦龍",
+    "operator": "深圳地铁运营集团有限公司",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes",
+    "wikidata": "Q114836045"
+  }
+},
+{
+  "type": "node",
+  "id": 10095666581,
+  "lat": 22.6911903,
+  "lon": 114.2929874,
+  "tags": {
+    "name": "宝龙",
+    "name:en": "Baolong",
+    "operator": "深圳地铁运营集团有限公司",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes",
+    "wikidata": "Q114876239"
+  }
+},
+{
+  "type": "node",
+  "id": 10095666583,
+  "lat": 22.6907639,
+  "lon": 114.2728930,
+  "tags": {
+    "name": "南约",
+    "name:en": "Nanyue",
+    "operator": "深圳地铁运营集团有限公司",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes",
+    "wikidata": "Q114876215"
+  }
+},
+{
+  "type": "node",
+  "id": 10095666597,
+  "lat": 22.6947375,
+  "lon": 114.2453158,
+  "tags": {
+    "name": "嶂背",
+    "name:en": "Zhangbei",
+    "operator": "深圳地铁运营集团有限公司",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes",
+    "wikidata": "Q114875856"
+  }
+},
+{
+  "type": "node",
+  "id": 10095666626,
+  "lat": 22.6718343,
+  "lon": 114.2087583,
+  "tags": {
+    "name": "坳背",
+    "name:en": "Aobei",
+    "operator": "深圳地铁运营集团有限公司",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes",
+    "wikidata": "Q114775137"
+  }
+},
+{
+  "type": "node",
+  "id": 10100937997,
+  "lat": 22.6513088,
+  "lon": 114.1880265,
+  "tags": {
+    "name": "四联",
+    "name:en": "Silian",
+    "operator": "深圳地铁运营集团有限公司",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes",
+    "wikidata": "Q114875627"
+  }
+},
+{
+  "type": "node",
+  "id": 10228156813,
+  "lat": 22.8097415,
+  "lon": 113.9643658,
+  "tags": {
+    "name": "深理工",
+    "name:en": "SUAT",
+    "name:zh": "深理工",
+    "network": "深圳地铁",
+    "old_name:en": "SIAT",
+    "operator": "深圳地铁运营集团有限公司",
+    "public_transport": "station",
+    "railway": "station",
+    "start_date": "2022-11-28",
+    "station": "subway",
+    "subway": "yes",
+    "wheelchair": "yes",
+    "wikidata": "Q115041540",
+    "wikipedia": "zh:深理工站"
+  }
+},
+{
+  "type": "node",
+  "id": 10228156814,
+  "lat": 22.7993363,
+  "lon": 113.9484996,
+  "tags": {
+    "name": "中大",
+    "name:en": "Sun Yat-sen University",
+    "name:zh": "中大",
+    "network": "深圳地铁",
+    "operator": "深圳地铁运营集团有限公司",
+    "public_transport": "station",
+    "railway": "station",
+    "start_date": "2022-11-28",
+    "station": "subway",
+    "subway": "yes",
+    "wikidata": "Q115039431",
+    "wikipedia": "zh:中大站 (深圳)"
+  }
+},
+{
+  "type": "node",
+  "id": 10228156815,
+  "lat": 22.7911953,
+  "lon": 113.9443152,
+  "tags": {
+    "name": "圳美",
+    "name:en": "Zhenmei",
+    "name:zh": "圳美",
+    "network": "深圳地铁",
+    "operator": "深圳地铁运营集团有限公司",
+    "public_transport": "station",
+    "railway": "station",
+    "start_date": "2022-11-28",
+    "station": "subway",
+    "subway": "yes",
+    "wikidata": "Q115039432",
+    "wikipedia": "zh:圳美站"
+  }
+},
+{
+  "type": "node",
+  "id": 10271063769,
+  "lat": 23.1973150,
+  "lon": 114.0648348,
+  "tags": {
+    "name": "罗浮山",
+    "name:en": "Luofushan",
+    "name:zh": "罗浮山",
+    "operator": "中国铁路广州局集团有限公司",
+    "public_transport": "station",
+    "railway": "station",
+    "train": "yes",
+    "wikidata": "Q83935340"
+  }
+},
+{
+  "type": "node",
+  "id": 10271063788,
+  "lat": 23.1436482,
+  "lon": 114.2035591,
+  "tags": {
+    "name": "博罗",
+    "name:en": "Boluo",
+    "name:zh": "博罗",
+    "operator": "中国铁路广州局集团有限公司",
+    "public_transport": "station",
+    "railway": "station",
+    "train": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 10291175737,
+  "lat": 22.6946498,
+  "lon": 114.3534266,
+  "tags": {
+    "monorail": "yes",
+    "name": "自然博物馆西",
+    "name:en": "Natural History Museum West",
+    "name:zh": "自然博物馆西",
+    "name:zh-Hans": "自然博物馆西",
+    "name:zh-Hant": "自然博物館西",
+    "operator": "深圳市东部城市轨道交通投资建设有限公司",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "monorail",
+    "wikidata": "Q115283150",
+    "wikipedia": "zh:自然博物馆西站"
+  }
+},
+{
+  "type": "node",
+  "id": 10291175738,
+  "lat": 22.7011354,
+  "lon": 114.3478111,
+  "tags": {
+    "monorail": "yes",
+    "name": "未来城",
+    "name:en": "Future City",
+    "name:zh": "未来城",
+    "name:zh-Hans": "未来城",
+    "name:zh-Hant": "未來城",
+    "operator": "深圳市东部城市轨道交通投资建设有限公司",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "monorail",
+    "wikidata": "Q115073239",
+    "wikipedia": "zh:未来城站"
+  }
+},
+{
+  "type": "node",
+  "id": 10291175739,
+  "lat": 22.7055390,
+  "lon": 114.3567436,
+  "tags": {
+    "monorail": "yes",
+    "name": "燕子岭",
+    "name:en": "Yanziling",
+    "name:zh": "燕子岭",
+    "name:zh-Hans": "燕子岭",
+    "name:zh-Hant": "燕子嶺",
+    "operator": "深圳市东部城市轨道交通投资建设有限公司",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "monorail",
+    "wikidata": "Q115283145",
+    "wikipedia": "zh:燕子岭站"
+  }
+},
+{
+  "type": "node",
+  "id": 10291175740,
+  "lat": 22.7142784,
+  "lon": 114.3508772,
+  "tags": {
+    "monorail": "yes",
+    "name": "中芯国际",
+    "name:en": "Zhongxinguoji",
+    "name:zh": "中芯国际",
+    "name:zh-Hans": "中芯国际",
+    "name:zh-Hant": "中芯國際",
+    "operator": "深圳市东部城市轨道交通投资建设有限公司",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "monorail"
+  }
+},
+{
+  "type": "node",
+  "id": 10291175741,
+  "lat": 22.7119615,
+  "lon": 114.3563386,
+  "tags": {
+    "monorail": "yes",
+    "name": "综合保税区",
+    "name:en": "Bonded Area",
+    "name:zh": "综合保税区",
+    "name:zh-Hans": "综合保税区",
+    "name:zh-Hant": "綜合保稅區",
+    "operator": "深圳市东部城市轨道交通投资建设有限公司",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "monorail",
+    "wikidata": "Q115283171",
+    "wikipedia": "zh:综合保税区站 (深圳)"
+  }
+},
+{
+  "type": "node",
+  "id": 10291175742,
+  "lat": 22.7137077,
+  "lon": 114.3466814,
+  "tags": {
+    "monorail": "yes",
+    "name": "坪山中心",
+    "name:en": "Pingshan Center",
+    "name:zh": "坪山中心",
+    "name:zh-Hans": "坪山中心",
+    "name:zh-Hant": "坪山中心",
+    "operator": "深圳市东部城市轨道交通投资建设有限公司",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "monorail",
+    "wikidata": "Q115068974",
+    "wikipedia": "zh:坪山中心站 (云巴)"
+  }
+},
+{
+  "type": "node",
+  "id": 10291175743,
+  "lat": 22.7129012,
+  "lon": 114.3406323,
+  "tags": {
+    "monorail": "yes",
+    "name": "文化聚落",
+    "name:en": "Culture Center",
+    "name:zh": "文化聚落",
+    "name:zh-Hans": "文化聚落",
+    "name:zh-Hant": "文化聚落",
+    "operator": "深圳市东部城市轨道交通投资建设有限公司",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "monorail",
+    "wikidata": "Q115074833",
+    "wikipedia": "zh:文化聚落站"
+  }
+},
+{
+  "type": "node",
+  "id": 10291175744,
+  "lat": 22.7112304,
+  "lon": 114.3355878,
+  "tags": {
+    "monorail": "yes",
+    "name": "站前路东",
+    "name:en": "Zhanqian Road East",
+    "name:zh": "站前路东",
+    "name:zh-Hans": "站前路东",
+    "name:zh-Hant": "站前路東",
+    "operator": "深圳市东部城市轨道交通投资建设有限公司",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "monorail",
+    "wikipedia": "zh:站前路东站"
+  }
+},
+{
+  "type": "node",
+  "id": 10291175745,
+  "lat": 22.7083348,
+  "lon": 114.3227832,
+  "tags": {
+    "monorail": "yes",
+    "name": "坪山高铁站",
+    "name:en": "Pingshan High-speed Railway Station",
+    "name:zh": "坪山高铁站",
+    "name:zh-Hans": "坪山高铁站",
+    "name:zh-Hant": "坪山高鐵站",
+    "operator": "深圳市东部城市轨道交通投资建设有限公司",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "monorail",
+    "wikidata": "Q115074851",
+    "wikipedia": "zh:坪山高铁站"
+  }
+},
+{
+  "type": "node",
+  "id": 10292274127,
+  "lat": 22.6963691,
+  "lon": 114.4093087,
+  "tags": {
+    "name": "田心",
+    "name:en": "Tianxin",
+    "name:zh": "田心",
+    "operator": "深圳地铁运营集团有限公司",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes",
+    "wikidata": "Q115631619"
+  }
+},
+{
+  "type": "node",
+  "id": 10292274128,
+  "lat": 22.7072487,
+  "lon": 114.2135657,
+  "tags": {
+    "name": "龙城公园",
+    "name:en": "Longcheng Park",
+    "name:zh": "龙城公园",
+    "operator": "深圳地铁运营集团有限公司",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes",
+    "wikidata": "Q115631610"
+  }
+},
+{
+  "type": "node",
+  "id": 10292274131,
+  "lat": 22.6983619,
+  "lon": 114.2156531,
+  "tags": {
+    "name": "大运中心",
+    "name:en": "Universiade Center",
+    "name:zh": "大运中心",
+    "operator": "深圳地铁运营集团有限公司",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes",
+    "wikidata": "Q115631608"
+  }
+},
+{
+  "type": "node",
+  "id": 10293010302,
+  "lat": 22.7220594,
+  "lon": 114.2133411,
+  "tags": {
+    "name": "黄阁坑",
+    "name:en": "Huanggekeng",
+    "name:zh": "黄阁坑",
+    "operator": "深圳地铁运营集团有限公司",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes",
+    "wikidata": "Q115631612"
+  }
+},
+{
+  "type": "node",
+  "id": 10293010307,
+  "lat": 22.6886005,
+  "lon": 114.2228230,
+  "tags": {
+    "name": "大运",
+    "name:en": "Universiade",
+    "name:zh": "大运",
+    "name:zh-Latn-pinyin": "dàyùn zhàn",
+    "operator": "深圳地铁运营集团有限公司",
+    "platforms": "2",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes",
+    "wikidata": "Q5941447",
+    "wikipedia": "zh:大運站"
+  }
+},
+{
+  "type": "node",
+  "id": 10293033226,
+  "lat": 22.7311092,
+  "lon": 114.2184935,
+  "tags": {
+    "name": "愉园",
+    "name:en": "Yuyuan",
+    "name:zh": "愉园",
+    "operator": "深圳地铁运营集团有限公司",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes",
+    "wikidata": "Q115039377"
+  }
+},
+{
+  "type": "node",
+  "id": 10293033232,
+  "lat": 22.7319875,
+  "lon": 114.2310832,
+  "tags": {
+    "name": "回龙埔",
+    "name:en": "Huilongpu",
+    "name:zh": "回龙埔",
+    "operator": "深圳地铁运营集团有限公司",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes",
+    "wikidata": "Q115631616"
+  }
+},
+{
+  "type": "node",
+  "id": 10293033233,
+  "lat": 22.7321725,
+  "lon": 114.2388844,
+  "tags": {
+    "name": "尚景",
+    "name:en": "Shangjing",
+    "name:zh": "尚景",
+    "operator": "深圳地铁运营集团有限公司",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes",
+    "wikidata": "Q115041863"
+  }
+},
+{
+  "type": "node",
+  "id": 10293033241,
+  "lat": 22.7344012,
+  "lon": 114.2476720,
+  "tags": {
+    "name": "盛平",
+    "name:en": "Shengping",
+    "name:zh": "盛平",
+    "operator": "深圳地铁运营集团有限公司",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes",
+    "wikidata": "Q115685331"
+  }
+},
+{
+  "type": "node",
+  "id": 10293033244,
+  "lat": 22.7338548,
+  "lon": 114.2614760,
+  "tags": {
+    "name": "龙园",
+    "name:en": "Longyuan",
+    "name:zh": "龙园",
+    "operator": "深圳地铁运营集团有限公司",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes",
+    "wikidata": "Q115685332"
+  }
+},
+{
+  "type": "node",
+  "id": 10293033249,
+  "lat": 22.7321167,
+  "lon": 114.2723894,
+  "tags": {
+    "name": "双龙",
+    "name:en": "Shuanglong",
+    "name:zh": "双龙",
+    "operator": "深圳地铁运营集团有限公司",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes",
+    "wikidata": "Q1208969"
+  }
+},
+{
+  "type": "node",
+  "id": 10293033250,
+  "lat": 22.7284271,
+  "lon": 114.2811942,
+  "tags": {
+    "name": "新塘围",
+    "name:en": "Xintangwei",
+    "name:zh": "新塘围",
+    "operator": "深圳地铁运营集团有限公司",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes",
+    "wikidata": "Q115685335"
+  }
+},
+{
+  "type": "node",
+  "id": 10293033255,
+  "lat": 22.7244754,
+  "lon": 114.2915182,
+  "tags": {
+    "name": "龙东",
+    "name:en": "Longdong",
+    "name:zh": "龙东",
+    "operator": "深圳地铁运营集团有限公司",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes",
+    "wikidata": "Q115685336"
+  }
+},
+{
+  "type": "node",
+  "id": 10293033258,
+  "lat": 22.7120271,
+  "lon": 114.3074206,
+  "tags": {
+    "name": "宝龙同乐",
+    "name:en": "Baolong Tongle",
+    "name:zh": "宝龙同乐",
+    "name:zh-Hans": "宝龙同乐",
+    "name:zh-Hant": "寶龍同樂",
+    "operator": "深圳地铁运营集团有限公司",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes",
+    "wikidata": "Q115685337"
+  }
+},
+{
+  "type": "node",
+  "id": 10293033261,
+  "lat": 22.7086738,
+  "lon": 114.3227002,
+  "tags": {
+    "name": "坪山",
+    "name:en": "Pingshan",
+    "name:zh": "坪山",
+    "name:zh-Hans": "坪山",
+    "name:zh-Hant": "坪山",
+    "operator": "深圳地铁运营集团有限公司",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes",
+    "wikidata": "Q115036602"
+  }
+},
+{
+  "type": "node",
+  "id": 10293033262,
+  "lat": 22.7060180,
+  "lon": 114.3305220,
+  "tags": {
+    "name": "新和",
+    "name:en": "Xinhe",
+    "name:zh": "新和",
+    "name:zh-Hans": "新和",
+    "name:zh-Hant": "新和",
+    "operator": "深圳地铁运营集团有限公司",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes",
+    "wikidata": "Q115685338"
+  }
+},
+{
+  "type": "node",
+  "id": 10293033263,
+  "lat": 22.6986338,
+  "lon": 114.3328291,
+  "tags": {
+    "name": "六和",
+    "name:en": "Liuhe",
+    "name:zh": "六和",
+    "operator": "深圳地铁运营集团有限公司",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes",
+    "wikidata": "Q115677397"
+  }
+},
+{
+  "type": "node",
+  "id": 10293033264,
+  "lat": 22.6940392,
+  "lon": 114.3374248,
+  "tags": {
+    "name": "坪山围",
+    "name:en": "Pingshanwei",
+    "name:zh": "坪山围",
+    "operator": "深圳地铁运营集团有限公司",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes",
+    "wikidata": "Q114876259"
+  }
+},
+{
+  "type": "node",
+  "id": 10293033265,
+  "lat": 22.6880888,
+  "lon": 114.3416582,
+  "tags": {
+    "name": "坪环",
+    "name:en": "Pinghuan",
+    "name:zh": "坪环",
+    "operator": "深圳地铁运营集团有限公司",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes",
+    "wikidata": "Q115677399"
+  }
+},
+{
+  "type": "node",
+  "id": 10293033266,
+  "lat": 22.6887952,
+  "lon": 114.3508246,
+  "tags": {
+    "name": "东纵纪念馆",
+    "name:en": "Dongjiang Column Memorial Hall",
+    "name:zh": "东纵纪念馆",
+    "operator": "深圳地铁运营集团有限公司",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes",
+    "wikidata": "Q115677400"
+  }
+},
+{
+  "type": "node",
+  "id": 10293033267,
+  "lat": 22.6891460,
+  "lon": 114.3598624,
+  "tags": {
+    "name": "沙壆",
+    "name:en": "Shabo",
+    "name:zh": "沙壆",
+    "name:zh-Hans": "沙壆",
+    "name:zh-Hant": "沙壆",
+    "operator": "深圳地铁运营集团有限公司",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes",
+    "wikidata": "Q115677401"
+  }
+},
+{
+  "type": "node",
+  "id": 10293033268,
+  "lat": 22.6910981,
+  "lon": 114.3700908,
+  "tags": {
+    "name": "燕子湖",
+    "name:en": "Yanzihu",
+    "name:zh": "燕子湖",
+    "operator": "深圳地铁运营集团有限公司",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes",
+    "wikidata": "Q115677402"
+  }
+},
+{
+  "type": "node",
+  "id": 10293033269,
+  "lat": 22.6945466,
+  "lon": 114.3782412,
+  "tags": {
+    "name": "石井",
+    "name:en": "Shijing",
+    "name:zh": "石井",
+    "operator": "深圳地铁运营集团有限公司",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes",
+    "wikidata": "Q115677403"
+  }
+},
+{
+  "type": "node",
+  "id": 10293033271,
+  "lat": 22.7010346,
+  "lon": 114.3954865,
+  "tags": {
+    "name": "技术大学",
+    "name:en": "Technology University",
+    "name:zh": "技术大学",
+    "operator": "深圳地铁运营集团有限公司",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes",
+    "wikidata": "Q115631618"
+  }
+},
+{
+  "type": "node",
+  "id": 10293617071,
+  "lat": 22.6848074,
+  "lon": 114.3562929,
+  "tags": {
+    "monorail": "yes",
+    "name": "比亚迪北",
+    "name:en": "BYD North",
+    "name:zh": "比亚迪北",
+    "name:zh-Hans": "比亚迪北",
+    "name:zh-Hant": "比亞迪北",
+    "operator": "深圳市东部城市轨道交通投资建设有限公司",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "monorail",
+    "wikipedia": "zh:比亚迪北站"
+  }
+},
+{
+  "type": "node",
+  "id": 10293617072,
+  "lat": 22.6899801,
+  "lon": 114.3547261,
+  "tags": {
+    "monorail": "yes",
+    "name": "龙背",
+    "name:en": "Longbei",
+    "name:zh": "龙背",
+    "name:zh-Hans": "龙背",
+    "name:zh-Hant": "龍背",
+    "operator": "深圳市东部城市轨道交通投资建设有限公司",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "monorail",
+    "wikipedia": "zh:龙背站"
+  }
+},
+{
+  "type": "node",
+  "id": 10779289545,
+  "lat": 22.6722731,
+  "lon": 114.1289236,
+  "tags": {
+    "name": "木古",
+    "name:en": "Mugu",
+    "name:zh": "木古",
+    "operator": "中国铁路广州局集团有限公司",
+    "railway": "station",
+    "train": "yes",
+    "wikidata": "Q11092880"
+  }
+},
+{
+  "type": "node",
+  "id": 10784654145,
+  "lat": 22.6807665,
+  "lon": 114.3565146,
+  "tags": {
+    "light_rail": "yes",
+    "name": "礼宾楼",
+    "name:en": "Conference Center",
+    "name:zh": "礼宾楼",
+    "name:zh-Hans": "礼宾楼",
+    "name:zh-Hant": "禮賓樓",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "light_rail"
+  }
+},
+{
+  "type": "node",
+  "id": 10784654150,
+  "lat": 22.6853538,
+  "lon": 114.3718703,
+  "tags": {
+    "light_rail": "yes",
+    "name": "东区",
+    "name:zh": "东区",
+    "name:zh-Hans": "东区",
+    "name:zh-Hant": "東區",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "light_rail"
+  }
+},
+{
+  "type": "node",
+  "id": 10784654151,
+  "lat": 22.6831411,
+  "lon": 114.3680330,
+  "tags": {
+    "light_rail": "yes",
+    "name": "1#食堂",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "light_rail"
+  }
+},
+{
+  "type": "node",
+  "id": 10784654152,
+  "lat": 22.6816499,
+  "lon": 114.3653377,
+  "tags": {
+    "light_rail": "yes",
+    "name": "总装",
+    "name:zh": "总装",
+    "name:zh-Hans": "总装",
+    "name:zh-Hant": "總裝",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "light_rail"
+  }
+},
+{
+  "type": "node",
+  "id": 10784654153,
+  "lat": 22.6790592,
+  "lon": 114.3605843,
+  "tags": {
+    "light_rail": "yes",
+    "name": "生态",
+    "name:zh": "生态",
+    "name:zh-Hans": "生态",
+    "name:zh-Hant": "生態",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "light_rail"
+  }
+},
+{
+  "type": "node",
+  "id": 10784654154,
+  "lat": 22.6806368,
+  "lon": 114.3590564,
+  "tags": {
+    "light_rail": "yes",
+    "name": "创新",
+    "name:zh": "创新",
+    "name:zh-Hans": "创新",
+    "name:zh-Hant": "創新",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "light_rail"
+  }
+},
+{
+  "type": "node",
+  "id": 10784654155,
+  "lat": 22.6806510,
+  "lon": 114.3580784,
+  "tags": {
+    "light_rail": "yes",
+    "name": "龙坪",
+    "name:zh": "龙坪",
+    "name:zh-Hans": "龙坪",
+    "name:zh-Hant": "龍坪",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "light_rail"
+  }
+},
+{
+  "type": "node",
+  "id": 10784654160,
+  "lat": 22.6805052,
+  "lon": 114.3554053,
+  "tags": {
+    "light_rail": "yes",
+    "name": "六角",
+    "name:zh": "六角",
+    "name:zh-Hans": "六角",
+    "name:zh-Hant": "六角",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "light_rail"
+  }
+},
+{
+  "type": "node",
+  "id": 10787152718,
+  "lat": 23.0004015,
+  "lon": 114.4531622,
+  "tags": {
+    "name": "惠州南",
+    "name:en": "Huizhou South",
+    "name:zh": "惠州南",
+    "public_transport": "station",
+    "railway": "station",
+    "train": "yes",
+    "wikidata": "Q83935392"
+  }
+},
+{
+  "type": "node",
+  "id": 12282455604,
+  "lat": 22.7597761,
+  "lon": 113.9010755,
+  "tags": {
+    "name": "将围",
+    "name:en": "Jiangwei",
+    "name:zh-Hans": "将围",
+    "name:zh-Hant": "將圍",
+    "operator": "港铁中铁电化轨道交通（深圳）有限公司",
+    "phone": "+86 755 2939 3800",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes",
+    "website": "https://www.mtrsz.com.cn/frontend/default/src/channel/site_detail.html?id=13513",
+    "wikidata": "Q140373069",
+    "wikimedia_commons": "Category:Jiangwei Station",
+    "wikipedia": "zh:将围站"
+  }
+},
+{
+  "type": "node",
+  "id": 12290436827,
+  "lat": 22.9308268,
+  "lon": 113.9219558,
+  "tags": {
+    "name": "大朗",
+    "name:en": "Dalang",
+    "name:zh": "大朗",
+    "network": "东莞轨道交通",
+    "network:en": "Dongguan Rail Transit",
+    "network:wikidata": "Q1709132",
+    "network:zh": "东莞轨道交通",
+    "operator": "东莞轨道公交集团有限公司",
+    "operator:en": "Dongguan Rail Transit & Public Transport Group Co.,Ltd.",
+    "operator:zh": "东莞轨道公交集团有限公司",
+    "operator:zh-Hans": "东莞轨道公交集团有限公司",
+    "operator:zh-Hant": "東莞軌道公交集團有限公司",
+    "public_transport": "station",
+    "railway": "station",
+    "ref": "120",
+    "start_date": "2025-11-28",
+    "station": "subway",
+    "subway": "yes",
+    "wikidata": "Q131868421",
+    "wikipedia": "zh:大朗站 (东莞市)"
+  }
+},
+{
+  "type": "node",
+  "id": 12290436837,
+  "lat": 22.9207048,
+  "lon": 113.9460881,
+  "tags": {
+    "name": "荔香公园",
+    "name:en": "Lixiang Park",
+    "name:zh": "荔香公园",
+    "name:zh-Hans": "荔香公园",
+    "name:zh-Hant": "荔香公園",
+    "network": "东莞轨道交通",
+    "network:en": "Dongguan Rail Transit",
+    "network:wikidata": "Q1709132",
+    "network:zh": "东莞轨道交通",
+    "operator": "东莞轨道公交集团有限公司",
+    "operator:en": "Dongguan Rail Transit & Public Transport Group Co.,Ltd.",
+    "operator:zh": "东莞轨道公交集团有限公司",
+    "operator:zh-Hans": "东莞轨道公交集团有限公司",
+    "operator:zh-Hant": "東莞軌道公交集團有限公司",
+    "public_transport": "station",
+    "railway": "station",
+    "ref": "121",
+    "start_date": "2025-11-28",
+    "station": "subway",
+    "subway": "yes",
+    "wikidata": "Q131868417"
+  }
+},
+{
+  "type": "node",
+  "id": 12290436859,
+  "lat": 22.9124369,
+  "lon": 113.9654345,
+  "tags": {
+    "name": "凤山",
+    "name:en": "Fengshan",
+    "name:zh": "凤山",
+    "name:zh-Hans": "凤山",
+    "name:zh-Hant": "鳳山",
+    "network": "东莞轨道交通",
+    "network:en": "Dongguan Rail Transit",
+    "network:wikidata": "Q1709132",
+    "network:zh": "东莞轨道交通",
+    "operator": "东莞轨道公交集团有限公司",
+    "operator:en": "Dongguan Rail Transit & Public Transport Group Co.,Ltd.",
+    "operator:zh": "东莞轨道公交集团有限公司",
+    "operator:zh-Hans": "东莞轨道公交集团有限公司",
+    "operator:zh-Hant": "東莞軌道公交集團有限公司",
+    "public_transport": "station",
+    "railway": "station",
+    "ref": "122",
+    "start_date": "2025-11-28",
+    "station": "subway",
+    "subway": "yes",
+    "wikidata": "Q131868409"
+  }
+},
+{
+  "type": "node",
+  "id": 12290436971,
+  "lat": 22.8754276,
+  "lon": 113.9913472,
+  "tags": {
+    "name": "黄牛埔",
+    "name:en": "Huangniupu",
+    "name:zh": "黄牛埔",
+    "name:zh-Hans": "黄牛埔",
+    "network": "东莞轨道交通",
+    "network:en": "Dongguan Rail Transit",
+    "network:wikidata": "Q1709132",
+    "network:zh": "东莞轨道交通",
+    "operator": "东莞轨道公交集团有限公司",
+    "operator:en": "Dongguan Rail Transit & Public Transport Group Co.,Ltd.",
+    "operator:zh": "东莞轨道公交集团有限公司",
+    "operator:zh-Hans": "东莞轨道公交集团有限公司",
+    "operator:zh-Hant": "東莞軌道公交集團有限公司",
+    "public_transport": "station",
+    "railway": "station",
+    "ref": "124",
+    "start_date": "2025-11-28",
+    "station": "subway",
+    "subway": "yes",
+    "wikidata": "Q131868391"
+  }
+},
+{
+  "type": "node",
+  "id": 12290436974,
+  "lat": 22.8451491,
+  "lon": 113.9801722,
+  "tags": {
+    "name": "梅塘",
+    "name:en": "Meitang",
+    "name:zh": "梅塘",
+    "network": "东莞轨道交通",
+    "network:en": "Dongguan Rail Transit",
+    "network:wikidata": "Q1709132",
+    "network:zh": "东莞轨道交通",
+    "operator": "东莞轨道公交集团有限公司",
+    "operator:en": "Dongguan Rail Transit & Public Transport Group Co.,Ltd.",
+    "operator:zh": "东莞轨道公交集团有限公司",
+    "operator:zh-Hans": "东莞轨道公交集团有限公司",
+    "operator:zh-Hant": "東莞軌道公交集團有限公司",
+    "public_transport": "station",
+    "railway": "station",
+    "ref": "125",
+    "start_date": "2025-11-28",
+    "station": "subway",
+    "subway": "yes",
+    "wikidata": "Q131864051",
+    "wikipedia": "zh:梅塘站"
+  }
+},
+{
+  "type": "node",
+  "id": 12456213362,
+  "lat": 22.7828303,
+  "lon": 114.3058700,
+  "tags": {
+    "name": "富坪",
+    "name:en": "Fuping",
+    "name:zh": "富坪",
+    "network": "深圳地铁",
+    "network:en": "Shenzhen Metro",
+    "network:wikidata": "Q867680",
+    "network:zh": "深圳地铁",
+    "operator": "深圳地铁运营集团有限公司",
+    "public_transport": "station",
+    "railway": "station",
+    "start_date": "2024-12-28",
+    "station": "subway",
+    "subway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 12456213363,
+  "lat": 22.7779096,
+  "lon": 114.2978188,
+  "tags": {
+    "name": "白石塘",
+    "name:en": "Baishitang",
+    "name:zh": "白石塘",
+    "network": "深圳地铁",
+    "network:en": "Shenzhen Metro",
+    "network:wikidata": "Q867680",
+    "network:zh": "深圳地铁",
+    "operator": "深圳地铁运营集团有限公司",
+    "public_transport": "station",
+    "railway": "station",
+    "start_date": "2024-12-28",
+    "station": "subway",
+    "subway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 12456213364,
+  "lat": 22.7739622,
+  "lon": 114.2848736,
+  "tags": {
+    "name": "低碳城",
+    "name:en": "Low Carbon City",
+    "name:zh": "低碳城",
+    "network": "深圳地铁",
+    "network:en": "Shenzhen Metro",
+    "network:wikidata": "Q867680",
+    "network:zh": "深圳地铁",
+    "operator": "深圳地铁运营集团有限公司",
+    "public_transport": "station",
+    "railway": "station",
+    "start_date": "2024-12-28",
+    "station": "subway",
+    "subway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 12456213365,
+  "lat": 22.7659289,
+  "lon": 114.2772728,
+  "tags": {
+    "name": "坪西",
+    "name:en": "Pingxi",
+    "name:zh": "坪西",
+    "network": "深圳地铁",
+    "network:en": "Shenzhen Metro",
+    "network:wikidata": "Q867680",
+    "network:zh": "深圳地铁",
+    "operator": "深圳地铁运营集团有限公司",
+    "public_transport": "station",
+    "railway": "station",
+    "start_date": "2024-12-28",
+    "station": "subway",
+    "subway": "yes",
+    "wikidata": "Q131578984"
+  }
+},
+{
+  "type": "node",
+  "id": 12456213366,
+  "lat": 22.7508486,
+  "lon": 114.2781868,
+  "tags": {
+    "name": "新生",
+    "name:en": "Xinsheng",
+    "name:zh": "新生",
+    "network": "深圳地铁",
+    "network:en": "Shenzhen Metro",
+    "network:wikidata": "Q867680",
+    "network:zh": "深圳地铁",
+    "operator": "深圳地铁运营集团有限公司",
+    "public_transport": "station",
+    "railway": "station",
+    "start_date": "2024-12-28",
+    "station": "subway",
+    "subway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 12456213367,
+  "lat": 22.7373526,
+  "lon": 114.2769189,
+  "tags": {
+    "name": "梨园",
+    "name:en": "Liyuan",
+    "name:zh": "梨园",
+    "network": "深圳地铁",
+    "network:en": "Shenzhen Metro",
+    "network:wikidata": "Q867680",
+    "network:zh": "深圳地铁",
+    "operator": "深圳地铁运营集团有限公司",
+    "public_transport": "station",
+    "railway": "station",
+    "start_date": "2024-12-28",
+    "station": "subway",
+    "subway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 12457778944,
+  "lat": 22.7896962,
+  "lon": 114.3171939,
+  "tags": {
+    "name": "坪地六联",
+    "name:en": "Pingdi Liulian",
+    "name:zh": "坪地六联",
+    "network": "深圳地铁",
+    "network:en": "Shenzhen Metro",
+    "network:wikidata": "Q867680",
+    "network:zh": "深圳地铁",
+    "operator": "深圳地铁运营集团有限公司",
+    "public_transport": "station",
+    "railway": "station",
+    "start_date": "2024-12-28",
+    "station": "subway",
+    "subway": "yes",
+    "wikidata": "Q131578987"
+  }
+},
+{
+  "type": "node",
+  "id": 13064959177,
+  "lat": 22.7495046,
+  "lon": 113.9060454,
+  "tags": {
+    "name": "月亮路",
+    "name:en": "Yueliang Rd",
+    "name:zh": "月亮路",
+    "operator": "港铁中铁电化轨道交通（深圳）有限公司",
+    "phone": "+86 755 2939 3700",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes",
+    "website": "https://www.mtrsz.com.cn/frontend/default/src/channel/site_detail.html?id=13512",
+    "wikidata": "Q135920973",
+    "wikimedia_commons": "Category:Yueliang Road Station",
+    "wikipedia": "zh:月亮路站"
+  }
+},
+{
+  "type": "node",
+  "id": 13100011085,
+  "lat": 22.6577327,
+  "lon": 114.2310491,
+  "tags": {
+    "name": "大安",
+    "name:en": "Da'an",
+    "name:zh": "大安",
+    "network": "深圳地铁",
+    "network:en": "Shenzhen Metro",
+    "network:wikidata": "Q867680",
+    "network:zh": "深圳地铁",
+    "operator": "深圳地铁运营集团有限公司",
+    "public_transport": "station",
+    "railway": "station",
+    "start_date": "2025-09-28",
+    "station": "subway",
+    "subway": "yes",
+    "wikidata": "Q135921042"
+  }
+},
+{
+  "type": "node",
+  "id": 13100011086,
+  "lat": 22.6632515,
+  "lon": 114.2277539,
+  "tags": {
+    "name": "吉溪",
+    "name:en": "Jixi",
+    "name:zh": "吉溪",
+    "network": "深圳地铁",
+    "network:en": "Shenzhen Metro",
+    "network:wikidata": "Q867680",
+    "network:zh": "深圳地铁",
+    "operator": "深圳地铁运营集团有限公司",
+    "public_transport": "station",
+    "railway": "station",
+    "start_date": "2025-09-28",
+    "station": "subway",
+    "subway": "yes",
+    "wikidata": "Q135921044"
+  }
+},
+{
+  "type": "node",
+  "id": 13100011087,
+  "lat": 22.6759777,
+  "lon": 114.2266880,
+  "tags": {
+    "name": "金源",
+    "name:en": "Jinyuan",
+    "name:zh": "金源",
+    "network": "深圳地铁",
+    "network:en": "Shenzhen Metro",
+    "network:wikidata": "Q867680",
+    "network:zh": "深圳地铁",
+    "operator": "深圳地铁运营集团有限公司",
+    "public_transport": "station",
+    "railway": "station",
+    "start_date": "2025-09-28",
+    "station": "subway",
+    "subway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 13100064712,
+  "lat": 22.7616886,
+  "lon": 113.9462443,
+  "tags": {
+    "name": "碧眼",
+    "name:en": "Biyan",
+    "name:zh": "碧眼",
+    "operator": "深圳地铁运营集团有限公司",
+    "public_transport": "station",
+    "railway": "station",
+    "start_date": "2025-09-28",
+    "station": "subway",
+    "subway": "yes",
+    "wikidata": "Q136526970"
+  }
+},
+{
+  "type": "node",
+  "id": 13100064713,
+  "lat": 22.7531861,
+  "lon": 113.9452587,
+  "tags": {
+    "name": "虹桥公园",
+    "name:en": "Hongqiao Park",
+    "name:zh": "虹桥公园",
+    "name:zh-Hans": "虹桥公园",
+    "name:zh-Hant": "虹橋公園",
+    "operator": "深圳地铁运营集团有限公司",
+    "public_transport": "station",
+    "railway": "station",
+    "start_date": "2025-09-28",
+    "station": "subway",
+    "subway": "yes",
+    "wikidata": "Q136389518"
+  }
+},
+{
+  "type": "node",
+  "id": 13100064714,
+  "lat": 22.7357419,
+  "lon": 113.9486957,
+  "tags": {
+    "name": "光明城",
+    "name:en": "Guangmingcheng",
+    "name:zh": "光明城",
+    "operator": "深圳地铁运营集团有限公司;港铁中铁电化轨道交通（深圳）有限公司",
+    "public_transport": "station",
+    "railway": "station",
+    "start_date": "2025-09-28",
+    "station": "subway",
+    "subway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 13337599187,
+  "lat": 22.8968456,
+  "lon": 113.9934165,
+  "tags": {
+    "name": "黄江",
+    "name:en": "Huangjiang",
+    "name:zh": "黄江",
+    "network": "东莞轨道交通",
+    "network:en": "Dongguan Rail Transit",
+    "network:wikidata": "Q1709132",
+    "network:zh": "东莞轨道交通",
+    "operator": "东莞轨道公交集团有限公司",
+    "operator:en": "Dongguan Rail Transit & Public Transport Group Co.,Ltd.",
+    "operator:zh": "东莞轨道公交集团有限公司",
+    "operator:zh-Hans": "东莞轨道公交集团有限公司",
+    "operator:zh-Hant": "東莞軌道公交集團有限公司",
+    "public_transport": "station",
+    "railway": "station",
+    "ref": "123",
+    "start_date": "2025-11-28",
+    "station": "subway",
+    "subway": "yes",
+    "wikidata": "Q131868396"
+  }
+},
+{
+  "type": "node",
+  "id": 13411831078,
+  "lat": 22.6914320,
+  "lon": 113.9348217,
+  "tags": {
+    "name": "上屋",
+    "name:en": "Shangwu",
+    "name:zh": "上屋",
+    "name:zh-Hans": "上屋",
+    "name:zh-Hant": "上屋",
+    "network": "深圳地铁",
+    "operator": "港铁中铁电化轨道交通（深圳）有限公司",
+    "phone": "+86 755 2939 9600",
+    "public_transport": "station",
+    "railway": "station",
+    "start_date": "2025-12-28",
+    "station": "subway",
+    "subway": "yes",
+    "website": "https://www.mtrsz.com.cn/frontend/default/src/channel/site_detail.html?id=13130",
+    "wikidata": "Q95951814",
+    "wikipedia": "zh:上屋站"
+  }
+},
+{
+  "type": "node",
+  "id": 13411831079,
+  "lat": 22.6831567,
+  "lon": 113.9334435,
+  "tags": {
+    "name": "石岩",
+    "name:en": "Shiyan",
+    "name:zh": "石岩",
+    "name:zh-Hans": "石岩",
+    "name:zh-Hant": "石岩",
+    "network": "深圳地铁",
+    "operator": "港铁中铁电化轨道交通（深圳）有限公司",
+    "phone": "+86 755 2939 9500",
+    "public_transport": "station",
+    "railway": "station",
+    "start_date": "2025-12-28",
+    "station": "subway",
+    "subway": "yes",
+    "website": "https://www.mtrsz.com.cn/frontend/default/src/channel/site_detail.html?id=13129",
+    "wikidata": "Q116213979",
+    "wikipedia": "zh:石岩站"
+  }
+},
+{
+  "type": "node",
+  "id": 13411831080,
+  "lat": 22.6709615,
+  "lon": 113.9288007,
+  "tags": {
+    "name": "罗租",
+    "name:en": "Luozu",
+    "name:zh": "罗租",
+    "name:zh-Hans": "罗租",
+    "name:zh-Hant": "罗租",
+    "network": "深圳地铁",
+    "operator": "港铁中铁电化轨道交通（深圳）有限公司",
+    "phone": "+86 755 2939 9400",
+    "public_transport": "station",
+    "railway": "station",
+    "start_date": "2025-12-28",
+    "station": "subway",
+    "subway": "yes",
+    "website": "https://www.mtrsz.com.cn/frontend/default/src/channel/site_detail.html?id=13128",
+    "wikidata": "Q116213978",
+    "wikipedia": "zh:罗租站"
+  }
+},
+{
+  "type": "node",
+  "id": 13630150254,
+  "lat": 22.9619445,
+  "lon": 114.0206406,
+  "tags": {
+    "name": "土塘",
+    "operator": "中国铁路广州局集团有限公司",
+    "public_transport": "station",
+    "railway": "station",
+    "railway:position:exact:土塘联络": "2311.500",
+    "railway:position:exact:广深": "94.017",
+    "railway:ref": "23771",
+    "train": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 13971105445,
+  "lat": 22.7416557,
+  "lon": 113.9423210,
+  "tags": {
+    "name": "德雅路",
+    "name:en": "Deya Rd",
+    "name:zh": "德雅路",
+    "operator": "港铁中铁电化轨道交通（深圳）有限公司",
+    "phone": "+86 755 2939 3500",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes",
+    "website": "https://www.mtrsz.com.cn/frontend/default/src/channel/site_detail.html?id=13510"
+  }
+},
+{
+  "type": "node",
+  "id": 13971105448,
+  "lat": 22.7264070,
+  "lon": 113.9412850,
+  "tags": {
+    "name": "红坳公园",
+    "name:en": "Hong'ao Park",
+    "name:zh": "红坳公园",
+    "operator": "港铁中铁电化轨道交通（深圳）有限公司",
+    "phone": "+86 755 2939 3300",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes",
+    "website": "https://www.mtrsz.com.cn/frontend/default/src/channel/site_detail.html?id=13508"
+  }
+},
+{
+  "type": "node",
+  "id": 14137759355,
+  "lat": 22.7514372,
+  "lon": 113.9288958,
+  "tags": {
+    "name": "凤凰城",
+    "name:en": "Fenghuang Town",
+    "name:zh": "凤凰城",
+    "name:zh-Hans": "凤凰城",
+    "name:zh-Hant": "鳳凰城",
+    "operator": "港铁中铁电化轨道交通（深圳）有限公司",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes",
+    "wikidata": "Q96279659",
+    "wikimedia_commons": "Category:Fenghuang Town Station",
+    "wikipedia": "凤凰城站 (深圳市)"
+  }
+},
+{
+  "type": "node",
+  "id": 14162436280,
+  "lat": 23.1826708,
+  "lon": 114.3752061,
+  "tags": {
+    "alt_name": "城际惠州北站",
+    "name": "惠州北（城际）",
+    "name:en": "Huizhoubei (Intercity)",
+    "name:zh": "惠州北（城际）",
+    "note": "站内主体由国铁运营，一部分由城际运营",
+    "official_name": "惠州北站",
+    "official_name:en": "Huizhoubei Railway Station",
+    "official_name:zh": "惠州北站",
+    "operator": "广东城际铁路运营有限公司",
+    "public_transport": "station",
+    "railway": "station",
+    "ref": "7324",
+    "train": "yes",
+    "wikidata": "Q85880107"
+  }
+},
+{
+  "type": "node",
+  "id": 14166792724,
+  "lat": 22.6861695,
+  "lon": 114.0442617,
+  "tags": {
+    "light_rail": "yes",
+    "name": "碧澜",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "light_rail"
+  }
+},
+{
+  "type": "node",
+  "id": 14190379990,
+  "lat": 22.6921720,
+  "lon": 114.0658421,
+  "tags": {
+    "light_rail": "yes",
+    "name": "高新区东",
+    "name:en": "HTIP East",
+    "name:zh": "高新区东",
+    "network": "深圳有轨电车",
+    "operator": "深圳市现代有轨电车有限公司",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "light_rail"
+  }
+},
+{
+  "type": "node",
+  "id": 14190379991,
+  "lat": 22.6912662,
+  "lon": 114.0589077,
+  "tags": {
+    "light_rail": "yes",
+    "name": "高新区",
+    "name:en": "HTIP",
+    "name:zh": "高新区",
+    "network": "深圳有轨电车",
+    "operator": "深圳市现代有轨电车有限公司",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "light_rail"
+  }
+},
+{
+  "type": "node",
+  "id": 14190379992,
+  "lat": 22.6918157,
+  "lon": 114.0538085,
+  "tags": {
+    "light_rail": "yes",
+    "name": "高新区西",
+    "name:en": "HTIP West",
+    "name:zh": "高新区西",
+    "network": "深圳有轨电车",
+    "operator": "深圳市现代有轨电车有限公司",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "light_rail"
+  }
+},
+{
+  "type": "node",
+  "id": 14190379993,
+  "lat": 22.6925982,
+  "lon": 114.0485962,
+  "tags": {
+    "light_rail": "yes",
+    "name": "东庵",
+    "name:en": "Dong'an",
+    "name:zh": "东庵",
+    "network": "深圳有轨电车",
+    "operator": "深圳市现代有轨电车有限公司",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "light_rail"
+  }
+}
+
+  ]
+}
