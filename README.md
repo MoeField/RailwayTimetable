@@ -90,7 +90,7 @@ curl -sS -X POST http://127.0.0.1:8765/api/plan \
 
 Python 参考实现位于 `src/railwaytimetable/router.py`，网页实际使用的是 `web/planner.js`（同一算法的 JavaScript 版本）；接口在 `src/railwaytimetable/api.py`，页面在 `web/map.template.html`。
 
-- **浏览器本地计算**：GitHub Pages 只托管静态文件；`map.html` 加载 `planner.js`、`intercity_trips.json`、`transfer_times.csv`，在浏览器内构建线路级图和运行 Dijkstra。所有数据一次加载后可重复规划，不经过服务器。
+- **浏览器本地计算**：GitHub Pages 只托管静态文件；`map.html` 加载 `timetable.js`、`planner.js`、`timetable.json`、`transfer_times.csv`，在浏览器内构建线路级图和运行 Dijkstra。所有数据一次加载后可重复规划，不经过服务器。
 - **图结构**：每个站按线路拆成 `R:<站>:<线路>`（ready，可上车）和 `S:<站>:<线路>`（刚下车）两个节点。乘车边 `R -> S` 直接连到该班次所有后续停站，因此“不下车继续坐”不产生换乘；`S -> R` 为同站换到另一条线；`S -> R` 也用于走到相邻/同枢纽的另一站。这样换乘时间可以按“到达线路 → 出发线路”的方向分别配置。
 - **城际**：直接使用 467 趟 C/S 班次，按真实到发时刻搜索；同一列车可一次直达任意后续停站，跨线运行（例如广惠 → 琶莲 → 东环 → 广清）不需要在中途换乘。
 - **地铁**：线路级首末班（MetroEditor `OPEN_TIME`）、工作日高峰/平峰行车间隔、站间运行时间。站间距离优先用 MetroEditor 的 `DISTANCE`，缺失时用 WGS-84 直线距离 ×1.15；按线路商业速度换算，并加 0.4 分钟停站。高峰时段暂定 07:00–09:00、17:00–19:00。
@@ -191,7 +191,8 @@ web/
   map.html             地图 + 规划器（network 内嵌，时刻表按需加载）
   planner.js           浏览器端路径规划算法（Python router 的 JavaScript 版本）
   train_positions.js   按时刻表推算的城际列车位置
-  intercity_trips.json 前端按需加载的 467 趟城际时刻
+  timetable.json       前端按需加载的紧凑时刻表（站点索引 + 时刻差分）
+  timetable.js         紧凑时刻表解码器
   transfer_times.csv   前端按需加载的换乘实测文件副本
   map_preview.png      地图总览
   planner_preview.png  规划结果
@@ -219,6 +220,8 @@ uv run python -m unittest discover -s tests -v
 # 5. 可选：启动服务（GitHub Pages 用不到，本地 API/调试用）
 uv run uvicorn railwaytimetable.api:app --host 0.0.0.0 --port 8765
 ```
+
+手动更新的 GitHub Actions workflow：`.github/workflows/update-data.yml`。它只能手动 `workflow_dispatch`，输入服务日期后抓取/构建/测试，并把 `web/` 和 `data/processed/` 上传为 7 天 artifact；不会自动提交，也不会定时运行。试跑稳定后，再把同一步改成部署 Pages 的 workflow。
 
 ## 下一步
 

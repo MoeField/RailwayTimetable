@@ -118,7 +118,7 @@
 <div id="app">
   <aside id="sidebar">
     <h1>广州—东莞—深圳<br>公交化城际 · 仅12306 · 地铁<br>整合地图与路径规划</h1>
-    <div class="sub">数据日期 2026-12-22 · 公交化城际六线完整 · 仅12306城际 · 地铁 · 底图：高德 GCJ-02</div>
+    <div class="sub">数据日期 <span id="service-date-label">—</span> · 公交化城际六线完整 · 仅12306城际 · 地铁 · 底图：高德 GCJ-02</div>
     <div class="stats">
       <div class="stat"><b id="stat-rail">—</b><span>城际/国铁站</span></div>
       <div class="stat"><b id="stat-metro">—</b><span>地铁站</span></div>
@@ -140,7 +140,7 @@
           <option value="run">跑步</option>
         </select>
       </div>
-      <div class="hint">运行图：2026-12-22（周二）。城际为 12306 逐班时刻；地铁按首末班 + 行车间隔模型。路径规划在浏览器本地计算，无需 API；点击地图车站可设为起点/终点；换乘未实测时按默认时间估算。</div>
+      <div class="hint">运行图：<span id="service-date-hint">—</span>。城际为 12306 逐班时刻；地铁按首末班 + 行车间隔模型。路径规划在浏览器本地计算，无需 API；点击地图车站可设为起点/终点；换乘未实测时按默认时间估算。</div>
       <div id="plan-result"></div>
     </div>
     <div class="search-wrap">
@@ -175,6 +175,7 @@
 </div>
 
 <script src="./vendor/leaflet/leaflet.js"></script>
+<script src="./timetable.js"></script>
 <script src="./planner.js"></script>
 <script src="./train_positions.js"></script>
 <script>
@@ -462,9 +463,12 @@ function drawJourney(j) {
 let timetableTripsPromise = null;
 async function getTimetableTrips() {
   if (!timetableTripsPromise) {
-    timetableTripsPromise = fetch('./intercity_trips.json').then((resp) => {
+    timetableTripsPromise = fetch('./timetable.json').then((resp) => {
       if (!resp.ok) throw new Error(`加载时刻表失败（HTTP ${resp.status}）`);
       return resp.json();
+    }).then((compact) => {
+      if (!window.TimetableCodec) throw new Error('时刻表解码器未加载');
+      return TimetableCodec.decodeTimetable(compact, NETWORK);
     }).catch((err) => {
       timetableTripsPromise = null;
       throw err;
@@ -712,6 +716,15 @@ document.getElementById('stat-metro').textContent = metroCount;
 document.getElementById('stat-lines').textContent = NETWORK.intercity_lines.length + NETWORK.metro_lines.length;
 document.getElementById('stat-total').textContent = railCount + metroCount;
 updateRailLabels();
+const serviceDate = (NETWORK.meta && NETWORK.meta.effective_date) || '';
+const serviceDateLabel = document.getElementById('service-date-label');
+const serviceDateHint = document.getElementById('service-date-hint');
+if (serviceDateLabel) serviceDateLabel.textContent = serviceDate || '—';
+if (serviceDateHint) {
+  const weekdayNames = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'];
+  const weekday = serviceDate ? weekdayNames[new Date(serviceDate + 'T00:00:00').getDay()] : '';
+  serviceDateHint.textContent = serviceDate ? `${serviceDate}（${weekday}）` : '—';
+}
 </script>
 </body>
 </html>

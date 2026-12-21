@@ -1,0 +1,74 @@
+name: Update timetable data (manual)
+
+on:
+  workflow_dispatch:
+    inputs:
+      date:
+        description: "Service date, YYYYMMDD"
+        required: true
+        default: "20261222"
+      run_tests:
+        description: "Run the full test suite"
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: timetable-update-manual
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v5
+      - name: Install dependencies
+        run: uv sync --frozen
+      - name: Fetch 12306 data
+        run: uv run python scripts/fetch_12306.py --date "${{ inputs.date }}" --concurrency 2
+      - name: Build processed data
+        run: uv run python scripts/build_network.py --date "${{ inputs.date }}"
+      - name: Build map and compact timetable
+        run: uv run python scripts/build_map.py
+      - name: Run tests
+        if: ${{ inputs.run_tests }}
+        run: uv run python -m unittest discover -s tests -v
+      - name: Show artifact sizes
+        if: always()
+        run: |
+          {
+            echo "### Timetable build";
+            echo "";
+            echo "- date: \`${{ inputs.date }}\`";
+            echo "- tests requested: \`${{ inputs.run_tests }}\`";
+            echo "";
+            echo "| file | bytes |";
+            echo "|---|---:|";
+            for f in web/timetable.json web/map.html web/train_positions.js data/processed/network.json data/processed/intercity_trips.json; do
+              if [ -f "$f" ]; then echo "| $f | $(stat -c%s "$f") |"; fi
+            done
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: Upload web preview
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: web-preview-${{ inputs.date }}
+          path: web
+          retention-days: 7
+      - name: Upload processed data
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: processed-data-${{ inputs.date }}
+          path: data/processed
+          retention-days: 7

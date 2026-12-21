@@ -5,10 +5,12 @@
 const fs = require('fs');
 const path = require('path');
 const Planner = require('../web/planner.js');
+const TimetableCodec = require('../web/timetable.js');
 
 const root = path.resolve(__dirname, '..');
 const network = JSON.parse(fs.readFileSync(path.join(root, 'data', 'processed', 'network.json'), 'utf8'));
-const trips = JSON.parse(fs.readFileSync(path.join(root, 'data', 'processed', 'intercity_trips.json'), 'utf8'));
+const compact = JSON.parse(fs.readFileSync(path.join(root, 'web', 'timetable.json'), 'utf8'));
+const trips = TimetableCodec.decodeTimetable(compact, network);
 const transferCsv = fs.readFileSync(path.join(root, 'data', 'transfer_times.csv'), 'utf8');
 const router = new Planner.JourneyRouter(network, trips, transferCsv);
 const cases = JSON.parse(fs.readFileSync(0, 'utf8'));

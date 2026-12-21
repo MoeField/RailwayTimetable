@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import datetime as dt
 import json
 import math
 import re
@@ -448,7 +449,7 @@ def normalise_stop(stop: dict) -> dict:
 # ---------------------------------------------------------------------------
 # Intercity
 # ---------------------------------------------------------------------------
-def build_intercity(station_info: dict[str, dict], osm_nodes: list[dict]):
+def build_intercity(station_info: dict[str, dict], osm_nodes: list[dict], date: str):
     corridor_by_id = {c["id"]: c for c in CORRIDORS}
     corridor_by_name = {c["name"]: c for c in CORRIDORS}
     bus_scope = {name for c in CORRIDORS if c["service_class"] == "bus_intercity" for name in c["stations"]}
@@ -490,7 +491,7 @@ def build_intercity(station_info: dict[str, dict], osm_nodes: list[dict]):
 
     raw_trips: list[dict] = []
     seen_keys = set()
-    for path in sorted(TRAINS.glob("*_20261222.json")):
+    for path in sorted(TRAINS.glob(f"*_{date}.json")):
         payload = json.loads(path.read_text(encoding="utf-8"))
         td = payload.get("data", {}).get("trainDetail", {})
         stops = [normalise_stop(s) for s in get_train_stops(payload)]
@@ -870,6 +871,10 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--date", default=DATE)
     args = parser.parse_args()
+    if not re.fullmatch(r"\d{8}", args.date):
+        parser.error("--date must be YYYYMMDD")
+    effective_date = f"{args.date[:4]}-{args.date[4:6]}-{args.date[6:]}"
+    weekday = "周" + "一二三四五六日"[dt.date(int(args.date[:4]), int(args.date[4:6]), int(args.date[6:])).weekday()]
     PROCESSED.mkdir(parents=True, exist_ok=True)
     station_info = load_station_info()
     osm_nodes = load_osm_nodes(
@@ -884,7 +889,7 @@ def main() -> None:
             RAW / "osm_dg_subway_nodes.json",
         ]
     )
-    rail_stations, trips = build_intercity(station_info, osm_nodes)
+    rail_stations, trips = build_intercity(station_info, osm_nodes, args.date)
     metro_stations, metro_lines = build_metro(station_info, osm_nodes)
 
     # Attach transfer links after both sides exist.
@@ -975,9 +980,9 @@ def main() -> None:
         json.dumps(
             {
                 "meta": {
-                    "effective_date": "2026-12-22",
+                    "effective_date": effective_date,
                     "generated_from": {
-                        "timetable": "12306 mini-program API, 2026-12-22 weekday",
+                        "timetable": f"12306 mini-program API, {effective_date} {weekday}",
                         "rail_coordinates": "OpenStreetMap WGS-84",
                         "bus_intercity": "Guangdong Intercity six-line network, complete including Foshan/Huizhou/Zhaoqing/Qingyuan",
                         "ticket_12306": "C/S services at 12306-only lines, kept to the Guangzhou-Dongguan-Shenzhen focus",
@@ -998,7 +1003,7 @@ def main() -> None:
     )
 
     summary = {
-        "effective_date": "2026-12-22",
+        "effective_date": effective_date,
         "intercity_stations": len(rail_stations),
         "metro_stations": len(metro_stations),
         "intercity_lines": len(CORRIDORS),

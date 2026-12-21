@@ -16,6 +16,7 @@ WEB = ROOT / "web"
 
 app = FastAPI(title="广州—东莞—深圳 城际 + 地铁整合地图", version="0.2.0")
 router = JourneyRouter()
+SERVICE_DATE = router.network["meta"]["effective_date"]
 
 
 class PlanRequest(BaseModel):
@@ -34,7 +35,7 @@ def root() -> RedirectResponse:
 def health() -> dict:
     return {
         "status": "ok",
-        "service_date": "2026-12-22",
+        "service_date": SERVICE_DATE,
         "stations": len(router.stations),
         "intercity_stations": sum(1 for s in router.stations.values() if s["kind"] == "intercity"),
         "bus_intercity_lines": sum(1 for l in router.network["intercity_lines"] if l.get("service_class") == "bus_intercity"),
@@ -74,7 +75,7 @@ def plan(req: PlanRequest) -> dict:
         raise HTTPException(status_code=404, detail="unknown station id")
     except LookupError:
         raise HTTPException(status_code=404, detail="no journey found for this time and station pair")
-    journey["service_date"] = "2026-12-22"
+    journey["service_date"] = SERVICE_DATE
     return journey
 
 

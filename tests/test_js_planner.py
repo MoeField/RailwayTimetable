@@ -91,17 +91,16 @@ class JavaScriptPlannerTests(unittest.TestCase):
         self.assertIn('./planner.js', html)
         self.assertIn('./train_positions.js', html)
         self.assertIn('城际列车位置', html)
-        self.assertIn('./intercity_trips.json', html)
+        self.assertIn('./timetable.js', html)
+        self.assertIn('./timetable.json', html)
+        self.assertNotIn('./intercity_trips.json', html)
         self.assertIn('./transfer_times.csv', html)
         self.assertNotIn('/api/plan', html)
         self.assertNotIn('staticPages', html)
 
     def test_page_data_copies_are_current(self):
-        self.assertEqual(
-            (ROOT / "web" / "intercity_trips.json").read_bytes(),
-            (ROOT / "data" / "processed" / "intercity_trips.json").read_bytes(),
-            "run scripts/build_map.py after changing the timetable",
-        )
+        self.assertTrue((ROOT / "web" / "timetable.json").exists(), "run scripts/build_map.py")
+        self.assertFalse((ROOT / "web" / "intercity_trips.json").exists())
         self.assertEqual(
             (ROOT / "web" / "transfer_times.csv").read_bytes(),
             (ROOT / "data" / "transfer_times.csv").read_bytes(),

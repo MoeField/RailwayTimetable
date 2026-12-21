@@ -2,7 +2,7 @@
   "meta": {
     "effective_date": "2026-12-22",
     "generated_from": {
-      "timetable": "12306 mini-program API, 2026-12-22 weekday",
+      "timetable": "12306 mini-program API, 2026-12-22 周二",
       "rail_coordinates": "OpenStreetMap WGS-84",
       "bus_intercity": "Guangdong Intercity six-line network, complete including Foshan/Huizhou/Zhaoqing/Qingyuan",
       "ticket_12306": "C/S services at 12306-only lines, kept to the Guangzhou-Dongguan-Shenzhen focus",
