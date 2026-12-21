@@ -2,7 +2,7 @@ import unittest
 
 from fastapi.testclient import TestClient
 
-from railwaytimetable.api import app
+from railwaytimetable.api import app, router
 
 
 class ApiTests(unittest.TestCase):
@@ -15,7 +15,7 @@ class ApiTests(unittest.TestCase):
         self.assertEqual(r.status_code, 200)
         body = r.json()
         self.assertEqual(body["status"], "ok")
-        self.assertEqual(body["service_date"], "2026-12-22")
+        self.assertEqual(body["service_date"], router.network["meta"]["effective_date"])
         self.assertEqual(body["intercity_stations"], 105)
         self.assertEqual(body["bus_intercity_lines"], 6)
         self.assertEqual(body["ticket_12306_lines"], 4)
@@ -37,7 +37,7 @@ class ApiTests(unittest.TestCase):
         self.assertEqual(r.status_code, 200)
         body = r.json()
         self.assertEqual(body["arrival_time"], "09:57")
-        self.assertEqual(body["service_date"], "2026-12-22")
+        self.assertEqual(body["service_date"], router.network["meta"]["effective_date"])
         self.assertEqual(body["legs"][0]["type"], "walk")
 
     def test_unknown_station_is_404(self):
