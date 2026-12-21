@@ -86,6 +86,14 @@ class JavaScriptPlannerTests(unittest.TestCase):
                 py_result = {"error": str(exc)}
             self.assertEqual(_normalise(py_result), _normalise(js_result), case)
 
+    def test_page_uses_browser_planner(self):
+        html = (ROOT / "web" / "map.html").read_text(encoding="utf-8")
+        self.assertIn('./planner.js', html)
+        self.assertIn('./intercity_trips.json', html)
+        self.assertIn('./transfer_times.csv', html)
+        self.assertNotIn('/api/plan', html)
+        self.assertNotIn('staticPages', html)
+
     def test_page_data_copies_are_current(self):
         self.assertEqual(
             (ROOT / "web" / "intercity_trips.json").read_bytes(),
