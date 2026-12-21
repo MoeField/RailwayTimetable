@@ -9,10 +9,11 @@
 - **时刻数据**：467 趟城际 C/S 列车（公交化 327 趟、仅12306 140 趟）；地铁 37 条线、41 个基础运行方向（展开为 80 个方向）。
 - **换乘**：38 条换乘链接 = 34 组城际/国铁 ↔ 地铁 + 4 组相邻铁路站自动连接；具体时间由 `data/transfer_times.csv` 和默认值决定。
 - **换乘实测文件**：`data/transfer_times.csv`；站点 + 线路方向 + 走路/跑步时间，未配置的按默认计算。
-- **在线地图**：[GitHub Pages 静态版](https://moefield.github.io/RailwayTimetable/)；页面为静态地图，路径规划需本地 FastAPI 服务。
+- **在线地图**：[GitHub Pages](https://moefield.github.io/RailwayTimetable/)；路径规划由浏览器本地 JavaScript 计算，无需后端。
 - **GitHub 仓库**：[MoeField/RailwayTimetable](https://github.com/MoeField/RailwayTimetable)
 - **换乘方式**：规划器可选走路/跑步；结果会显示站内/出站换乘以及默认/实测来源。
 - **路径规划器**：网页可选起点、终点、出发时间；按“城际逐班 + 地铁高频模型”返回最早到达方案，并在地图上高亮；结果会标注“公交化城际 / 仅12306 / 地铁”。
+- **浏览器本地计算**：`web/planner.js` 运行与 Python 参考实现相同的路径搜索；GitHub Pages 直接加载时刻表 JSON 和换乘 CSV 后在本机计算，不需要 FastAPI 或 Cloudflare Worker。
 - **点击选站**：点击地图车站后，可在弹窗或左下角车站详情中直接点“设为起点 / 设为终点”，自动填入路径规划器；也可在搜索框输入站名后按 Enter 定位。
 - **底图透明度**：侧栏“高德底图透明度”滑块可在 0%–100% 之间调整；切到“无底图”时滑块自动禁用，切回高德后恢复。
 
@@ -20,7 +21,7 @@
 
 ## 直接打开
 
-- 地图 + 规划器：`web/map.html`（数据已内嵌）；GitHub Pages 在线版见上。
+- 地图 + 规划器：`web/map.html`（network 已内嵌，时刻表和换乘文件按需加载；需通过 HTTP(S) 访问（如 FastAPI、GitHub Pages 或任意静态服务器），`file://` 无法读取同目录 JSON）；GitHub Pages 在线版见上。
 - 车站表：`data/processed/stations.csv`（Excel 可直接打开，UTF-8 BOM）
 - 车站 JSON：`data/processed/stations.json`
 - 地图总览截图：`web/map_preview.png`
@@ -29,7 +30,7 @@
 - 换乘实测数据：[data/transfer_times.csv](data/transfer_times.csv)
 - 贡献指南：[CONTRIBUTING.md](CONTRIBUTING.md)
 
-启动 FastAPI 服务（地图、规划 API、静态资源一起提供）：
+启动 FastAPI 服务（可选；地图、规划 API、静态资源一起提供，网页本身已在浏览器内计算）：
 
 ```bash
 export UV_CACHE_DIR="$PWD/.cache/uv" TMPDIR="$PWD/.tmp"
@@ -85,8 +86,9 @@ curl -sS -X POST http://127.0.0.1:8765/api/plan \
 
 ## 路径规划模型
 
-实现位于 `src/railwaytimetable/router.py`，接口与网页在 `src/railwaytimetable/api.py`、`web/map.template.html`。
+Python 参考实现位于 `src/railwaytimetable/router.py`，网页实际使用的是 `web/planner.js`（同一算法的 JavaScript 版本）；接口在 `src/railwaytimetable/api.py`，页面在 `web/map.template.html`。
 
+- **浏览器本地计算**：GitHub Pages 只托管静态文件；`map.html` 加载 `planner.js`、`intercity_trips.json`、`transfer_times.csv`，在浏览器内构建线路级图和运行 Dijkstra。所有数据一次加载后可重复规划，不经过服务器。
 - **图结构**：每个站按线路拆成 `R:<站>:<线路>`（ready，可上车）和 `S:<站>:<线路>`（刚下车）两个节点。乘车边 `R -> S` 直接连到该班次所有后续停站，因此“不下车继续坐”不产生换乘；`S -> R` 为同站换到另一条线；`S -> R` 也用于走到相邻/同枢纽的另一站。这样换乘时间可以按“到达线路 → 出发线路”的方向分别配置。
 - **城际**：直接使用 467 趟 C/S 班次，按真实到发时刻搜索；同一列车可一次直达任意后续停站，跨线运行（例如广惠 → 琶莲 → 东环 → 广清）不需要在中途换乘。
 - **地铁**：线路级首末班（MetroEditor `OPEN_TIME`）、工作日高峰/平峰行车间隔、站间运行时间。站间距离优先用 MetroEditor 的 `DISTANCE`，缺失时用 WGS-84 直线距离 ×1.15；按线路商业速度换算，并加 0.4 分钟停站。高峰时段暂定 07:00–09:00、17:00–19:00。
@@ -106,7 +108,7 @@ curl -sS -X POST http://127.0.0.1:8765/api/plan \
 - **目标**：当前只做“最早到达”，没有把票价、实时延误、拥挤度、长时间步行偏好纳入目标函数。
 - **结果**：返回总时长、换乘次数、逐段乘车/换乘/步行、每段候车时间、经停站数、所有经停站 ID、换乘来源（实测/默认）、站内/出站类型，以及每段 `service_class`（bus_intercity / ticket_12306 / metro），网页据此绘制高亮路径并显示分类标签。
 
-已验证的测试案例（22 个自动化测试）：
+已验证的测试案例（24 个自动化测试，含 JavaScript 与 Python 一致性对比）：
 
 - 广州东 08:00 → 深圳：C8003，08:57 到达，0 次换乘，标签“仅12306”。
 - 广州白云 08:00 → 飞霞：C4921，09:40 到达，标签“公交化城际”。
@@ -116,6 +118,7 @@ curl -sS -X POST http://127.0.0.1:8765/api/plan \
 - 体育西路 08:00 → 深圳北站：地铁 1 号线 → 22 号线 → 广州南 → C7201/C7204，10:01 到达，2 次换乘。
 - 琶洲（地铁）08:00 → 广州莲花山：地铁 → 城际走路 10 分钟，来源“实测”；切到跑步模式后使用默认 3 分钟，能赶上更早的班次。
 - 广州长隆 → 汉溪长隆：站外换乘，走路默认 10 分钟，跑步默认 6 分钟。
+- 浏览器 JS 版与 Python 版对 13 组代表性查询逐段结果一致；开发时另行抽检了 212 组随机查询，结果一致。
 
 ## 数据口径
 
@@ -167,18 +170,23 @@ data/
 scripts/
   fetch_12306.py       抓取 12306 站点大屏和 C/S 车次（含公交化六线全部站点）
   build_network.py     生成车站表、线路、城际时刻与 network.json
-  build_map.py         将 network.json 内嵌进 web/map.html
+  build_map.py         将 network.json 内嵌进 web/map.html，并复制时刻表/换乘文件
 src/railwaytimetable/
   bus_lines.py         公交化六线完整站序与分类
   transfer_times.py    换乘实测文件加载、默认值和中位数聚合
   geo.py               坐标转换
   router.py            线路级时刻模型与最早到达搜索
-  api.py               FastAPI：静态地图 + /api/plan
+  api.py               FastAPI：静态地图 + /api/plan（参考/服务端接口）
 tests/
   test_router.py       路径搜索、换乘方向、走路/跑步案例
   test_api.py          API 健康检查、规划接口与换乘模式
+  test_js_planner.py   JS/Python 一致性测试与前端数据副本检查
+  js_planner_harness.js Node 侧测试驱动
 web/
-  map.html             地图 + 规划器（单文件）
+  map.html             地图 + 规划器（network 内嵌，时刻表按需加载）
+  planner.js           浏览器端路径规划算法（Python router 的 JavaScript 版本）
+  intercity_trips.json 前端按需加载的 467 趟城际时刻
+  transfer_times.csv   前端按需加载的换乘实测文件副本
   map_preview.png      地图总览
   planner_preview.png  规划结果
   stations.csv         供网页下载的车站表副本
@@ -199,10 +207,10 @@ uv run python scripts/build_network.py
 # 3. 生成地图
 uv run python scripts/build_map.py
 
-# 4. 跑测试
+# 4. 跑测试（安装 Node 时同时校验 JS/Python 结果一致性）
 uv run python -m unittest discover -s tests -v
 
-# 5. 启动服务
+# 5. 可选：启动服务（GitHub Pages 用不到，本地 API/调试用）
 uv run uvicorn railwaytimetable.api:app --host 0.0.0.0 --port 8765
 ```
 

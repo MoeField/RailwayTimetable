@@ -12,4 +12,5 @@ out = template.replace("/*__NETWORK_JSON__*/null", payload)
 # Keep a copy next to the page so the map + CSV can be served as a self-contained folder.
 (ROOT / "web" / "stations.csv").write_bytes((ROOT / "data" / "processed" / "stations.csv").read_bytes())
 (ROOT / "web" / "transfer_times.csv").write_bytes((ROOT / "data" / "transfer_times.csv").read_bytes())
+(ROOT / "web" / "intercity_trips.json").write_bytes((ROOT / "data" / "processed" / "intercity_trips.json").read_bytes())
 print(f"wrote web/map.html ({len(out):,} chars)")

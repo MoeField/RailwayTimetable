@@ -30,7 +30,6 @@
     .basemap-control output { color: #334155; font-variant-numeric: tabular-nums; }
     .basemap-control input[type="range"] { width: 100%; margin: 0; accent-color: #0f172a; cursor: pointer; }
     .basemap-control input[type="range"]:disabled { cursor: not-allowed; opacity: .45; }
-    .static-note { margin: 0 0 8px; padding: 7px 9px; border-radius: 7px; background: #fff7ed; border: 1px solid #fed7aa; color: #9a3412; font-size: 11.5px; line-height: 1.55; }
     .search-wrap { position: relative; margin: 0 0 14px; }
     #search { width: 100%; font: inherit; font-size: 14px; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 9px; outline: none; background: #fff; }
     #search:focus { border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37,99,235,.12); }
@@ -121,7 +120,6 @@
     </div>
     <div class="section-title">路径规划</div>
     <div class="planner">
-      <div id="static-note" class="static-note" hidden>GitHub Pages 静态版：地图、车站和换乘数据可浏览；路径规划需要本地运行 FastAPI 服务。</div>
       <input id="plan-origin" list="station-list" autocomplete="off" placeholder="起点，例如：广州东 / 体育西路 / 佛山西">
       <input id="plan-dest" list="station-list" autocomplete="off" placeholder="终点，例如：深圳机场 / 深圳北站 / 肇庆">
       <div class="planner-row">
@@ -135,7 +133,7 @@
           <option value="run">跑步</option>
         </select>
       </div>
-      <div class="hint">运行图：2026-12-22（周二）。城际为 12306 逐班时刻；地铁按首末班 + 行车间隔模型。点击地图车站可设为起点/终点；换乘未实测时按默认时间估算。</div>
+      <div class="hint">运行图：2026-12-22（周二）。城际为 12306 逐班时刻；地铁按首末班 + 行车间隔模型。路径规划在浏览器本地计算，无需 API；点击地图车站可设为起点/终点；换乘未实测时按默认时间估算。</div>
       <div id="plan-result"></div>
     </div>
     <div class="search-wrap">
@@ -161,7 +159,7 @@
       <b>仅12306：</b>广深铁路 C、广深港/赣深/厦深 C 字头，仍保留三市范围；G / D 字头未纳入。<br>
       <b>地铁：</b>广州、深圳、东莞运营线路；广佛线与 7 号线含佛山段，佛山站已标为范围外。<br>
       <b>未纳入：</b>12 号线中段、13 号线西段计划 2026-12-30 开通；4 号线官桥站预计 2026 年底开通；14 号线广州火车站段未开通；白云机场南站目前飞站。<br>
-      <b>线形：</b>当前为站间示意连线，不是实际轨道线形。路径规划已接入：城际按 12306 逐班时刻，地铁按首末班 + 行车间隔的高频模型；地铁逐班时刻仍需后续替换。底图使用高德公开瓦片（GCJ-02），车站与线路按 GCJ-02 坐标绘制。
+      <b>线形：</b>当前为站间示意连线，不是实际轨道线形。路径规划已接入：城际按 12306 逐班时刻，地铁按首末班 + 行车间隔的高频模型，全部在浏览器本地计算；地铁逐班时刻仍需后续替换。底图使用高德公开瓦片（GCJ-02），车站与线路按 GCJ-02 坐标绘制。
     </div>
     <a class="button" href="./stations.csv">下载车站经纬度表（CSV）</a><br>
     <a class="button" href="./transfer_times.csv">下载换乘时间文件（CSV）</a>
@@ -170,6 +168,7 @@
 </div>
 
 <script src="./vendor/leaflet/leaflet.js"></script>
+<script src="./planner.js"></script>
 <script>
 const NETWORK = /*__NETWORK_JSON__*/null;
 
@@ -376,8 +375,6 @@ const planTime = document.getElementById('plan-time');
 const planTransferMode = document.getElementById('plan-transfer-mode');
 const planGo = document.getElementById('plan-go');
 const planResult = document.getElementById('plan-result');
-const staticPages = /\.github\.io$/i.test(window.location.hostname);
-if (staticPages) document.getElementById('static-note').hidden = false;
 
 function setStationRole(stationId, role) {
   const s = stationById.get(stationId);
@@ -462,6 +459,33 @@ function drawJourney(j) {
   if (coordsAll.length) map.fitBounds(L.latLngBounds(coordsAll), { padding: [35, 35] });
 }
 
+let clientPlanner = null;
+let clientPlannerPromise = null;
+
+async function getClientPlanner() {
+  if (clientPlanner) return clientPlanner;
+  if (!window.RailwayPlanner) throw new Error('浏览器规划器脚本未加载');
+  if (!clientPlannerPromise) {
+    clientPlannerPromise = Promise.all([
+      fetch('./intercity_trips.json').then((resp) => {
+        if (!resp.ok) throw new Error(`加载时刻表失败（HTTP ${resp.status}）`);
+        return resp.json();
+      }),
+      fetch('./transfer_times.csv').then((resp) => {
+        if (!resp.ok) throw new Error(`加载换乘时间失败（HTTP ${resp.status}）`);
+        return resp.text();
+      })
+    ]).then(([trips, transferCsv]) => {
+      clientPlanner = new RailwayPlanner.JourneyRouter(NETWORK, trips, transferCsv);
+      return clientPlanner;
+    }).catch((err) => {
+      clientPlannerPromise = null;
+      throw err;
+    });
+  }
+  return clientPlannerPromise;
+}
+
 async function planJourney() {
   const origin = resolveStation(planOrigin.value);
   const destination = resolveStation(planDest.value);
@@ -471,28 +495,19 @@ async function planJourney() {
   }
   const departure = planTime.value || '08:00';
   planGo.disabled = true;
-  planResult.innerHTML = '<div class="plan-empty">正在按时刻表搜索…</div>';
+  planResult.innerHTML = '<div class="plan-empty">正在加载时刻表并搜索…</div>';
   try {
-    const resp = await fetch('/api/plan', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ origin: origin.id, destination: destination.id, departure_time: departure, transfer_mode: planTransferMode.value })
-    });
-    if (!resp.ok) {
-      const body = await resp.json().catch(() => ({}));
-      throw new Error(body.detail || `HTTP ${resp.status}`);
-    }
-    const journey = await resp.json();
+    const planner = await getClientPlanner();
+    const journey = planner.plan(origin.id, destination.id, departure, planTransferMode.value);
     renderJourney(journey);
     drawJourney(journey);
   } catch (err) {
     routeLayer.clearLayers();
     const fileMode = window.location.protocol === 'file:';
-    if (staticPages) {
-      planResult.innerHTML = '<div class="plan-error">当前是 GitHub Pages 静态版，规划 API 不可用。请用本地 FastAPI 服务打开地图，或把 API 另行部署。</div>';
-    } else {
-      planResult.innerHTML = `<div class="plan-error">${fileMode ? '当前是本地文件打开，无法调用规划 API。请用 FastAPI 服务访问，或运行：uv run uvicorn railwaytimetable.api:app --host 0.0.0.0 --port 8765' : '规划服务暂不可用：'}${fileMode ? '' : esc(err.message)}</div>`;
-    }
+    const message = fileMode
+      ? '当前是本地文件打开，浏览器无法读取同目录的 JSON。请用 FastAPI 服务或 GitHub Pages 访问。'
+      : `规划失败：${err.message}`;
+    planResult.innerHTML = `<div class="plan-error">${esc(message)}</div>`;
   } finally {
     planGo.disabled = false;
   }

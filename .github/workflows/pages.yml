@@ -20,6 +20,12 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build static map and data copies
+        run: python scripts/build_map.py
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload static site

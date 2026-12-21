@@ -92,6 +92,12 @@ T004,琶洲,琶洲,广州地铁8号线,公交化城际,in_station,,5,实测,your
 uv run python -m unittest discover -s tests -v
 ```
 
-如果 CSV 有空字段、非数字时间或缺少站点/线路，测试会给出提示。网页里选择“换乘方式：走路 / 跑步”即可看到效果。
+如果 CSV 有空字段、非数字时间或缺少站点/线路，测试会给出提示。网页实际使用 `web/planner.js` 在浏览器本地规划；修改 `data/transfer_times.csv` 后运行：
+
+```bash
+uv run python scripts/build_map.py
+```
+
+把文件复制到 `web/transfer_times.csv`。测试会检查两边是否同步；如果本机装有 Node，还会用 Python router 对比 13 组查询的 JS 结果。网页里选择“换乘方式：走路 / 跑步”即可看到效果。
 
 安全提醒：跑步换乘时间只适合在安全、允许奔跑的站内通道中使用；不要为了赶车在楼梯、闸机或马路上奔跑。
