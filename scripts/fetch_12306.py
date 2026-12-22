@@ -2,7 +2,7 @@
 """Collect C/S train services and station boards from 12306's public mini-program API.
 
 Usage:
-    uv run python scripts/fetch_12306.py [--date YYYYMMDD]
+    uv run python scripts/fetch_12306.py [--date YYYYMMDD] [--refresh]
 """
 from __future__ import annotations
 
@@ -78,6 +78,7 @@ async def fetch_boards(stations: list[dict], date: str, concurrency: int = 2) ->
     BOARDS.mkdir(parents=True, exist_ok=True)
     sem = asyncio.Semaphore(concurrency)
     results: dict[str, dict] = {}
+    failures: list[str] = []
 
     async def one(st: dict) -> None:
         code = st["telecode"]
@@ -94,6 +95,7 @@ async def fetch_boards(stations: list[dict], date: str, concurrency: int = 2) ->
                 )
             except Exception as exc:  # noqa: BLE001
                 print(f"[board] {code} {st['name']} FAILED: {exc}", file=sys.stderr)
+                failures.append(f"board {code} {st['name']}")
                 return
             path.write_text(json.dumps(payload, ensure_ascii=False), encoding="utf-8")
             results[code] = payload
@@ -101,6 +103,8 @@ async def fetch_boards(stations: list[dict], date: str, concurrency: int = 2) ->
 
     async with httpx.AsyncClient(headers=HEADERS, follow_redirects=True) as client:
         await asyncio.gather(*(one(s) for s in stations))
+    if failures:
+        raise RuntimeError(f"{len(failures)} station board requests failed; refusing partial update")
     return results
 
 
@@ -118,6 +122,7 @@ async def fetch_trains(codes: list[str], date: str, concurrency: int = 2) -> Non
     TRAINS.mkdir(parents=True, exist_ok=True)
     sem = asyncio.Semaphore(concurrency)
     done = 0
+    failures: list[str] = []
 
     async def one(code: str) -> None:
         nonlocal done
@@ -134,6 +139,7 @@ async def fetch_trains(codes: list[str], date: str, concurrency: int = 2) -> Non
                 )
             except Exception as exc:  # noqa: BLE001
                 print(f"[train] {code} FAILED: {exc}", file=sys.stderr)
+                failures.append(code)
                 return
             path.write_text(json.dumps(payload, ensure_ascii=False), encoding="utf-8")
             done += 1
@@ -143,13 +149,27 @@ async def fetch_trains(codes: list[str], date: str, concurrency: int = 2) -> Non
     async with httpx.AsyncClient(headers=HEADERS, follow_redirects=True) as client:
         await asyncio.gather(*(one(c) for c in codes))
     print(f"[train] finished {done}/{len(codes)}")
+    if failures:
+        raise RuntimeError(f"{len(failures)} train requests failed; refusing partial update")
 
 
 async def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--date", default="20261222", help="service date, YYYYMMDD")
     parser.add_argument("--concurrency", type=int, default=2)
+    parser.add_argument(
+        "--refresh",
+        action="store_true",
+        help="delete cached station boards and target-date train files before fetching",
+    )
     args = parser.parse_args()
+
+    if args.refresh:
+        for path in BOARDS.glob("*.json"):
+            path.unlink()
+        for path in TRAINS.glob(f"*_{args.date}.json"):
+            path.unlink()
+        print(f"refresh: cleared cached boards and {args.date} train files")
 
     stations = load_stations()
     print(f"{len(stations)} stations in Guangzhou/Shenzhen/Dongguan")

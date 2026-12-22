@@ -35,7 +35,7 @@ jobs:
       - name: Install dependencies
         run: uv sync --frozen
       - name: Fetch 12306 data
-        run: uv run python scripts/fetch_12306.py --date "${{ inputs.date }}" --concurrency 2
+        run: uv run python scripts/fetch_12306.py --date "${{ inputs.date }}" --concurrency 2 --refresh
       - name: Build processed data
         run: uv run python scripts/build_network.py --date "${{ inputs.date }}"
       - name: Build map and compact timetable

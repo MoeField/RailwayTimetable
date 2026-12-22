@@ -31,18 +31,19 @@ class ApiTests(unittest.TestCase):
         self.assertEqual(body["transfer_time_errors"], [])
 
     def test_plan(self):
-        r = self.client.post(
-            "/api/plan",
-            json={
-                "origin": "metro:广州:广州东站",
-                "destination": "rail:深圳",
-                "departure_time": "08:30",
-            },
-        )
+        request = {
+            "origin": "metro:广州:广州东站",
+            "destination": "rail:深圳",
+            "departure_time": "08:30",
+        }
+        r = self.client.post("/api/plan", json=request)
         self.assertEqual(r.status_code, 200)
         body = r.json()
-        self.assertEqual(body["arrival_time"], "09:57")
+        expected = router.plan(request["origin"], request["destination"], request["departure_time"])
+        self.assertEqual(body["arrival_time"], expected["arrival_time"])
+        self.assertEqual(body["transfer_mode"], expected["transfer_mode"])
         self.assertEqual(body["service_date"], router.network["meta"]["effective_date"])
+        self.assertEqual([leg["type"] for leg in body["legs"]], [leg["type"] for leg in expected["legs"]])
         self.assertEqual(body["legs"][0]["type"], "walk")
 
     def test_unknown_station_is_404(self):

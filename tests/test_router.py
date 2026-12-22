@@ -1,14 +1,20 @@
+import json
 import tempfile
 import unittest
 from pathlib import Path
 
 from railwaytimetable.router import JourneyRouter
 
+ROOT = Path(__file__).resolve().parents[1]
+SNAPSHOT = ROOT / "tests" / "fixtures" / "snapshot"
+
 
 class RouterTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.router = JourneyRouter()
+        network = json.loads((SNAPSHOT / "network.json").read_text(encoding="utf-8"))
+        trips = json.loads((SNAPSHOT / "intercity_trips.json").read_text(encoding="utf-8"))
+        cls.router = JourneyRouter(network=network, trips=trips)
         # A deterministic transfer-time fixture so that community edits to
         # data/transfer_times.csv cannot make the unit tests brittle.
         cls._tmp = tempfile.NamedTemporaryFile(
@@ -20,7 +26,11 @@ class RouterTests(unittest.TestCase):
             "X1,琶洲,琶洲,地铁,城际,in_station,10,,实测,test,2026-12-22,fixture\n"
         )
         cls._tmp.close()
-        cls.transfer_router = JourneyRouter(transfer_times_path=Path(cls._tmp.name))
+        cls.transfer_router = JourneyRouter(
+            network=network,
+            trips=trips,
+            transfer_times_path=Path(cls._tmp.name),
+        )
 
     @classmethod
     def tearDownClass(cls):

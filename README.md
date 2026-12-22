@@ -110,7 +110,7 @@ Python 参考实现位于 `src/railwaytimetable/router.py`，网页实际使用�
 - **目标**：当前只做“最早到达”，没有把票价、实时延误、拥挤度、长时间步行偏好纳入目标函数。
 - **结果**：返回总时长、换乘次数、逐段乘车/换乘/步行、每段候车时间、经停站数、所有经停站 ID、换乘来源（实测/默认）、站内/出站类型，以及每段 `service_class`（bus_intercity / ticket_12306 / metro），网页据此绘制高亮路径并显示分类标签。
 
-已验证的测试案例（27 个自动化测试，含 JavaScript 与 Python 一致性对比）：
+已验证的测试案例（30 个自动化测试，含 JavaScript 与 Python 一致性对比）：
 
 - 广州东 08:00 → 深圳：C8003，08:57 到达，0 次换乘，标签“仅12306”。
 - 广州白云 08:00 → 飞霞：C4921，09:40 到达，标签“公交化城际”。
@@ -221,7 +221,8 @@ uv run python -m unittest discover -s tests -v
 uv run uvicorn railwaytimetable.api:app --host 0.0.0.0 --port 8765
 ```
 
-手动更新的 GitHub Actions workflow：`.github/workflows/update-data.yml`。它只能手动 `workflow_dispatch`，输入服务日期后抓取/构建/测试，并把 `web/` 和 `data/processed/` 上传为 7 天 artifact；不会自动提交，也不会定时运行。试跑稳定后，再把同一步改成部署 Pages 的 workflow。
+自动更新：`.github/workflows/pages.yml` 在每天北京时间约 04:30 触发，也会在 `main` 推送时触发。它使用 `fetch_12306.py --refresh` 抓取当天数据、构建、跑测试后直接部署 Pages；不提交数据，也不把原始响应放进 Git。代码推送同样会重新抓取并部署当前数据，因此不会被仓库里的旧快照回滚。手动调试仍可用 `.github/workflows/update-data.yml`：它只运行抓取/构建/测试并上传 7 天 artifact，不会部署。
+- 回归测试已分层：`tests/fixtures/snapshot/` 冻结 2026-12-22 数据，用于具体车次/时刻断言；`tests/test_data_quality.py` 检查当前数据的结构、站点引用、时刻单调性和规划冒烟测试，不依赖具体车次号。
 
 ## 下一步
 
