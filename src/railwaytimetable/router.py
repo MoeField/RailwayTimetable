@@ -40,7 +40,7 @@ NIGHT = 24 * 60
 # used only for transfer lookup and display.
 SYNTHETIC_LINES = {
     "ic:connector_bus": {
-        "name": "公交化城际（连接段）",
+        "name": "广州城际（连接段）",
         "service_class": "bus_intercity",
         "color": "#6a994e",
         "is_metro": False,
@@ -328,7 +328,7 @@ class JourneyRouter:
         if meta.get("is_metro"):
             return ["地铁"]
         if meta.get("service_class") == "bus_intercity":
-            return ["公交化城际", "城际"]
+            return ["广州城际", "公交化城际", "城际"]
         return ["国铁", "仅12306", "城际"]
 
     def _line_name(self, line_id: str | None) -> str:

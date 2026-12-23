@@ -22,7 +22,7 @@
 
   const SYNTHETIC_LINES = {
     'ic:connector_bus': {
-      name: '公交化城际（连接段）',
+      name: '广州城际（连接段）',
       service_class: 'bus_intercity',
       color: '#6a994e',
       is_metro: false,
@@ -594,7 +594,7 @@
     _lineCategories(lineId) {
       const meta = this.lineMeta.get(lineId) || { service_class: 'ticket_12306', is_metro: false };
       if (meta.is_metro) return ['地铁'];
-      if (meta.service_class === 'bus_intercity') return ['公交化城际', '城际'];
+      if (meta.service_class === 'bus_intercity') return ['广州城际', '公交化城际', '城际'];
       return ['国铁', '仅12306', '城际'];
     }
 

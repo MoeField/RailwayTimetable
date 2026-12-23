@@ -13,7 +13,7 @@
 
   const SEP = '\u0001';
   const SYNTHETIC = {
-    'ic:connector_bus': { name: '公交化城际（连接段）', color: '#6a994e' },
+    'ic:connector_bus': { name: '广州城际（连接段）', color: '#6a994e' },
     'ic:connector_ticket': { name: '国铁城际（连接段）', color: '#b91c1c' },
   };
 
@@ -95,7 +95,7 @@
       const fallbackColor = serviceClass === 'bus_intercity' ? '#047857' : '#b91c1c';
       return {
         lineId,
-        lineName: synthetic.name || (serviceClass === 'bus_intercity' ? '公交化城际' : '国铁城际'),
+        lineName: synthetic.name || (serviceClass === 'bus_intercity' ? '广州城际' : '国铁城际'),
         color: synthetic.color || fallbackColor,
       };
     }

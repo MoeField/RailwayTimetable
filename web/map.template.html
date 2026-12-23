@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>广州—东莞—深圳 公交化城际 + 国铁 + 地铁 整合地图与路径规划</title>
+  <title>广州—东莞—深圳 广州城际 + 国铁 + 地铁 整合地图与路径规划</title>
   <link rel="stylesheet" href="./vendor/leaflet/leaflet.css">
   <style>
     :root {
@@ -117,8 +117,8 @@
 <body>
 <div id="app">
   <aside id="sidebar">
-    <h1>广州—东莞—深圳<br>公交化城际 · 国铁 · 地铁<br>整合地图与路径规划</h1>
-    <div class="sub">数据日期 <span id="service-date-label">—</span> · 公交化城际六线完整 · 国铁城际 · 地铁 · 底图：高德 GCJ-02</div>
+    <h1>广州—东莞—深圳<br>广州城际 · 国铁 · 地铁<br>整合地图与路径规划</h1>
+    <div class="sub">数据日期 <span id="service-date-label">—</span> · 广州城际六线完整 · 国铁城际 · 地铁 · 底图：高德 GCJ-02</div>
     <div class="stats">
       <div class="stat"><b id="stat-rail">—</b><span>城际/国铁站</span></div>
       <div class="stat"><b id="stat-metro">—</b><span>地铁站</span></div>
@@ -159,17 +159,17 @@
     <div id="details"><span class="muted">点击地图上的车站查看线路、坐标与数据来源。</span></div>
     <div class="section-title">图例</div>
     <div class="legend">
-      <div><span class="dot" style="background:#fff;border-color:#047857;box-shadow:0 0 0 1px #047857"></span>公交化城际站</div>
+      <div><span class="dot" style="background:#fff;border-color:#047857;box-shadow:0 0 0 1px #047857"></span>广州城际站</div>
       <div><span class="dot" style="background:#fff;border-color:#b91c1c;box-shadow:0 0 0 1px #b91c1c"></span>国铁站</div>
       <div><span class="dot" style="background:#fff;border-color:#7c3aed;box-shadow:0 0 0 1px #7c3aed"></span>同站两类都有</div>
       <div><span class="dot" style="background:#fff;border-color:#334155;box-shadow:0 0 0 1px #334155"></span>地铁站</div>
-      <div><span class="line-swatch" style="border-color:#047857"></span>公交化城际</div>
+      <div><span class="line-swatch" style="border-color:#047857"></span>广州城际</div>
       <div><span class="line-swatch dashed" style="border-color:#b91c1c"></span>国铁</div>
       <div><span class="line-swatch" style="border-color:#2563eb"></span>地铁</div>
     </div>
-    <div class="hint">“同站两类都有”指同一站名同时有公交化城际和国铁线路；虎门/虎门北、广州南/番禺等是两个站名，通过站外换乘连接。</div>
+    <div class="hint">“同站两类都有”指同一站名同时有广州城际和国铁线路；虎门/虎门北、广州南/番禺等是两个站名，通过站外换乘连接。</div>
     <div class="note">
-      <b>公交化城际：</b>穗深、广惠、广肇、广清、广州东环、琶莲六线完整，含佛山、惠州、肇庆、清远各站。<br>
+      <b>广州城际：</b>穗深、广惠、广肇、广清、广州东环、琶莲六线完整，含佛山、惠州、肇庆、清远各站。<br>
       <b>国铁：</b>广深铁路 C、广深港/赣深/厦深 C 字头，仍保留三市范围；G / D 字头未纳入。<br>
       <b>地铁：</b>广州、深圳、东莞运营线路；广佛线与 7 号线含佛山段，佛山站已标为范围外。<br>
       <b>未纳入：</b>12 号线中段、13 号线西段计划 2026-12-30 开通；4 号线官桥站预计 2026 年底开通；14 号线广州火车站段未开通；白云机场南站目前飞站。<br>
@@ -420,7 +420,7 @@ function renderJourney(j) {
   const legs = j.legs.map(leg => {
     if (leg.type === 'ride') {
       const service = leg.service_class || (leg.mode === 'intercity' ? 'ticket_12306' : 'metro');
-      const modeLabel = service === 'bus_intercity' ? '公交化城际' : service === 'ticket_12306' ? '国铁' : '地铁';
+      const modeLabel = service === 'bus_intercity' ? '广州城际' : service === 'ticket_12306' ? '国铁' : '地铁';
       const wait = leg.wait_min >= 1 ? `候车 ${Math.round(leg.wait_min)} 分` : '立即上车';
       const stopCount = (leg.stop_ids || leg.stops || []).length;
       const name = leg.mode === 'intercity' ? (leg.trip_code || leg.line_name) : leg.line_name;
@@ -571,7 +571,7 @@ const layerControl = L.control.layers(
   { '高德地图': amap, '无底图': blank },
   {
     '城际列车位置': trainPositionLayer,
-    '公交化城际': busLinesLayer,
+    '广州城际': busLinesLayer,
     '国铁': ticketLinesLayer,
     '地铁': metroLinesLayer,
     '城际车站 / 站名': intercityStationsLayer,
