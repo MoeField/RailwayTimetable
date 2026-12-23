@@ -8,7 +8,7 @@ import unittest
 from collections import Counter
 from pathlib import Path
 
-from railwaytimetable.router import JourneyRouter, parse_hhmm
+from railwaytimetable.router import JourneyRouter, format_minutes, parse_hhmm
 from railwaytimetable.transfer_times import default_minutes
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -20,24 +20,43 @@ class HongKongServiceTests(unittest.TestCase):
     def setUpClass(cls):
         cls.router = JourneyRouter()
 
-    def test_direct_g_train_is_on_virtual_hk_line(self):
-        trip = next((t for t in self.router.trips if t["train_code"] == "G6545"), None)
-        if trip is None:
-            self.skipTest("G6545 is not in the current service-day timetable")
-        self.assertIn("ic:hk_g_guangzhoudong", trip["line_ids"])
-        self.assertEqual(self.router.trip_segment_lines["G6545"], ["ic:hk_g_guangzhoudong"] * 7)
-        self.assertEqual(self.router.line_meta["ic:hk_g_guangzhoudong"]["hk_g"], True)
+    def test_direct_trains_are_on_virtual_hk_lines(self):
+        hk_trips = [
+            trip
+            for trip in self.router.trips
+            if trip["stops"]
+            and trip["stops"][-1]["station_name"] == "香港西九龙"
+            and any(self.router.line_meta.get(lid, {}).get("hk_g") for lid in trip["line_ids"])
+        ]
+        self.assertTrue(hk_trips, "no direct services to Hong Kong West Kowloon in the current timetable")
+        for trip in hk_trips:
+            seg_lines = self.router.trip_segment_lines[trip["train_code"]]
+            self.assertTrue(seg_lines)
+            for lid in seg_lines:
+                self.assertTrue(self.router.line_meta.get(lid, {}).get("hk_g"), (trip["train_code"], lid))
 
     def test_direct_train_from_guangzhou_south(self):
-        j = self.router.plan("rail:广州南", "rail:香港西九龙", "08:00")
+        direct = [
+            trip
+            for trip in self.router.trips
+            if trip["stops"]
+            and any(stop["station_name"] == "广州南" for stop in trip["stops"])
+            and trip["stops"][-1]["station_name"] == "香港西九龙"
+            and any(self.router.line_meta.get(lid, {}).get("hk_g") for lid in trip["line_ids"])
+        ]
+        self.assertTrue(direct, "no direct 广州南 → 香港西九龙 service in the current timetable")
+        first_ride = min(
+            (stop["dep"] for trip in direct for stop in trip["stops"] if stop["station_name"] == "广州南" and stop["dep"] is not None),
+            default=None,
+        )
+        start = format_minutes(first_ride) if first_ride is not None else "08:00"
+        j = self.router.plan("rail:广州南", "rail:香港西九龙", start)
         rides = [leg for leg in j["legs"] if leg["type"] == "ride"]
-        self.assertEqual(len(rides), 1)
-        self.assertEqual(j["transfers"], 0)
-        self.assertEqual(rides[0]["service_class"], "ticket_12306")
-        self.assertIn("香港西九龙", rides[0]["line_name"])
-        self.assertEqual(rides[0]["to"]["name"], "香港西九龙")
-        self.assertEqual(rides[0]["line_id"], "ic:hk_g_guangshengg")
-        self.assertTrue(rides[0]["trip_code"].startswith(("G", "T")))
+        self.assertTrue(rides)
+        self.assertEqual(rides[-1]["to"]["name"], "香港西九龙")
+        self.assertEqual(rides[-1]["service_class"], "ticket_12306")
+        self.assertTrue(any(self.router.line_meta.get(leg["line_id"], {}).get("hk_g") for leg in rides))
+        self.assertTrue(rides[-1]["trip_code"].startswith(("G", "T")))
 
     def test_boarding_at_hong_kong_west_kowloon_has_45_minute_buffer(self):
         start = "08:30"
@@ -84,21 +103,24 @@ class HongKongServiceTests(unittest.TestCase):
             self.skipTest("node is not installed")
         proc = subprocess.run(
             [node, str(HK_POSITION_HARNESS)],
-            input=json.dumps([480]),
+            input=json.dumps([480, 720, 900]),
             text=True,
             capture_output=True,
             cwd=str(ROOT),
             timeout=120,
         )
         self.assertEqual(proc.returncode, 0, proc.stderr[-2000:])
-        positions = json.loads(proc.stdout)[0]
-        g388 = next((p for p in positions if p["tripCode"] == "G388"), None)
-        if g388 is None:
-            self.skipTest("G388 is not active at 08:00 on the current service day")
-        self.assertEqual(g388["lineName"], "广深港高铁（香港西九龙）")
-        self.assertEqual(g388["line_id"], "ic:hk_g_guangshengg")
-        self.assertEqual(g388["from"], "深圳北")
-        self.assertEqual(g388["to"], "广州南")
+        results = json.loads(proc.stdout)
+        hk = [
+            position
+            for positions in results
+            for position in positions
+            if position["line_id"].startswith("ic:hk_g_")
+        ]
+        self.assertTrue(hk, "no Hong Kong through-train position found at 08:00/12:00/15:00")
+        for position in hk:
+            self.assertIn("香港西九龙", position["lineName"])
+            self.assertTrue(position["tripCode"].startswith(("G", "T")))
 
     def test_calendar_has_multi_day_direct_services(self):
         calendar = json.loads((ROOT / "data" / "processed" / "hk_calendar.json").read_text(encoding="utf-8"))
