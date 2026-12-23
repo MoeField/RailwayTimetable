@@ -20,7 +20,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_FILE = ROOT / "data" / "transfer_times.csv"
 
-TRANSFER_TYPES = {"in_station", "out_of_station", "same_platform"}
+TRANSFER_TYPES = {"in_station", "out_of_station", "same_platform", "hk_transfer", "hk_boarding"}
 TYPE_ALIASES = {
     "in_station": "in_station",
     "inside": "in_station",
@@ -33,6 +33,10 @@ TYPE_ALIASES = {
     "出站": "out_of_station",
     "same_platform": "same_platform",
     "同台": "same_platform",
+    "hk_transfer": "hk_transfer",
+    "香港换乘": "hk_transfer",
+    "hk_boarding": "hk_boarding",
+    "香港上车": "hk_boarding",
 }
 
 # Defaults are deliberately simple and documented in the README.  A missing
@@ -43,6 +47,11 @@ DEFAULTS = {
     "in_station_mixed": {"walk": 5.0, "run": 3.0},
     "out_of_station": {"walk": 10.0, "run": 6.0},
     "same_platform": {"walk": 2.0, "run": 1.0},
+    # G/T/D services to/from Hong Kong West Kowloon.  The user-facing rule is
+    # a flat 30-minute transfer involving a cross-border through train, and a
+    # 45-minute boarding buffer at Hong Kong West Kowloon itself.
+    "hk_transfer": {"walk": 30.0, "run": 30.0},
+    "hk_boarding": {"walk": 45.0, "run": 45.0},
 }
 
 
@@ -59,7 +68,11 @@ def default_minutes(
     row exists.
     """
     transfer_type = TYPE_ALIASES.get((transfer_type or "").strip(), "in_station")
-    if transfer_type == "out_of_station":
+    if transfer_type == "hk_boarding":
+        table = DEFAULTS["hk_boarding"]
+    elif transfer_type == "hk_transfer":
+        table = DEFAULTS["hk_transfer"]
+    elif transfer_type == "out_of_station":
         table = DEFAULTS["out_of_station"]
     elif transfer_type == "same_platform":
         table = DEFAULTS["same_platform"]

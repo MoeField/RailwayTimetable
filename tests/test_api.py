@@ -16,9 +16,9 @@ class ApiTests(unittest.TestCase):
         body = r.json()
         self.assertEqual(body["status"], "ok")
         self.assertEqual(body["service_date"], router.network["meta"]["effective_date"])
-        self.assertEqual(body["intercity_stations"], 105)
+        self.assertEqual(body["intercity_stations"], 107)
         self.assertEqual(body["bus_intercity_lines"], 6)
-        self.assertEqual(body["ticket_12306_lines"], 4)
+        self.assertEqual(body["ticket_12306_lines"], 9)
         self.assertGreaterEqual(body["intercity_trips"], 400)
         self.assertEqual(
             sum(body["intercity_trips_by_service_class"].values()),

@@ -15,6 +15,9 @@ out = out.replace("__BUILD_VERSION__", datetime.now(timezone.utc).strftime("%Y%m
 # Keep a copy next to the page so the map + CSV can be served as a self-contained folder.
 (ROOT / "web" / "stations.csv").write_bytes((ROOT / "data" / "processed" / "stations.csv").read_bytes())
 (ROOT / "web" / "transfer_times.csv").write_bytes((ROOT / "data" / "transfer_times.csv").read_bytes())
+hk_calendar = ROOT / "data" / "processed" / "hk_calendar.json"
+if hk_calendar.exists():
+    (ROOT / "web" / "hk_calendar.json").write_bytes(hk_calendar.read_bytes())
 (ROOT / "web" / "intercity_trips.json").unlink(missing_ok=True)
 station_ids: list[str] = []
 station_index: dict[str, int] = {}
@@ -34,7 +37,12 @@ for trip in trips:
         previous_arrival = arrival
         previous_departure = departure
     compact_trips.append(
-        [trip["train_code"], "b" if trip["service_class"] == "bus_intercity" else "t", stop_rows]
+        [
+            trip["train_code"],
+            "b" if trip["service_class"] == "bus_intercity" else "t",
+            stop_rows,
+            trip.get("line_ids", []),
+        ]
     )
 compact = {"version": 1, "station_ids": station_ids, "trips": compact_trips}
 (ROOT / "web" / "timetable.json").write_text(

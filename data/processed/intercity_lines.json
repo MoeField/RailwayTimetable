@@ -213,5 +213,92 @@
       "深圳北",
       "深圳坪山"
     ]
+  },
+  {
+    "id": "ic:hk_g_guangshengg",
+    "name": "广深港高铁（香港西九龙）",
+    "short": "广深港G",
+    "color": "#b91c1c",
+    "service_class": "ticket_12306",
+    "dedicated": false,
+    "hk_g": true,
+    "stations": [
+      "广州南",
+      "南沙北",
+      "虎门",
+      "光明城",
+      "深圳北",
+      "福田",
+      "香港西九龙"
+    ]
+  },
+  {
+    "id": "ic:hk_g_guangzhoudong",
+    "name": "广州东—香港西九龙",
+    "short": "广州东—香港西九龙",
+    "color": "#b91c1c",
+    "service_class": "ticket_12306",
+    "dedicated": false,
+    "hk_g": true,
+    "stations": [
+      "广州东",
+      "广州新塘",
+      "东莞",
+      "常平",
+      "东莞南",
+      "光明城",
+      "深圳北",
+      "福田",
+      "香港西九龙"
+    ]
+  },
+  {
+    "id": "ic:hk_g_dongguannan",
+    "name": "东莞南—香港西九龙",
+    "short": "东莞南—香港西九龙",
+    "color": "#b91c1c",
+    "service_class": "ticket_12306",
+    "dedicated": false,
+    "hk_g": true,
+    "stations": [
+      "东莞南",
+      "深圳北",
+      "福田",
+      "香港西九龙"
+    ]
+  },
+  {
+    "id": "ic:hk_g_shenzhenpingshan",
+    "name": "深圳坪山—香港西九龙",
+    "short": "深圳坪山—香港西九龙",
+    "color": "#b91c1c",
+    "service_class": "ticket_12306",
+    "dedicated": false,
+    "hk_g": true,
+    "stations": [
+      "深圳坪山",
+      "深圳北",
+      "福田",
+      "香港西九龙"
+    ]
+  },
+  {
+    "id": "ic:hk_g_guangzhoubei",
+    "name": "广州北—香港西九龙",
+    "short": "广州北—香港西九龙",
+    "color": "#b91c1c",
+    "service_class": "ticket_12306",
+    "dedicated": false,
+    "hk_g": true,
+    "stations": [
+      "广州北",
+      "广州南",
+      "南沙北",
+      "虎门",
+      "光明城",
+      "深圳北",
+      "福田",
+      "香港西九龙"
+    ]
   }
 ]

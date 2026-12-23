@@ -1,16 +1,17 @@
 {
   "effective_date": "2026-12-22",
-  "intercity_stations": 105,
+  "intercity_stations": 107,
   "metro_stations": 713,
-  "intercity_lines": 10,
+  "intercity_lines": 15,
   "metro_lines": 37,
   "metro_patterns": 41,
-  "intercity_trips": 467,
+  "intercity_trips": 681,
   "intercity_trips_by_service_class": {
-    "bus_intercity": 327,
-    "ticket_12306": 140
+    "ticket_12306": 354,
+    "bus_intercity": 327
   },
   "intercity_trips_by_line": {
+    "ic:hk_g_guangshengg": 175,
     "ic:guangzhao": 87,
     "ic:donghuan": 133,
     "ic:guangqing": 65,
@@ -19,22 +20,27 @@
     "ic:suishen": 73,
     "ic:palian": 56,
     "ic:guangshengg": 19,
+    "ic:hk_g_guangzhoudong": 26,
+    "ic:hk_g_guangzhoubei": 3,
     "ic:ganshen": 8,
-    "ic:xiashen": 8
+    "ic:hk_g_dongguannan": 7,
+    "ic:xiashen": 8,
+    "ic:hk_g_shenzhenpingshan": 3
   },
-  "transfers": 38,
+  "transfers": 39,
   "stations_by_city": {
     "东莞": 66,
     "佛山": 33,
     "广州": 336,
     "惠州": 8,
-    "深圳": 363,
+    "深圳": 364,
     "清远": 6,
-    "肇庆": 6
+    "肇庆": 6,
+    "香港": 1
   },
   "rail_stations_by_service_class": {
     "bus_intercity": 88,
-    "ticket_12306": 16,
+    "ticket_12306": 18,
     "both": 1
   },
   "rail_station_counts_by_city": {
@@ -42,9 +48,10 @@
     "东莞": 26,
     "广州": 41,
     "惠州": 8,
-    "深圳": 9,
+    "深圳": 10,
     "肇庆": 6,
-    "清远": 6
+    "清远": 6,
+    "香港": 1
   },
   "rail_stations": [
     "三水北",
@@ -123,6 +130,7 @@
     "白云湖",
     "神山",
     "福海西",
+    "福田",
     "科韵路",
     "端州",
     "竹料",
@@ -146,6 +154,7 @@
     "陈江南",
     "顺德北",
     "飞霞",
+    "香港西九龙",
     "麻涌",
     "鼎湖东",
     "鼎湖山",

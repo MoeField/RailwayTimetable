@@ -14,3 +14,7 @@ wheels/
 .tmp/
 .tools/
 research/vendor/
+
+# Multi-day HK calendar raw boards/details are an ephemeral fetch cache
+# (the processed calendar in data/processed/hk_calendar.json is committed).
+data/raw/12306/hk_calendar/

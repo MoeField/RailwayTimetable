@@ -36,6 +36,8 @@ jobs:
         run: uv sync --frozen
       - name: Fetch 12306 data
         run: uv run python scripts/fetch_12306.py --date "${{ inputs.date }}" --concurrency 2 --refresh
+      - name: Fetch 14-day Hong Kong direct calendar
+        run: uv run python scripts/fetch_hk_calendar.py --start "${{ inputs.date }}" --days 14 --concurrency 4
       - name: Build processed data
         run: uv run python scripts/build_network.py --date "${{ inputs.date }}"
       - name: Build map and compact timetable

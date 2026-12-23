@@ -4,6 +4,7 @@
  * Python reference input.  The browser fetches a smaller representation:
  * station ids plus per-trip stop rows encoded as
  *   [stationIndex, arrivalDelta, departureDelta]
+ * (and an optional fourth item with the builder's line_ids).
  * where each delta is relative to the previous stop.  This cuts the timetable
  * payload substantially while leaving the planner and train-position code
  * unchanged after decoding.
@@ -21,7 +22,7 @@
     const stationById = new Map(((network && network.stations) || []).map((s) => [s.id, s]));
     const stationIds = compact.station_ids || [];
     return compact.trips.map((row) => {
-      const [code, classCode, stopRows] = row;
+      const [code, classCode, stopRows, lineIds] = row;
       let previousArrival = 0;
       let previousDeparture = 0;
       const stops = (stopRows || []).map((stopRow, index) => {
@@ -40,7 +41,7 @@
       });
       return {
         train_code: code,
-        line_ids: [],
+        line_ids: Array.isArray(lineIds) ? lineIds : [],
         service_class: classCode === 'b' ? 'bus_intercity' : 'ticket_12306',
         stops,
       };

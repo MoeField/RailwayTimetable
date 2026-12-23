@@ -30,9 +30,10 @@
     "in_scope": true,
     "service_class": "ticket_12306",
     "service_class_label": "国铁",
-    "lines": "广深铁路（C字头）",
+    "lines": "广州东—香港西九龙|广深铁路（C字头）",
     "line_ids": [
-      "ic:guangshen"
+      "ic:guangshen",
+      "ic:hk_g_guangzhoudong"
     ],
     "lat_wgs84": 23.091229,
     "lon_wgs84": 113.85442,
@@ -52,9 +53,11 @@
     "in_scope": true,
     "service_class": "ticket_12306",
     "service_class_label": "国铁",
-    "lines": "赣深高铁（C字头）",
+    "lines": "东莞南—香港西九龙|广州东—香港西九龙|赣深高铁（C字头）",
     "line_ids": [
-      "ic:ganshen"
+      "ic:ganshen",
+      "ic:hk_g_dongguannan",
+      "ic:hk_g_guangzhoudong"
     ],
     "lat_wgs84": 22.848057,
     "lon_wgs84": 114.063536,
@@ -207,9 +210,10 @@
     "in_scope": true,
     "service_class": "ticket_12306",
     "service_class_label": "国铁",
-    "lines": "广深铁路（C字头）",
+    "lines": "广州东—香港西九龙|广深铁路（C字头）",
     "line_ids": [
-      "ic:guangshen"
+      "ic:guangshen",
+      "ic:hk_g_guangzhoudong"
     ],
     "lat_wgs84": 22.98718,
     "lon_wgs84": 114.00038,
@@ -383,9 +387,11 @@
     "in_scope": true,
     "service_class": "ticket_12306",
     "service_class_label": "国铁",
-    "lines": "广深港高铁（C字头）",
+    "lines": "广州北—香港西九龙|广深港高铁（C字头）|广深港高铁（香港西九龙）",
     "line_ids": [
-      "ic:guangshengg"
+      "ic:guangshengg",
+      "ic:hk_g_guangshengg",
+      "ic:hk_g_guangzhoubei"
     ],
     "lat_wgs84": 22.863311,
     "lon_wgs84": 113.668255,
@@ -889,9 +895,11 @@
     "in_scope": true,
     "service_class": "ticket_12306",
     "service_class_label": "国铁",
-    "lines": "广深港高铁（C字头）",
+    "lines": "广州北—香港西九龙|广深港高铁（C字头）|广深港高铁（香港西九龙）",
     "line_ids": [
-      "ic:guangshengg"
+      "ic:guangshengg",
+      "ic:hk_g_guangshengg",
+      "ic:hk_g_guangzhoubei"
     ],
     "lat_wgs84": 22.868715,
     "lon_wgs84": 113.485244,
@@ -1043,9 +1051,10 @@
     "in_scope": true,
     "service_class": "ticket_12306",
     "service_class_label": "国铁",
-    "lines": "广深铁路（C字头）",
+    "lines": "广州东—香港西九龙|广深铁路（C字头）",
     "line_ids": [
-      "ic:guangshen"
+      "ic:guangshen",
+      "ic:hk_g_guangzhoudong"
     ],
     "lat_wgs84": 23.153652,
     "lon_wgs84": 113.319621,
@@ -1065,9 +1074,10 @@
     "in_scope": true,
     "service_class": "ticket_12306",
     "service_class_label": "国铁",
-    "lines": "广深铁路（C字头）",
+    "lines": "广州北—香港西九龙|广深铁路（C字头）",
     "line_ids": [
-      "ic:guangshen"
+      "ic:guangshen",
+      "ic:hk_g_guangzhoubei"
     ],
     "lat_wgs84": 23.379447,
     "lon_wgs84": 113.198433,
@@ -1087,9 +1097,11 @@
     "in_scope": true,
     "service_class": "ticket_12306",
     "service_class_label": "国铁",
-    "lines": "广深港高铁（C字头）",
+    "lines": "广州北—香港西九龙|广深港高铁（C字头）|广深港高铁（香港西九龙）",
     "line_ids": [
-      "ic:guangshengg"
+      "ic:guangshengg",
+      "ic:hk_g_guangshengg",
+      "ic:hk_g_guangzhoubei"
     ],
     "lat_wgs84": 22.991414,
     "lon_wgs84": 113.264038,
@@ -1131,9 +1143,10 @@
     "in_scope": true,
     "service_class": "ticket_12306",
     "service_class_label": "国铁",
-    "lines": "广深铁路（C字头）",
+    "lines": "广州东—香港西九龙|广深铁路（C字头）",
     "line_ids": [
-      "ic:guangshen"
+      "ic:guangshen",
+      "ic:hk_g_guangzhoudong"
     ],
     "lat_wgs84": 23.136754,
     "lon_wgs84": 113.600518,
@@ -1864,9 +1877,12 @@
     "in_scope": true,
     "service_class": "ticket_12306",
     "service_class_label": "国铁",
-    "lines": "广深港高铁（C字头）",
+    "lines": "广州东—香港西九龙|广州北—香港西九龙|广深港高铁（C字头）|广深港高铁（香港西九龙）",
     "line_ids": [
-      "ic:guangshengg"
+      "ic:guangshengg",
+      "ic:hk_g_guangshengg",
+      "ic:hk_g_guangzhoubei",
+      "ic:hk_g_guangzhoudong"
     ],
     "lat_wgs84": 22.73558,
     "lon_wgs84": 113.9499,
@@ -1952,10 +1968,15 @@
     "in_scope": true,
     "service_class": "ticket_12306",
     "service_class_label": "国铁",
-    "lines": "厦深铁路（C字头）|广深港高铁（C字头）|赣深高铁（C字头）",
+    "lines": "东莞南—香港西九龙|厦深铁路（C字头）|广州东—香港西九龙|广州北—香港西九龙|广深港高铁（C字头）|广深港高铁（香港西九龙）|深圳坪山—香港西九龙|赣深高铁（C字头）",
     "line_ids": [
       "ic:ganshen",
       "ic:guangshengg",
+      "ic:hk_g_dongguannan",
+      "ic:hk_g_guangshengg",
+      "ic:hk_g_guangzhoubei",
+      "ic:hk_g_guangzhoudong",
+      "ic:hk_g_shenzhenpingshan",
       "ic:xiashen"
     ],
     "lat_wgs84": 22.612036,
@@ -1976,8 +1997,9 @@
     "in_scope": true,
     "service_class": "ticket_12306",
     "service_class_label": "国铁",
-    "lines": "厦深铁路（C字头）",
+    "lines": "厦深铁路（C字头）|深圳坪山—香港西九龙",
     "line_ids": [
+      "ic:hk_g_shenzhenpingshan",
       "ic:xiashen"
     ],
     "lat_wgs84": 22.710374,
@@ -2053,6 +2075,32 @@
     "telecode": "FHA",
     "source": "OSM node 7063140991",
     "osm_id": 7063140991,
+    "note": ""
+  },
+  {
+    "id": "rail:福田",
+    "name": "福田",
+    "city": "深圳",
+    "kind": "intercity",
+    "network": "intercity",
+    "in_scope": true,
+    "service_class": "ticket_12306",
+    "service_class_label": "国铁",
+    "lines": "东莞南—香港西九龙|广州东—香港西九龙|广州北—香港西九龙|广深港高铁（香港西九龙）|深圳坪山—香港西九龙",
+    "line_ids": [
+      "ic:hk_g_dongguannan",
+      "ic:hk_g_guangshengg",
+      "ic:hk_g_guangzhoubei",
+      "ic:hk_g_guangzhoudong",
+      "ic:hk_g_shenzhenpingshan"
+    ],
+    "lat_wgs84": 22.541318,
+    "lon_wgs84": 114.05118,
+    "lat_gcj02": 22.538588,
+    "lon_gcj02": 114.056285,
+    "telecode": "NZQ",
+    "source": "OSM node 2310688619",
+    "osm_id": 2310688619,
     "note": ""
   },
   {
@@ -2317,6 +2365,32 @@
     "telecode": "NVQ",
     "source": "OSM node 6961702890",
     "osm_id": 6961702890,
+    "note": ""
+  },
+  {
+    "id": "rail:香港西九龙",
+    "name": "香港西九龙",
+    "city": "香港",
+    "kind": "intercity",
+    "network": "intercity",
+    "in_scope": true,
+    "service_class": "ticket_12306",
+    "service_class_label": "国铁",
+    "lines": "东莞南—香港西九龙|广州东—香港西九龙|广州北—香港西九龙|广深港高铁（香港西九龙）|深圳坪山—香港西九龙",
+    "line_ids": [
+      "ic:hk_g_dongguannan",
+      "ic:hk_g_guangshengg",
+      "ic:hk_g_guangzhoubei",
+      "ic:hk_g_guangzhoudong",
+      "ic:hk_g_shenzhenpingshan"
+    ],
+    "lat_wgs84": 22.303552,
+    "lon_wgs84": 114.164706,
+    "lat_gcj02": 22.300816,
+    "lon_gcj02": 114.169685,
+    "telecode": "XJA",
+    "source": "12306 (GCJ-02 converted to WGS-84)",
+    "osm_id": null,
     "note": ""
   },
   {

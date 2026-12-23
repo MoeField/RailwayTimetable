@@ -77,11 +77,20 @@
       for (const trip of this.trips) {
         const stops = trip.stops || [];
         const fallback = trip.service_class === 'bus_intercity' ? 'ic:connector_bus' : 'ic:connector_ticket';
+        const declared = (trip.line_ids || []).filter((lid) => this.lines.has(lid));
         const ids = [];
         for (let i = 0; i + 1 < stops.length; i += 1) {
           const a = stops[i].station_name;
           const b = stops[i + 1].station_name;
-          ids.push(this.segmentLineMap.get(pairKey(a, b)) || fallback);
+          let lineId = null;
+          for (const lid of declared) {
+            const names = (this.lines.get(lid) || {}).stations || [];
+            if (names.includes(a) && names.includes(b)) {
+              lineId = lid;
+              break;
+            }
+          }
+          ids.push(lineId || this.segmentLineMap.get(pairKey(a, b)) || fallback);
         }
         this.tripLines.set(trip.train_code, ids);
       }

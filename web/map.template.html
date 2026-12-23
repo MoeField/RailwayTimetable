@@ -57,6 +57,25 @@
     .station-actions button[data-station-role="origin"] { border-color: #86efac; color: #166534; }
     .station-actions button[data-station-role="destination"] { border-color: #fca5a5; color: #991b1b; }
     .planner { border: 1px solid var(--line); border-radius: 10px; padding: 10px; background: #fff; margin-bottom: 16px; }
+    details.hk-direct { border: 1px solid var(--line); border-radius: 10px; padding: 9px 10px; margin: 0 0 16px; background: #fff; }
+    details.hk-direct summary { cursor: pointer; font-size: 13px; font-weight: 700; color: #0f172a; list-style: none; display: flex; justify-content: space-between; gap: 8px; align-items: center; }
+    details.hk-direct summary::-webkit-details-marker { display: none; }
+    details.hk-direct summary::after { content: '展开'; color: var(--muted); font-weight: 400; font-size: 11px; }
+    details.hk-direct[open] summary::after { content: '收起'; }
+    details.hk-direct summary span { color: var(--muted); font-weight: 400; font-size: 11px; }
+    .hk-controls { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 9px; color: var(--muted); font-size: 12px; }
+    .hk-controls select { font: inherit; font-size: 12px; padding: 6px 9px; border: 1px solid #cbd5e1; border-radius: 7px; background: #fff; color: #0f172a; }
+    .hk-list { max-height: 290px; overflow: auto; margin-top: 8px; border-top: 1px solid var(--line); }
+    .hk-station { padding: 7px 0; border-bottom: 1px solid #f1f5f9; }
+    .hk-station:last-child { border-bottom: 0; }
+    .hk-station-head { display: flex; justify-content: space-between; align-items: baseline; font-size: 12.5px; font-weight: 700; }
+    .hk-station-head span { color: var(--muted); font-weight: 400; font-size: 10.5px; }
+    .hk-train { display: grid; grid-template-columns: 58px 1fr; gap: 1px 8px; padding: 4px 0 2px; font-size: 11.5px; }
+    .hk-train .code { font-weight: 700; color: #991b1b; }
+    .hk-train .time { color: #0f172a; font-variant-numeric: tabular-nums; }
+    .hk-train .line { grid-column: 2; color: var(--muted); font-size: 10.5px; }
+    .hk-train .dur { color: var(--muted); font-size: 10.5px; margin-left: 4px; }
+    .hk-empty { color: var(--muted); font-size: 11.5px; padding: 8px 0; }
     .planner input { width: 100%; font: inherit; font-size: 13px; padding: 9px 10px; border: 1px solid #cbd5e1; border-radius: 8px; outline: none; background: #fff; margin-bottom: 8px; }
     .planner input:focus { border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37,99,235,.12); }
     .planner-row { display: flex; gap: 8px; align-items: center; }
@@ -150,6 +169,15 @@
       <div class="hint">运行图：<span id="service-date-hint">—</span>。城际为 12306 逐班时刻；地铁按首末班 + 行车间隔模型。路径规划在浏览器本地计算，默认当前时间，可按出发或到达时间；点击地图车站可设为起点/终点；换乘未实测时按默认时间估算。</div>
       <div id="plan-result"></div>
     </div>
+    <details class="hk-direct" id="hk-direct" open>
+      <summary>香港西九龙直通 <span id="hk-window-label"></span></summary>
+      <div class="hk-controls">
+        <label for="hk-date">日期</label>
+        <select id="hk-date" aria-label="香港西九龙直通车次日期"></select>
+      </div>
+      <div class="hint">仅列三市各站直达香港西九龙的 G/T 车（国铁直通车）；跨境换乘按 30 分钟、香港西九龙上车预留 45 分钟。多天车次来自 12306，非每日开行会在对应日期出现。</div>
+      <div id="hk-list" class="hk-list"><div class="hk-empty">正在加载直达车次…</div></div>
+    </details>
     <div class="search-wrap">
       <input id="search" list="station-list" autocomplete="off" placeholder="搜索站名，例如：番禺 / 佛山西 / 惠州北">
       <datalist id="station-list"></datalist>
@@ -170,7 +198,7 @@
     <div class="hint">“同站两类都有”指同一站名同时有广州城际和国铁线路；虎门/虎门北、广州南/番禺等是两个站名，通过站外换乘连接。</div>
     <div class="note">
       <b>广州城际：</b>穗深、广惠、广肇、广清、广州东环、琶莲六线完整，含佛山、惠州、肇庆、清远各站。<br>
-      <b>国铁：</b>广深铁路 C、广深港/赣深/厦深 C 字头，仍保留三市范围；G / D 字头未纳入。<br>
+      <b>国铁：</b>广深铁路 C、广深港/赣深/厦深 C 字头，保留三市范围；另纳入三市各站直达香港西九龙的 G/T 车次，跨境换乘默认 30 分钟、香港西九龙上车预留 45 分钟。其他 G/D 字头未纳入。<br>
       <b>地铁：</b>广州、深圳、东莞运营线路；广佛线与 7 号线含佛山段，佛山站已标为范围外。<br>
       <b>未纳入：</b>12 号线中段、13 号线西段计划 2026-12-30 开通；4 号线官桥站预计 2026 年底开通；14 号线广州火车站段未开通；白云机场南站目前飞站。<br>
       <b>线形：</b>当前为站间示意连线，不是实际轨道线形。路径规划已接入：城际按 12306 逐班时刻，地铁按首末班 + 行车间隔的高频模型，全部在浏览器本地计算；地铁逐班时刻仍需后续替换。底图使用高德公开瓦片（GCJ-02），车站与线路按 GCJ-02 坐标绘制。
@@ -435,14 +463,16 @@ function renderJourney(j) {
     if (leg.type === 'transfer') {
       const target = leg.to ? ` → ${esc(leg.to.name)}` : '';
       const src = leg.source && leg.source !== '默认' ? ` · ${esc(leg.source)}` : '';
-      return `<div class="plan-leg transfer"><b>${leg.mode === 'walk+transfer' ? '步行换乘' : '换乘'}</b> · ${esc(leg.station.name)}${target} · ${Math.round(leg.minutes)} 分${src}</div>`;
+      const label = leg.transfer_type === 'hk_boarding' ? '香港西九龙上车' : leg.transfer_type === 'hk_transfer' ? '跨境换乘' : (leg.mode === 'walk+transfer' ? '步行换乘' : '换乘');
+      return `<div class="plan-leg transfer"><b>${label}</b> · ${esc(leg.station.name)}${target} · ${Math.round(leg.minutes)} 分${src}</div>`;
     }
     if (leg.type === 'walk') {
       const out = leg.transfer_type === 'out_of_station';
       const same = leg.from.name === leg.to.name;
       const src = leg.source && leg.source !== '默认' ? ` · ${esc(leg.source)}` : '';
       const route = same ? esc(leg.from.name) : `${esc(leg.from.name)} → ${esc(leg.to.name)}`;
-      return `<div class="plan-leg transfer"><b>${out ? '出站换乘' : '站内换乘'}</b> · ${route} · ${Math.round(leg.minutes)} 分${src}</div>`;
+      const label = leg.transfer_type === 'hk_transfer' ? '跨境换乘' : leg.transfer_type === 'hk_boarding' ? '香港西九龙上车' : out ? '出站换乘' : '站内换乘';
+      return `<div class="plan-leg transfer"><b>${label}</b> · ${route} · ${Math.round(leg.minutes)} 分${src}</div>`;
     }
     return '';
   }).join('');
@@ -450,7 +480,8 @@ function renderJourney(j) {
   const timeHead = isArrive
     ? `最晚出发 ${esc(j.departure_time)} → 到达 ${esc(j.arrival_time)}（不晚于 ${esc(j.arrive_by)}）`
     : `${esc(j.departure_time)} → ${esc(j.arrival_time)}`;
-  planResult.innerHTML = `<div class="plan-head">${timeHead}<span>${Math.round(j.duration_min)} 分钟 · 换乘 ${j.transfers} 次 · ${j.transfer_mode === 'run' ? '跑步换乘' : '走路换乘'} · 运行图 ${esc(j.service_date || '')}</span></div>${legs}`;
+  const boarding = j.boarding_buffer_min ? ` · 香港西九龙上车预留 ${Math.round(j.boarding_buffer_min)} 分` : '';
+  planResult.innerHTML = `<div class="plan-head">${timeHead}<span>${Math.round(j.duration_min)} 分钟 · 换乘 ${j.transfers} 次 · ${j.transfer_mode === 'run' ? '跑步换乘' : '走路换乘'}${boarding} · 运行图 ${esc(j.service_date || '')}</span></div>${legs}`;
 }
 
 function drawJourney(j) {
@@ -570,7 +601,7 @@ for (const el of [planOrigin, planDest, planTime, planTimeMode, planTransferMode
 const layerControl = L.control.layers(
   { '高德地图': amap, '无底图': blank },
   {
-    '城际列车位置': trainPositionLayer,
+    '列车位置（含香港直通）': trainPositionLayer,
     '广州城际': busLinesLayer,
     '国铁': ticketLinesLayer,
     '地铁': metroLinesLayer,
@@ -633,7 +664,7 @@ const trainControl = L.control({ position: 'topright' });
 trainControl.onAdd = function () {
   const div = L.DomUtil.create('div', 'train-control');
   div.innerHTML = `
-    <div class="train-control-title">城际列车位置 <span>按时刻表推算</span></div>
+    <div class="train-control-title">列车位置（含香港直通） <span>按时刻表推算</span></div>
     <div class="train-control-time">
       <label for="train-time">时刻</label>
       <input id="train-time" type="time" step="60" aria-label="列车位置时刻">
@@ -705,9 +736,9 @@ async function refreshTrainPositions() {
       marker.addTo(trainPositionLayer);
     }
     if (positions.length) {
-      setTrainStatus(`${label} · 运行中 ${positions.length} 趟城际列车`);
+      setTrainStatus(`${label} · 运行中 ${positions.length} 趟列车`);
     } else {
-      setTrainStatus(`${label} · 当前时段无运行中的城际列车`);
+      setTrainStatus(`${label} · 当前时段无运行中的列车`);
     }
   } catch (err) {
     setTrainStatus(`加载失败：${err.message}`);
@@ -736,7 +767,7 @@ map.on('overlayremove', (event) => {
   if (event.layer === trainPositionLayer) {
     trainPositionsOn = false;
     trainPositionLayer.clearLayers();
-    setTrainStatus('未显示（在图层中勾选“城际列车位置”）');
+    setTrainStatus('未显示（在图层中勾选“列车位置（含香港直通）”）');
   }
 });
 
@@ -766,6 +797,51 @@ if (serviceDateHint) {
   const weekday = serviceDate ? weekdayNames[new Date(serviceDate + 'T00:00:00').getDay()] : '';
   serviceDateHint.textContent = serviceDate ? `${serviceDate}（${weekday}）` : '—';
 }
+
+function hkDateLabel(value) {
+  if (!/^\d{8}$/.test(value)) return value;
+  const d = new Date(`${value.slice(0,4)}-${value.slice(4,6)}-${value.slice(6,8)}T00:00:00`);
+  const week = ['周日','周一','周二','周三','周四','周五','周六'][d.getDay()];
+  return `${value.slice(0,4)}-${value.slice(4,6)}-${value.slice(6,8)} ${week}`;
+}
+
+function paintHkDirect(calendar, date) {
+  const list = document.getElementById('hk-list');
+  if (!list) return;
+  const rows = [];
+  let total = 0;
+  for (const station of calendar.stations || []) {
+    const trains = (station.trains || []).filter(t => (t.dates || []).includes(date));
+    if (!trains.length) continue;
+    total += trains.length;
+    const items = trains.map(t => `<div class="hk-train"><span class="code">${esc(t.train_code)}</span><span class="time">${esc(t.depart)} → ${esc(t.arrive)}<span class="dur">${Math.round(t.duration_min)} 分</span></span><span class="line">${esc(t.line_name)}</span></div>`).join('');
+    rows.push(`<div class="hk-station"><div class="hk-station-head"><b>${esc(station.name)}</b><span>${trains.length} 趟直达</span></div>${items}</div>`);
+  }
+  list.innerHTML = rows.length ? rows.join('') : '<div class="hk-empty">该日期没有直达香港西九龙的 G/T 车。</div>';
+  const summary = document.getElementById('hk-window-label');
+  if (summary) summary.textContent = `${date} · ${total} 趟 · ${rows.length} 站`;
+}
+
+async function initHkDirect() {
+  const dateSelect = document.getElementById('hk-date');
+  if (!dateSelect) return;
+  try {
+    const resp = await fetch('./hk_calendar.json');
+    if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+    const calendar = await resp.json();
+    const dates = calendar.window || [];
+    if (!dates.length) throw new Error('empty calendar');
+    dateSelect.innerHTML = dates.map(d => `<option value="${esc(d)}">${esc(hkDateLabel(d))}</option>`).join('');
+    const preferred = dates.includes(serviceDate.replace(/-/g, '')) ? serviceDate.replace(/-/g, '') : dates[0];
+    dateSelect.value = preferred;
+    dateSelect.addEventListener('change', () => paintHkDirect(calendar, dateSelect.value));
+    paintHkDirect(calendar, preferred);
+  } catch (err) {
+    const list = document.getElementById('hk-list');
+    if (list) list.innerHTML = `<div class="hk-empty">直达车次加载失败：${esc(err.message)}</div>`;
+  }
+}
+initHkDirect();
 </script>
 </body>
 </html>

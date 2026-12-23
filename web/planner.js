@@ -47,6 +47,10 @@
     '出站': 'out_of_station',
     same_platform: 'same_platform',
     '同台': 'same_platform',
+    hk_transfer: 'hk_transfer',
+    '香港换乘': 'hk_transfer',
+    hk_boarding: 'hk_boarding',
+    '香港上车': 'hk_boarding',
   };
 
   const DEFAULTS = {
@@ -55,6 +59,8 @@
     in_station_mixed: { walk: 5.0, run: 3.0 },
     out_of_station: { walk: 10.0, run: 6.0 },
     same_platform: { walk: 2.0, run: 1.0 },
+    hk_transfer: { walk: 30.0, run: 30.0 },
+    hk_boarding: { walk: 45.0, run: 45.0 },
   };
 
   function parseHHMM(value) {
@@ -131,7 +137,9 @@
   function defaultMinutes(transferType, fromIsMetro, toIsMetro, mode) {
     const normalized = TYPE_ALIASES[String(transferType || '').trim()] || 'in_station';
     let table;
-    if (normalized === 'out_of_station') table = DEFAULTS.out_of_station;
+    if (normalized === 'hk_boarding') table = DEFAULTS.hk_boarding;
+    else if (normalized === 'hk_transfer') table = DEFAULTS.hk_transfer;
+    else if (normalized === 'out_of_station') table = DEFAULTS.out_of_station;
     else if (normalized === 'same_platform') table = DEFAULTS.same_platform;
     else if (fromIsMetro && toIsMetro) table = DEFAULTS.in_station_metro;
     else if (fromIsMetro || toIsMetro) table = DEFAULTS.in_station_mixed;
@@ -453,9 +461,11 @@
           service_class: line.service_class || 'ticket_12306',
           color: line.color || '#b91c1c',
           is_metro: false,
+          hk_g: Boolean(line.hk_g),
         });
       }
       for (const [id, meta] of Object.entries(SYNTHETIC_LINES)) this.lineMeta.set(id, meta);
+      this.hkWestKowloon = 'rail:香港西九龙';
 
       this.links = new Map();
       for (const tr of network.transfers || []) {
@@ -566,11 +576,20 @@
         const trip = trips[ti];
         const stops = trip.stops;
         const fallback = trip.service_class === 'bus_intercity' ? 'ic:connector_bus' : 'ic:connector_ticket';
+        const declared = (trip.line_ids || []).filter((lid) => this.intercityLines.has(lid));
         const segLines = [];
         for (let i = 0; i + 1 < stops.length; i += 1) {
           const a = stops[i];
           const b = stops[i + 1];
-          const lineId = segmentLineMap.get(JourneyRouter.pairKey(a.station_name, b.station_name));
+          let lineId = null;
+          for (const lid of declared) {
+            const names = (this.intercityLines.get(lid) || {}).stations || [];
+            if (names.includes(a.station_name) && names.includes(b.station_name)) {
+              lineId = lid;
+              break;
+            }
+          }
+          if (!lineId) lineId = segmentLineMap.get(JourneyRouter.pairKey(a.station_name, b.station_name));
           segLines.push(lineId || fallback);
         }
         this.tripSegmentLines.set(trip.train_code, segLines);
@@ -601,6 +620,14 @@
     _lineName(lineId) {
       if (!lineId) return '';
       return (this.lineMeta.get(lineId) || {}).name || '';
+    }
+
+    _hkTransferType(fromSid, toSid, fromLid, toLid) {
+      if (fromSid === this.hkWestKowloon || toSid === this.hkWestKowloon) return 'hk_boarding';
+      const fromMeta = this.lineMeta.get(fromLid) || {};
+      const toMeta = this.lineMeta.get(toLid) || {};
+      if (fromMeta.hk_g || toMeta.hk_g) return 'hk_transfer';
+      return 'in_station';
     }
 
     _transferTime(fromSid, toSid, fromLid, toLid, transferType, mode) {
@@ -664,6 +691,8 @@
       if (origin === destination) return this._emptyJourney(origin, destination, departureTime, mode);
 
       const startMin = parseHHMM(departureTime);
+      const boardingBuffer = origin === this.hkWestKowloon ? 45.0 : 0.0;
+      const initialReady = startMin + boardingBuffer;
       const startKey = JourneyRouter.nodeKey('O', origin, '');
       const dist = new Map([[startKey, startMin]]);
       const prev = new Map();
@@ -680,13 +709,13 @@
       };
 
       for (const lid of this._sortedLinesAt(origin)) {
-        relax('R', origin, lid, startMin, startKey, { type: 'start' });
+        relax('R', origin, lid, initialReady, startKey, { type: 'start' });
       }
 
       for (const link of this.links.get(origin) || []) {
         for (const toLid of this._sortedLinesAt(link.other)) {
           const [minutes, source, note] = this._initialWalkTime(origin, link.other, toLid, link.ttype, mode);
-          relax('R', link.other, toLid, startMin + minutes, startKey, {
+          relax('R', link.other, toLid, initialReady + minutes, startKey, {
             type: 'walk',
             from: origin,
             to: link.other,
@@ -773,21 +802,23 @@
           }
         } else {
           for (const toLid of this._sortedLinesAt(sid)) {
-            const [minutes, source, note] = this._transferTime(sid, sid, lid, toLid, 'in_station', mode);
+            const transferType = this._hkTransferType(sid, sid, lid, toLid);
+            const [minutes, source, note] = this._transferTime(sid, sid, lid, toLid, transferType, mode);
             relax('R', sid, toLid, time + minutes, key, {
               type: 'transfer',
               station_id: sid,
               minutes,
               from_line: lid,
               to_line: toLid,
-              transfer_type: 'in_station',
+              transfer_type: transferType,
               source,
               note,
             });
           }
           for (const link of this.links.get(sid) || []) {
             for (const toLid of this._sortedLinesAt(link.other)) {
-              const [minutes, source, note] = this._transferTime(sid, link.other, lid, toLid, link.ttype, mode);
+              const transferType = this._hkTransferType(sid, link.other, lid, toLid);
+              const [minutes, source, note] = this._transferTime(sid, link.other, lid, toLid, transferType, mode);
               relax('R', link.other, toLid, time + minutes, key, {
                 type: 'walk',
                 from: sid,
@@ -795,7 +826,7 @@
                 minutes,
                 from_line: lid,
                 to_line: toLid,
-                transfer_type: link.ttype,
+                transfer_type: transferType,
                 source,
                 note,
               });
@@ -918,6 +949,7 @@
         duration_min: pyRound(final.arrival - startMin, 1),
         transfers: Math.max(0, rides.length - 1),
         transfer_mode: mode,
+        boarding_buffer_min: boardingBuffer || 0,
         service_date: this.serviceDate,
         legs: merged,
       };

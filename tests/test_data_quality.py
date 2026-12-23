@@ -23,7 +23,7 @@ class DailyDataQualityTests(unittest.TestCase):
             code = trip["train_code"]
             self.assertNotIn(code, seen_codes, f"duplicate train code {code}")
             seen_codes.add(code)
-            self.assertRegex(code, r"^[CS]\d")
+            self.assertRegex(code, r"^[CSGDT]\d")
             self.assertIn(trip["service_class"], {"bus_intercity", "ticket_12306"})
             stops = trip["stops"]
             self.assertGreaterEqual(len(stops), 2)

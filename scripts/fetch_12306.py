@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""Collect C/S train services and station boards from 12306's public mini-program API.
+"""Collect C/S train services, G/T/D Hong Kong West Kowloon services, and station boards from 12306.
+
+C/S trips cover the six Guangdong Intercity lines and the three-city national-rail
+corridors.  G/T/D trips that start or end at Hong Kong West Kowloon are also collected
+so the map can show every direct service from Guangzhou/Shenzhen/Dongguan to Hong Kong.
 
 Usage:
     uv run python scripts/fetch_12306.py [--date YYYYMMDD] [--refresh]
@@ -115,6 +119,13 @@ def collect_train_codes(boards: dict[str, dict]) -> list[str]:
             code = str(row.get("station_train_code") or "")
             if re.match(r"^[CS]\d", code):
                 codes.add(code)
+                continue
+            if not re.match(r"^[GDT]\d", code):
+                continue
+            start = (row.get("start_station_name") or "").replace(" ", "")
+            end = (row.get("end_station_name") or "").replace(" ", "")
+            if "香港西九龙" in {start, end}:
+                codes.add(code)
     return sorted(codes)
 
 
@@ -175,7 +186,7 @@ async def main() -> None:
     print(f"{len(stations)} stations in Guangzhou/Shenzhen/Dongguan")
     boards = await fetch_boards(stations, args.date, args.concurrency)
     codes = collect_train_codes(boards)
-    print(f"{len(codes)} unique C/S train codes found at station boards")
+    print(f"{len(codes)} unique C/S and HK G/T/D train codes found at station boards")
     await fetch_trains(codes, args.date, args.concurrency)
 
 

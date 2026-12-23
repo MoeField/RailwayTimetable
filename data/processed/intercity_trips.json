@@ -1,5 +1,35 @@
 [
   {
+    "train_code": "G9799",
+    "line_ids": [
+      "ic:hk_g_guangshengg"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:深圳北",
+        "station_name": "深圳北",
+        "arr": 335,
+        "dep": 335
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:福田",
+        "station_name": "福田",
+        "arr": 343,
+        "dep": 346
+      },
+      {
+        "seq": 3,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 360,
+        "dep": 360
+      }
+    ]
+  },
+  {
     "train_code": "C4860",
     "line_ids": [
       "ic:guangzhao",
@@ -2656,6 +2686,87 @@
     ]
   },
   {
+    "train_code": "G6501",
+    "line_ids": [
+      "ic:hk_g_guangshengg"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:广州南",
+        "station_name": "广州南",
+        "arr": 392,
+        "dep": 392
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:虎门",
+        "station_name": "虎门",
+        "arr": 409,
+        "dep": 411
+      },
+      {
+        "seq": 3,
+        "station_id": "rail:光明城",
+        "station_name": "光明城",
+        "arr": 424,
+        "dep": 429
+      },
+      {
+        "seq": 4,
+        "station_id": "rail:深圳北",
+        "station_name": "深圳北",
+        "arr": 439,
+        "dep": 442
+      },
+      {
+        "seq": 5,
+        "station_id": "rail:福田",
+        "station_name": "福田",
+        "arr": 450,
+        "dep": 452
+      },
+      {
+        "seq": 6,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 466,
+        "dep": 466
+      }
+    ]
+  },
+  {
+    "train_code": "G5669",
+    "line_ids": [
+      "ic:hk_g_guangshengg"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:深圳北",
+        "station_name": "深圳北",
+        "arr": 393,
+        "dep": 393
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:福田",
+        "station_name": "福田",
+        "arr": 403,
+        "dep": 405
+      },
+      {
+        "seq": 3,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 420,
+        "dep": 420
+      }
+    ]
+  },
+  {
     "train_code": "C4752",
     "line_ids": [
       "ic:guihui"
@@ -4215,6 +4326,52 @@
     ]
   },
   {
+    "train_code": "G5801",
+    "line_ids": [
+      "ic:hk_g_guangshengg"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:福田",
+        "station_name": "福田",
+        "arr": 412,
+        "dep": 412
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 426,
+        "dep": 426
+      }
+    ]
+  },
+  {
+    "train_code": "G5657",
+    "line_ids": [
+      "ic:hk_g_guangshengg"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:深圳北",
+        "station_name": "深圳北",
+        "arr": 414,
+        "dep": 414
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 433,
+        "dep": 433
+      }
+    ]
+  },
+  {
     "train_code": "C4790",
     "line_ids": [
       "ic:donghuan"
@@ -5024,6 +5181,29 @@
     ]
   },
   {
+    "train_code": "G5624",
+    "line_ids": [
+      "ic:hk_g_guangshengg"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 421,
+        "dep": 421
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:深圳北",
+        "station_name": "深圳北",
+        "arr": 439,
+        "dep": 439
+      }
+    ]
+  },
+  {
     "train_code": "C7122/C7123",
     "line_ids": [
       "ic:guangshen"
@@ -5101,6 +5281,29 @@
         "station_name": "深圳北",
         "arr": 471,
         "dep": 474
+      }
+    ]
+  },
+  {
+    "train_code": "G5820",
+    "line_ids": [
+      "ic:hk_g_guangshengg"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 427,
+        "dep": 427
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:福田",
+        "station_name": "福田",
+        "arr": 441,
+        "dep": 441
       }
     ]
   },
@@ -5684,6 +5887,154 @@
     ]
   },
   {
+    "train_code": "G388",
+    "line_ids": [
+      "ic:hk_g_guangshengg"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 440,
+        "dep": 440
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:福田",
+        "station_name": "福田",
+        "arr": 454,
+        "dep": 456
+      },
+      {
+        "seq": 3,
+        "station_id": "rail:深圳北",
+        "station_name": "深圳北",
+        "arr": 464,
+        "dep": 470
+      },
+      {
+        "seq": 4,
+        "station_id": "rail:广州南",
+        "station_name": "广州南",
+        "arr": 507,
+        "dep": 512
+      }
+    ]
+  },
+  {
+    "train_code": "G6551",
+    "line_ids": [
+      "ic:hk_g_guangzhoudong"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:广州东",
+        "station_name": "广州东",
+        "arr": 445,
+        "dep": 445
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:东莞",
+        "station_name": "东莞",
+        "arr": 471,
+        "dep": 473
+      },
+      {
+        "seq": 3,
+        "station_id": "rail:东莞南",
+        "station_name": "东莞南",
+        "arr": 493,
+        "dep": 495
+      },
+      {
+        "seq": 4,
+        "station_id": "rail:深圳北",
+        "station_name": "深圳北",
+        "arr": 518,
+        "dep": 523
+      },
+      {
+        "seq": 5,
+        "station_id": "rail:福田",
+        "station_name": "福田",
+        "arr": 531,
+        "dep": 533
+      },
+      {
+        "seq": 6,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 547,
+        "dep": 547
+      }
+    ]
+  },
+  {
+    "train_code": "G6390",
+    "line_ids": [
+      "ic:hk_g_guangshengg"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 446,
+        "dep": 446
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:福田",
+        "station_name": "福田",
+        "arr": 460,
+        "dep": 462
+      },
+      {
+        "seq": 3,
+        "station_id": "rail:深圳北",
+        "station_name": "深圳北",
+        "arr": 470,
+        "dep": 473
+      }
+    ]
+  },
+  {
+    "train_code": "G5636",
+    "line_ids": [
+      "ic:hk_g_guangshengg"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 451,
+        "dep": 451
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:福田",
+        "station_name": "福田",
+        "arr": 465,
+        "dep": 467
+      },
+      {
+        "seq": 3,
+        "station_id": "rail:深圳北",
+        "station_name": "深圳北",
+        "arr": 475,
+        "dep": 475
+      }
+    ]
+  },
+  {
     "train_code": "C4932",
     "line_ids": [
       "ic:guangqing"
@@ -6171,6 +6522,36 @@
     ]
   },
   {
+    "train_code": "G5625",
+    "line_ids": [
+      "ic:hk_g_guangshengg"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:深圳北",
+        "station_name": "深圳北",
+        "arr": 456,
+        "dep": 456
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:福田",
+        "station_name": "福田",
+        "arr": 464,
+        "dep": 465
+      },
+      {
+        "seq": 3,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 479,
+        "dep": 479
+      }
+    ]
+  },
+  {
     "train_code": "C4903",
     "line_ids": [
       "ic:guangqing"
@@ -6267,6 +6648,29 @@
         "station_name": "飞霞",
         "arr": 536,
         "dep": 536
+      }
+    ]
+  },
+  {
+    "train_code": "G5819",
+    "line_ids": [
+      "ic:hk_g_guangshengg"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:福田",
+        "station_name": "福田",
+        "arr": 458,
+        "dep": 458
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 472,
+        "dep": 472
       }
     ]
   },
@@ -6616,6 +7020,87 @@
     ]
   },
   {
+    "train_code": "G5607",
+    "line_ids": [
+      "ic:hk_g_guangshengg"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:深圳北",
+        "station_name": "深圳北",
+        "arr": 461,
+        "dep": 461
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:福田",
+        "station_name": "福田",
+        "arr": 469,
+        "dep": 471
+      },
+      {
+        "seq": 3,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 486,
+        "dep": 486
+      }
+    ]
+  },
+  {
+    "train_code": "G6566",
+    "line_ids": [
+      "ic:hk_g_guangzhoudong"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 461,
+        "dep": 461
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:深圳北",
+        "station_name": "深圳北",
+        "arr": 479,
+        "dep": 482
+      },
+      {
+        "seq": 3,
+        "station_id": "rail:东莞南",
+        "station_name": "东莞南",
+        "arr": 500,
+        "dep": 502
+      },
+      {
+        "seq": 4,
+        "station_id": "rail:东莞",
+        "station_name": "东莞",
+        "arr": 521,
+        "dep": 523
+      },
+      {
+        "seq": 5,
+        "station_id": "rail:广州新塘",
+        "station_name": "广州新塘",
+        "arr": 536,
+        "dep": 538
+      },
+      {
+        "seq": 6,
+        "station_id": "rail:广州东",
+        "station_name": "广州东",
+        "arr": 553,
+        "dep": 553
+      }
+    ]
+  },
+  {
     "train_code": "C4866",
     "line_ids": [
       "ic:guangzhao",
@@ -6955,6 +7440,43 @@
         "station_name": "深圳",
         "arr": 571,
         "dep": 571
+      }
+    ]
+  },
+  {
+    "train_code": "G6505",
+    "line_ids": [
+      "ic:hk_g_guangshengg"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:广州南",
+        "station_name": "广州南",
+        "arr": 468,
+        "dep": 468
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:南沙北",
+        "station_name": "南沙北",
+        "arr": 482,
+        "dep": 486
+      },
+      {
+        "seq": 3,
+        "station_id": "rail:深圳北",
+        "station_name": "深圳北",
+        "arr": 507,
+        "dep": 512
+      },
+      {
+        "seq": 4,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 530,
+        "dep": 530
       }
     ]
   },
@@ -7443,6 +7965,36 @@
     ]
   },
   {
+    "train_code": "G5609",
+    "line_ids": [
+      "ic:hk_g_guangshengg"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:深圳北",
+        "station_name": "深圳北",
+        "arr": 475,
+        "dep": 475
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:福田",
+        "station_name": "福田",
+        "arr": 483,
+        "dep": 485
+      },
+      {
+        "seq": 3,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 499,
+        "dep": 499
+      }
+    ]
+  },
+  {
     "train_code": "S4721",
     "line_ids": [
       "ic:guangzhao",
@@ -7505,6 +8057,43 @@
         "station_name": "佛山西",
         "arr": 560,
         "dep": 560
+      }
+    ]
+  },
+  {
+    "train_code": "G5659",
+    "line_ids": [
+      "ic:hk_g_guangshengg"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:光明城",
+        "station_name": "光明城",
+        "arr": 474,
+        "dep": 476
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:深圳北",
+        "station_name": "深圳北",
+        "arr": 491,
+        "dep": 497
+      },
+      {
+        "seq": 3,
+        "station_id": "rail:福田",
+        "station_name": "福田",
+        "arr": 505,
+        "dep": 507
+      },
+      {
+        "seq": 4,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 522,
+        "dep": 522
       }
     ]
   },
@@ -7612,6 +8201,36 @@
     ]
   },
   {
+    "train_code": "G5603",
+    "line_ids": [
+      "ic:hk_g_guangshengg"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:深圳北",
+        "station_name": "深圳北",
+        "arr": 485,
+        "dep": 485
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:福田",
+        "station_name": "福田",
+        "arr": 493,
+        "dep": 495
+      },
+      {
+        "seq": 3,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 509,
+        "dep": 509
+      }
+    ]
+  },
+  {
     "train_code": "C7019",
     "line_ids": [
       "ic:guangshen"
@@ -7666,6 +8285,43 @@
         "station_name": "深圳",
         "arr": 581,
         "dep": 581
+      }
+    ]
+  },
+  {
+    "train_code": "G6080",
+    "line_ids": [
+      "ic:hk_g_guangzhoubei"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 487,
+        "dep": 487
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:深圳北",
+        "station_name": "深圳北",
+        "arr": 507,
+        "dep": 513
+      },
+      {
+        "seq": 3,
+        "station_id": "rail:广州南",
+        "station_name": "广州南",
+        "arr": 545,
+        "dep": 548
+      },
+      {
+        "seq": 4,
+        "station_id": "rail:广州北",
+        "station_name": "广州北",
+        "arr": 564,
+        "dep": 568
       }
     ]
   },
@@ -7854,6 +8510,59 @@
     ]
   },
   {
+    "train_code": "G5637",
+    "line_ids": [
+      "ic:hk_g_guangshengg"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:深圳北",
+        "station_name": "深圳北",
+        "arr": 492,
+        "dep": 492
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:福田",
+        "station_name": "福田",
+        "arr": 500,
+        "dep": 502
+      },
+      {
+        "seq": 3,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 516,
+        "dep": 516
+      }
+    ]
+  },
+  {
+    "train_code": "G5822",
+    "line_ids": [
+      "ic:hk_g_guangshengg"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 492,
+        "dep": 492
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:福田",
+        "station_name": "福田",
+        "arr": 506,
+        "dep": 506
+      }
+    ]
+  },
+  {
     "train_code": "C7016",
     "line_ids": [
       "ic:guangshen"
@@ -7938,6 +8647,66 @@
         "station_name": "广州白云",
         "arr": 541,
         "dep": 541
+      }
+    ]
+  },
+  {
+    "train_code": "G6517",
+    "line_ids": [
+      "ic:hk_g_guangshengg"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:广州南",
+        "station_name": "广州南",
+        "arr": 495,
+        "dep": 495
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:深圳北",
+        "station_name": "深圳北",
+        "arr": 531,
+        "dep": 538
+      },
+      {
+        "seq": 3,
+        "station_id": "rail:福田",
+        "station_name": "福田",
+        "arr": 546,
+        "dep": 548
+      },
+      {
+        "seq": 4,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 562,
+        "dep": 562
+      }
+    ]
+  },
+  {
+    "train_code": "G5626",
+    "line_ids": [
+      "ic:hk_g_guangshengg"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 497,
+        "dep": 497
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:深圳北",
+        "station_name": "深圳北",
+        "arr": 515,
+        "dep": 515
       }
     ]
   },
@@ -8089,6 +8858,43 @@
         "station_name": "广州",
         "arr": 582,
         "dep": 584
+      }
+    ]
+  },
+  {
+    "train_code": "G6582",
+    "line_ids": [
+      "ic:hk_g_guangshengg"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 502,
+        "dep": 502
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:深圳北",
+        "station_name": "深圳北",
+        "arr": 520,
+        "dep": 523
+      },
+      {
+        "seq": 3,
+        "station_id": "rail:南沙北",
+        "station_name": "南沙北",
+        "arr": 544,
+        "dep": 546
+      },
+      {
+        "seq": 4,
+        "station_id": "rail:广州南",
+        "station_name": "广州南",
+        "arr": 559,
+        "dep": 559
       }
     ]
   },
@@ -8871,6 +9677,57 @@
     ]
   },
   {
+    "train_code": "G6552",
+    "line_ids": [
+      "ic:hk_g_guangzhoudong"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 510,
+        "dep": 510
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:福田",
+        "station_name": "福田",
+        "arr": 524,
+        "dep": 527
+      },
+      {
+        "seq": 3,
+        "station_id": "rail:深圳北",
+        "station_name": "深圳北",
+        "arr": 536,
+        "dep": 540
+      },
+      {
+        "seq": 4,
+        "station_id": "rail:光明城",
+        "station_name": "光明城",
+        "arr": 552,
+        "dep": 554
+      },
+      {
+        "seq": 5,
+        "station_id": "rail:常平",
+        "station_name": "常平",
+        "arr": 572,
+        "dep": 574
+      },
+      {
+        "seq": 6,
+        "station_id": "rail:广州东",
+        "station_name": "广州东",
+        "arr": 608,
+        "dep": 608
+      }
+    ]
+  },
+  {
     "train_code": "C4796",
     "line_ids": [
       "ic:guangzhao",
@@ -9087,6 +9944,71 @@
         "station_name": "花都",
         "arr": 729,
         "dep": 729
+      }
+    ]
+  },
+  {
+    "train_code": "G6545",
+    "line_ids": [
+      "ic:hk_g_guangzhoudong"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:广州东",
+        "station_name": "广州东",
+        "arr": 513,
+        "dep": 513
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:广州新塘",
+        "station_name": "广州新塘",
+        "arr": 527,
+        "dep": 529
+      },
+      {
+        "seq": 3,
+        "station_id": "rail:东莞",
+        "station_name": "东莞",
+        "arr": 543,
+        "dep": 545
+      },
+      {
+        "seq": 4,
+        "station_id": "rail:常平",
+        "station_name": "常平",
+        "arr": 554,
+        "dep": 556
+      },
+      {
+        "seq": 5,
+        "station_id": "rail:东莞南",
+        "station_name": "东莞南",
+        "arr": 568,
+        "dep": 570
+      },
+      {
+        "seq": 6,
+        "station_id": "rail:深圳北",
+        "station_name": "深圳北",
+        "arr": 593,
+        "dep": 596
+      },
+      {
+        "seq": 7,
+        "station_id": "rail:福田",
+        "station_name": "福田",
+        "arr": 605,
+        "dep": 607
+      },
+      {
+        "seq": 8,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 621,
+        "dep": 621
       }
     ]
   },
@@ -9635,6 +10557,43 @@
     ]
   },
   {
+    "train_code": "G6527",
+    "line_ids": [
+      "ic:hk_g_guangshengg"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:广州南",
+        "station_name": "广州南",
+        "arr": 523,
+        "dep": 523
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:深圳北",
+        "station_name": "深圳北",
+        "arr": 561,
+        "dep": 565
+      },
+      {
+        "seq": 3,
+        "station_id": "rail:福田",
+        "station_name": "福田",
+        "arr": 573,
+        "dep": 575
+      },
+      {
+        "seq": 4,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 589,
+        "dep": 589
+      }
+    ]
+  },
+  {
     "train_code": "C8859",
     "line_ids": [
       "ic:ganshen"
@@ -9842,6 +10801,29 @@
     ]
   },
   {
+    "train_code": "G5821",
+    "line_ids": [
+      "ic:hk_g_guangshengg"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:福田",
+        "station_name": "福田",
+        "arr": 525,
+        "dep": 525
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 541,
+        "dep": 541
+      }
+    ]
+  },
+  {
     "train_code": "C7025",
     "line_ids": [
       "ic:guangshen"
@@ -9893,6 +10875,96 @@
     ]
   },
   {
+    "train_code": "G924",
+    "line_ids": [
+      "ic:hk_g_dongguannan"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 528,
+        "dep": 528
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:福田",
+        "station_name": "福田",
+        "arr": 542,
+        "dep": 544
+      },
+      {
+        "seq": 3,
+        "station_id": "rail:深圳北",
+        "station_name": "深圳北",
+        "arr": 552,
+        "dep": 558
+      },
+      {
+        "seq": 4,
+        "station_id": "rail:东莞南",
+        "station_name": "东莞南",
+        "arr": 574,
+        "dep": 576
+      }
+    ]
+  },
+  {
+    "train_code": "G5627",
+    "line_ids": [
+      "ic:hk_g_guangshengg"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:深圳北",
+        "station_name": "深圳北",
+        "arr": 533,
+        "dep": 533
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:福田",
+        "station_name": "福田",
+        "arr": 541,
+        "dep": 543
+      },
+      {
+        "seq": 3,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 557,
+        "dep": 557
+      }
+    ]
+  },
+  {
+    "train_code": "G5638",
+    "line_ids": [
+      "ic:hk_g_guangshengg"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 536,
+        "dep": 536
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:深圳北",
+        "station_name": "深圳北",
+        "arr": 556,
+        "dep": 556
+      }
+    ]
+  },
+  {
     "train_code": "C8006",
     "line_ids": [
       "ic:guangshen"
@@ -9926,6 +10998,101 @@
         "station_name": "广州白云",
         "arr": 623,
         "dep": 623
+      }
+    ]
+  },
+  {
+    "train_code": "G6579",
+    "line_ids": [
+      "ic:hk_g_guangshengg"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:广州南",
+        "station_name": "广州南",
+        "arr": 537,
+        "dep": 540
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:虎门",
+        "station_name": "虎门",
+        "arr": 557,
+        "dep": 559
+      },
+      {
+        "seq": 3,
+        "station_id": "rail:光明城",
+        "station_name": "光明城",
+        "arr": 572,
+        "dep": 576
+      },
+      {
+        "seq": 4,
+        "station_id": "rail:深圳北",
+        "station_name": "深圳北",
+        "arr": 586,
+        "dep": 591
+      },
+      {
+        "seq": 5,
+        "station_id": "rail:福田",
+        "station_name": "福田",
+        "arr": 599,
+        "dep": 601
+      },
+      {
+        "seq": 6,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 615,
+        "dep": 615
+      }
+    ]
+  },
+  {
+    "train_code": "G914/G915",
+    "line_ids": [
+      "ic:hk_g_guangshengg"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 542,
+        "dep": 542
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:福田",
+        "station_name": "福田",
+        "arr": 556,
+        "dep": 558
+      },
+      {
+        "seq": 3,
+        "station_id": "rail:深圳北",
+        "station_name": "深圳北",
+        "arr": 566,
+        "dep": 574
+      },
+      {
+        "seq": 4,
+        "station_id": "rail:虎门",
+        "station_name": "虎门",
+        "arr": 591,
+        "dep": 596
+      },
+      {
+        "seq": 5,
+        "station_id": "rail:广州南",
+        "station_name": "广州南",
+        "arr": 614,
+        "dep": 617
       }
     ]
   },
@@ -10219,6 +11386,43 @@
         "station_name": "惠州北",
         "arr": 711,
         "dep": 711
+      }
+    ]
+  },
+  {
+    "train_code": "G6510",
+    "line_ids": [
+      "ic:hk_g_guangshengg"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 548,
+        "dep": 548
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:福田",
+        "station_name": "福田",
+        "arr": 562,
+        "dep": 564
+      },
+      {
+        "seq": 3,
+        "station_id": "rail:深圳北",
+        "station_name": "深圳北",
+        "arr": 572,
+        "dep": 578
+      },
+      {
+        "seq": 4,
+        "station_id": "rail:广州南",
+        "station_name": "广州南",
+        "arr": 608,
+        "dep": 608
       }
     ]
   },
@@ -10609,6 +11813,36 @@
     ]
   },
   {
+    "train_code": "G6397",
+    "line_ids": [
+      "ic:hk_g_guangshengg"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:深圳北",
+        "station_name": "深圳北",
+        "arr": 550,
+        "dep": 555
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:福田",
+        "station_name": "福田",
+        "arr": 563,
+        "dep": 565
+      },
+      {
+        "seq": 3,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 579,
+        "dep": 579
+      }
+    ]
+  },
+  {
     "train_code": "S4733",
     "line_ids": [
       "ic:guangzhao",
@@ -10911,6 +12145,36 @@
     ]
   },
   {
+    "train_code": "G904",
+    "line_ids": [
+      "ic:hk_g_guangshengg"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 558,
+        "dep": 558
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:深圳北",
+        "station_name": "深圳北",
+        "arr": 576,
+        "dep": 581
+      },
+      {
+        "seq": 3,
+        "station_id": "rail:广州南",
+        "station_name": "广州南",
+        "arr": 618,
+        "dep": 621
+      }
+    ]
+  },
+  {
     "train_code": "C4876",
     "line_ids": [
       "ic:guangzhao",
@@ -11157,6 +12421,29 @@
         "station_name": "深圳北",
         "arr": 596,
         "dep": 604
+      }
+    ]
+  },
+  {
+    "train_code": "G5812",
+    "line_ids": [
+      "ic:hk_g_guangshengg"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 563,
+        "dep": 563
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:福田",
+        "station_name": "福田",
+        "arr": 577,
+        "dep": 577
       }
     ]
   },
@@ -11541,6 +12828,64 @@
     ]
   },
   {
+    "train_code": "G6554",
+    "line_ids": [
+      "ic:hk_g_guangzhoudong"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 568,
+        "dep": 568
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:深圳北",
+        "station_name": "深圳北",
+        "arr": 586,
+        "dep": 590
+      },
+      {
+        "seq": 3,
+        "station_id": "rail:光明城",
+        "station_name": "光明城",
+        "arr": 602,
+        "dep": 607
+      },
+      {
+        "seq": 4,
+        "station_id": "rail:东莞南",
+        "station_name": "东莞南",
+        "arr": 617,
+        "dep": 619
+      },
+      {
+        "seq": 5,
+        "station_id": "rail:常平",
+        "station_name": "常平",
+        "arr": 631,
+        "dep": 633
+      },
+      {
+        "seq": 6,
+        "station_id": "rail:广州新塘",
+        "station_name": "广州新塘",
+        "arr": 654,
+        "dep": 656
+      },
+      {
+        "seq": 7,
+        "station_id": "rail:广州东",
+        "station_name": "广州东",
+        "arr": 671,
+        "dep": 671
+      }
+    ]
+  },
+  {
     "train_code": "C6814/C6815",
     "line_ids": [
       "ic:guangshen",
@@ -11582,6 +12927,101 @@
         "station_name": "广州东",
         "arr": 643,
         "dep": 643
+      }
+    ]
+  },
+  {
+    "train_code": "G5617",
+    "line_ids": [
+      "ic:hk_g_guangshengg"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:深圳北",
+        "station_name": "深圳北",
+        "arr": 570,
+        "dep": 570
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:福田",
+        "station_name": "福田",
+        "arr": 578,
+        "dep": 585
+      },
+      {
+        "seq": 3,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 600,
+        "dep": 600
+      }
+    ]
+  },
+  {
+    "train_code": "G6565",
+    "line_ids": [
+      "ic:hk_g_guangzhoudong"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:广州东",
+        "station_name": "广州东",
+        "arr": 570,
+        "dep": 570
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:广州新塘",
+        "station_name": "广州新塘",
+        "arr": 584,
+        "dep": 586
+      },
+      {
+        "seq": 3,
+        "station_id": "rail:东莞",
+        "station_name": "东莞",
+        "arr": 600,
+        "dep": 602
+      },
+      {
+        "seq": 4,
+        "station_id": "rail:常平",
+        "station_name": "常平",
+        "arr": 611,
+        "dep": 613
+      },
+      {
+        "seq": 5,
+        "station_id": "rail:东莞南",
+        "station_name": "东莞南",
+        "arr": 626,
+        "dep": 628
+      },
+      {
+        "seq": 6,
+        "station_id": "rail:深圳北",
+        "station_name": "深圳北",
+        "arr": 650,
+        "dep": 654
+      },
+      {
+        "seq": 7,
+        "station_id": "rail:福田",
+        "station_name": "福田",
+        "arr": 662,
+        "dep": 664
+      },
+      {
+        "seq": 8,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 678,
+        "dep": 678
       }
     ]
   },
@@ -12033,6 +13473,52 @@
     ]
   },
   {
+    "train_code": "G5628",
+    "line_ids": [
+      "ic:hk_g_guangshengg"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 575,
+        "dep": 575
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:深圳北",
+        "station_name": "深圳北",
+        "arr": 593,
+        "dep": 593
+      }
+    ]
+  },
+  {
+    "train_code": "G5639",
+    "line_ids": [
+      "ic:hk_g_guangshengg"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:深圳北",
+        "station_name": "深圳北",
+        "arr": 575,
+        "dep": 575
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 595,
+        "dep": 595
+      }
+    ]
+  },
+  {
     "train_code": "S4762/S4763",
     "line_ids": [
       "ic:guihui",
@@ -12204,6 +13690,87 @@
         "station_name": "白云机场北",
         "arr": 676,
         "dep": 676
+      }
+    ]
+  },
+  {
+    "train_code": "G6581",
+    "line_ids": [
+      "ic:hk_g_guangshengg"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:广州南",
+        "station_name": "广州南",
+        "arr": 579,
+        "dep": 579
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:深圳北",
+        "station_name": "深圳北",
+        "arr": 609,
+        "dep": 615
+      },
+      {
+        "seq": 3,
+        "station_id": "rail:福田",
+        "station_name": "福田",
+        "arr": 623,
+        "dep": 625
+      },
+      {
+        "seq": 4,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 639,
+        "dep": 639
+      }
+    ]
+  },
+  {
+    "train_code": "G6518",
+    "line_ids": [
+      "ic:hk_g_guangshengg"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 580,
+        "dep": 580
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:深圳北",
+        "station_name": "深圳北",
+        "arr": 600,
+        "dep": 605
+      },
+      {
+        "seq": 3,
+        "station_id": "rail:虎门",
+        "station_name": "虎门",
+        "arr": 622,
+        "dep": 629
+      },
+      {
+        "seq": 4,
+        "station_id": "rail:南沙北",
+        "station_name": "南沙北",
+        "arr": 638,
+        "dep": 643
+      },
+      {
+        "seq": 5,
+        "station_id": "rail:广州南",
+        "station_name": "广州南",
+        "arr": 658,
+        "dep": 658
       }
     ]
   },
@@ -12415,6 +13982,43 @@
         "station_name": "深圳",
         "arr": 703,
         "dep": 703
+      }
+    ]
+  },
+  {
+    "train_code": "G6113",
+    "line_ids": [
+      "ic:hk_g_guangshengg"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:广州南",
+        "station_name": "广州南",
+        "arr": 584,
+        "dep": 589
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:南沙北",
+        "station_name": "南沙北",
+        "arr": 602,
+        "dep": 604
+      },
+      {
+        "seq": 3,
+        "station_id": "rail:深圳北",
+        "station_name": "深圳北",
+        "arr": 627,
+        "dep": 630
+      },
+      {
+        "seq": 4,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 651,
+        "dep": 651
       }
     ]
   },
@@ -12644,6 +14248,29 @@
         "station_name": "广州南",
         "arr": 663,
         "dep": 663
+      }
+    ]
+  },
+  {
+    "train_code": "G5811",
+    "line_ids": [
+      "ic:hk_g_guangshengg"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:福田",
+        "station_name": "福田",
+        "arr": 593,
+        "dep": 593
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 607,
+        "dep": 607
       }
     ]
   },
@@ -13516,6 +15143,50 @@
     ]
   },
   {
+    "train_code": "G918",
+    "line_ids": [
+      "ic:hk_g_guangshengg"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 602,
+        "dep": 602
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:深圳北",
+        "station_name": "深圳北",
+        "arr": 621,
+        "dep": 627
+      },
+      {
+        "seq": 3,
+        "station_id": "rail:光明城",
+        "station_name": "光明城",
+        "arr": 636,
+        "dep": 638
+      },
+      {
+        "seq": 4,
+        "station_id": "rail:虎门",
+        "station_name": "虎门",
+        "arr": 651,
+        "dep": 653
+      },
+      {
+        "seq": 5,
+        "station_id": "rail:广州南",
+        "station_name": "广州南",
+        "arr": 670,
+        "dep": 673
+      }
+    ]
+  },
+  {
     "train_code": "S4706",
     "line_ids": [
       "ic:guangqing"
@@ -13839,6 +15510,75 @@
     ]
   },
   {
+    "train_code": "G5629",
+    "line_ids": [
+      "ic:hk_g_guangshengg"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:深圳北",
+        "station_name": "深圳北",
+        "arr": 610,
+        "dep": 610
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 628,
+        "dep": 628
+      }
+    ]
+  },
+  {
+    "train_code": "G5640",
+    "line_ids": [
+      "ic:hk_g_guangshengg"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 613,
+        "dep": 613
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:深圳北",
+        "station_name": "深圳北",
+        "arr": 631,
+        "dep": 631
+      }
+    ]
+  },
+  {
+    "train_code": "G6503",
+    "line_ids": [
+      "ic:hk_g_guangshengg"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:广州南",
+        "station_name": "广州南",
+        "arr": 614,
+        "dep": 614
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 661,
+        "dep": 661
+      }
+    ]
+  },
+  {
     "train_code": "C7140/C7137",
     "line_ids": [
       "ic:guangshen"
@@ -13893,6 +15633,43 @@
         "station_name": "广州",
         "arr": 702,
         "dep": 705
+      }
+    ]
+  },
+  {
+    "train_code": "G6048/G6045",
+    "line_ids": [
+      "ic:hk_g_guangshengg"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 618,
+        "dep": 618
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:福田",
+        "station_name": "福田",
+        "arr": 632,
+        "dep": 635
+      },
+      {
+        "seq": 3,
+        "station_id": "rail:深圳北",
+        "station_name": "深圳北",
+        "arr": 643,
+        "dep": 647
+      },
+      {
+        "seq": 4,
+        "station_id": "rail:广州南",
+        "station_name": "广州南",
+        "arr": 684,
+        "dep": 694
       }
     ]
   },
@@ -14091,6 +15868,29 @@
     ]
   },
   {
+    "train_code": "G5816",
+    "line_ids": [
+      "ic:hk_g_guangshengg"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 623,
+        "dep": 623
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:福田",
+        "station_name": "福田",
+        "arr": 637,
+        "dep": 637
+      }
+    ]
+  },
+  {
     "train_code": "C4964",
     "line_ids": [
       "ic:suishen"
@@ -14257,6 +16057,124 @@
         "station_name": "竹料",
         "arr": 762,
         "dep": 762
+      }
+    ]
+  },
+  {
+    "train_code": "G6553",
+    "line_ids": [
+      "ic:hk_g_guangzhoudong"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:广州东",
+        "station_name": "广州东",
+        "arr": 624,
+        "dep": 624
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:广州新塘",
+        "station_name": "广州新塘",
+        "arr": 638,
+        "dep": 640
+      },
+      {
+        "seq": 3,
+        "station_id": "rail:常平",
+        "station_name": "常平",
+        "arr": 663,
+        "dep": 665
+      },
+      {
+        "seq": 4,
+        "station_id": "rail:东莞南",
+        "station_name": "东莞南",
+        "arr": 679,
+        "dep": 681
+      },
+      {
+        "seq": 5,
+        "station_id": "rail:深圳北",
+        "station_name": "深圳北",
+        "arr": 702,
+        "dep": 706
+      },
+      {
+        "seq": 6,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 725,
+        "dep": 725
+      }
+    ]
+  },
+  {
+    "train_code": "G6511",
+    "line_ids": [
+      "ic:hk_g_guangshengg"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:广州南",
+        "station_name": "广州南",
+        "arr": 628,
+        "dep": 628
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:深圳北",
+        "station_name": "深圳北",
+        "arr": 665,
+        "dep": 670
+      },
+      {
+        "seq": 3,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 689,
+        "dep": 689
+      }
+    ]
+  },
+  {
+    "train_code": "G6528",
+    "line_ids": [
+      "ic:hk_g_guangshengg"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 629,
+        "dep": 629
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:福田",
+        "station_name": "福田",
+        "arr": 643,
+        "dep": 645
+      },
+      {
+        "seq": 3,
+        "station_id": "rail:深圳北",
+        "station_name": "深圳北",
+        "arr": 654,
+        "dep": 658
+      },
+      {
+        "seq": 4,
+        "station_id": "rail:广州南",
+        "station_name": "广州南",
+        "arr": 688,
+        "dep": 688
       }
     ]
   },
@@ -14458,6 +16376,140 @@
     ]
   },
   {
+    "train_code": "G5619",
+    "line_ids": [
+      "ic:hk_g_guangshengg"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:深圳北",
+        "station_name": "深圳北",
+        "arr": 635,
+        "dep": 635
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 656,
+        "dep": 656
+      }
+    ]
+  },
+  {
+    "train_code": "G6534",
+    "line_ids": [
+      "ic:hk_g_guangshengg"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 635,
+        "dep": 635
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:福田",
+        "station_name": "福田",
+        "arr": 649,
+        "dep": 655
+      },
+      {
+        "seq": 3,
+        "station_id": "rail:深圳北",
+        "station_name": "深圳北",
+        "arr": 663,
+        "dep": 666
+      },
+      {
+        "seq": 4,
+        "station_id": "rail:广州南",
+        "station_name": "广州南",
+        "arr": 702,
+        "dep": 702
+      }
+    ]
+  },
+  {
+    "train_code": "G6572/G6573",
+    "line_ids": [
+      "ic:hk_g_shenzhenpingshan"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:深圳坪山",
+        "station_name": "深圳坪山",
+        "arr": 634,
+        "dep": 636
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:深圳北",
+        "station_name": "深圳北",
+        "arr": 655,
+        "dep": 665
+      },
+      {
+        "seq": 3,
+        "station_id": "rail:福田",
+        "station_name": "福田",
+        "arr": 673,
+        "dep": 679
+      },
+      {
+        "seq": 4,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 694,
+        "dep": 694
+      }
+    ]
+  },
+  {
+    "train_code": "G6539",
+    "line_ids": [
+      "ic:hk_g_guangshengg"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:广州南",
+        "station_name": "广州南",
+        "arr": 637,
+        "dep": 637
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:深圳北",
+        "station_name": "深圳北",
+        "arr": 673,
+        "dep": 676
+      },
+      {
+        "seq": 3,
+        "station_id": "rail:福田",
+        "station_name": "福田",
+        "arr": 684,
+        "dep": 686
+      },
+      {
+        "seq": 4,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 700,
+        "dep": 700
+      }
+    ]
+  },
+  {
     "train_code": "C7036",
     "line_ids": [
       "ic:guangshen"
@@ -14505,6 +16557,64 @@
         "station_name": "广州白云",
         "arr": 726,
         "dep": 726
+      }
+    ]
+  },
+  {
+    "train_code": "G6546",
+    "line_ids": [
+      "ic:hk_g_guangzhoudong"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 640,
+        "dep": 640
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:深圳北",
+        "station_name": "深圳北",
+        "arr": 659,
+        "dep": 662
+      },
+      {
+        "seq": 3,
+        "station_id": "rail:东莞南",
+        "station_name": "东莞南",
+        "arr": 680,
+        "dep": 682
+      },
+      {
+        "seq": 4,
+        "station_id": "rail:常平",
+        "station_name": "常平",
+        "arr": 693,
+        "dep": 695
+      },
+      {
+        "seq": 5,
+        "station_id": "rail:东莞",
+        "station_name": "东莞",
+        "arr": 704,
+        "dep": 706
+      },
+      {
+        "seq": 6,
+        "station_id": "rail:广州新塘",
+        "station_name": "广州新塘",
+        "arr": 719,
+        "dep": 721
+      },
+      {
+        "seq": 7,
+        "station_id": "rail:广州东",
+        "station_name": "广州东",
+        "arr": 736,
+        "dep": 736
       }
     ]
   },
@@ -14903,6 +17013,36 @@
     ]
   },
   {
+    "train_code": "G5630",
+    "line_ids": [
+      "ic:hk_g_guangshengg"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 646,
+        "dep": 646
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:福田",
+        "station_name": "福田",
+        "arr": 660,
+        "dep": 662
+      },
+      {
+        "seq": 3,
+        "station_id": "rail:深圳北",
+        "station_name": "深圳北",
+        "arr": 670,
+        "dep": 670
+      }
+    ]
+  },
+  {
     "train_code": "C8857",
     "line_ids": [
       "ic:ganshen"
@@ -14952,6 +17092,36 @@
         "station_name": "清城",
         "arr": 681,
         "dep": 681
+      }
+    ]
+  },
+  {
+    "train_code": "G5641",
+    "line_ids": [
+      "ic:hk_g_guangshengg"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:深圳北",
+        "station_name": "深圳北",
+        "arr": 649,
+        "dep": 649
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:福田",
+        "station_name": "福田",
+        "arr": 657,
+        "dep": 659
+      },
+      {
+        "seq": 3,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 673,
+        "dep": 673
       }
     ]
   },
@@ -15385,6 +17555,36 @@
     ]
   },
   {
+    "train_code": "G6515",
+    "line_ids": [
+      "ic:hk_g_guangshengg"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:广州南",
+        "station_name": "广州南",
+        "arr": 652,
+        "dep": 652
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:深圳北",
+        "station_name": "深圳北",
+        "arr": 688,
+        "dep": 696
+      },
+      {
+        "seq": 3,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 716,
+        "dep": 716
+      }
+    ]
+  },
+  {
     "train_code": "C4891",
     "line_ids": [
       "ic:guangzhao",
@@ -15601,6 +17801,29 @@
         "station_name": "肇庆",
         "arr": 865,
         "dep": 865
+      }
+    ]
+  },
+  {
+    "train_code": "G5815",
+    "line_ids": [
+      "ic:hk_g_guangshengg"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:福田",
+        "station_name": "福田",
+        "arr": 654,
+        "dep": 654
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 668,
+        "dep": 668
       }
     ]
   },
@@ -15976,6 +18199,36 @@
         "station_name": "竹料",
         "arr": 806,
         "dep": 806
+      }
+    ]
+  },
+  {
+    "train_code": "G6584",
+    "line_ids": [
+      "ic:hk_g_guangshengg"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 662,
+        "dep": 662
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:深圳北",
+        "station_name": "深圳北",
+        "arr": 680,
+        "dep": 684
+      },
+      {
+        "seq": 3,
+        "station_id": "rail:广州南",
+        "station_name": "广州南",
+        "arr": 714,
+        "dep": 714
       }
     ]
   },
@@ -16458,6 +18711,36 @@
     ]
   },
   {
+    "train_code": "G908/G909",
+    "line_ids": [
+      "ic:hk_g_guangshengg"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 674,
+        "dep": 674
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:深圳北",
+        "station_name": "深圳北",
+        "arr": 692,
+        "dep": 697
+      },
+      {
+        "seq": 3,
+        "station_id": "rail:广州南",
+        "station_name": "广州南",
+        "arr": 726,
+        "dep": 732
+      }
+    ]
+  },
+  {
     "train_code": "C4842",
     "line_ids": [
       "ic:guihui",
@@ -16563,6 +18846,50 @@
         "station_name": "白云机场北",
         "arr": 770,
         "dep": 770
+      }
+    ]
+  },
+  {
+    "train_code": "G6519",
+    "line_ids": [
+      "ic:hk_g_guangshengg"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:广州南",
+        "station_name": "广州南",
+        "arr": 675,
+        "dep": 675
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:光明城",
+        "station_name": "光明城",
+        "arr": 701,
+        "dep": 703
+      },
+      {
+        "seq": 3,
+        "station_id": "rail:深圳北",
+        "station_name": "深圳北",
+        "arr": 713,
+        "dep": 716
+      },
+      {
+        "seq": 4,
+        "station_id": "rail:福田",
+        "station_name": "福田",
+        "arr": 724,
+        "dep": 726
+      },
+      {
+        "seq": 5,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 740,
+        "dep": 740
       }
     ]
   },
@@ -16673,6 +19000,59 @@
         "station_name": "广州白云",
         "arr": 791,
         "dep": 791
+      }
+    ]
+  },
+  {
+    "train_code": "G382",
+    "line_ids": [
+      "ic:hk_g_guangshengg"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 679,
+        "dep": 679
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:深圳北",
+        "station_name": "深圳北",
+        "arr": 698,
+        "dep": 701
+      },
+      {
+        "seq": 3,
+        "station_id": "rail:广州南",
+        "station_name": "广州南",
+        "arr": 730,
+        "dep": 733
+      }
+    ]
+  },
+  {
+    "train_code": "G5818",
+    "line_ids": [
+      "ic:hk_g_guangshengg"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 685,
+        "dep": 685
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:福田",
+        "station_name": "福田",
+        "arr": 699,
+        "dep": 699
       }
     ]
   },
@@ -17070,6 +19450,110 @@
     ]
   },
   {
+    "train_code": "G5642",
+    "line_ids": [
+      "ic:hk_g_guangshengg"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 690,
+        "dep": 690
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:深圳北",
+        "station_name": "深圳北",
+        "arr": 708,
+        "dep": 708
+      }
+    ]
+  },
+  {
+    "train_code": "G5631",
+    "line_ids": [
+      "ic:hk_g_guangshengg"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:深圳北",
+        "station_name": "深圳北",
+        "arr": 691,
+        "dep": 691
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 711,
+        "dep": 711
+      }
+    ]
+  },
+  {
+    "train_code": "G6555",
+    "line_ids": [
+      "ic:hk_g_guangzhoudong"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:广州东",
+        "station_name": "广州东",
+        "arr": 692,
+        "dep": 692
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:广州新塘",
+        "station_name": "广州新塘",
+        "arr": 706,
+        "dep": 708
+      },
+      {
+        "seq": 3,
+        "station_id": "rail:东莞",
+        "station_name": "东莞",
+        "arr": 722,
+        "dep": 724
+      },
+      {
+        "seq": 4,
+        "station_id": "rail:常平",
+        "station_name": "常平",
+        "arr": 733,
+        "dep": 735
+      },
+      {
+        "seq": 5,
+        "station_id": "rail:东莞南",
+        "station_name": "东莞南",
+        "arr": 747,
+        "dep": 754
+      },
+      {
+        "seq": 6,
+        "station_id": "rail:深圳北",
+        "station_name": "深圳北",
+        "arr": 776,
+        "dep": 779
+      },
+      {
+        "seq": 7,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 798,
+        "dep": 798
+      }
+    ]
+  },
+  {
     "train_code": "C8011",
     "line_ids": [
       "ic:guangshen"
@@ -17353,6 +19837,29 @@
         "station_name": "花都",
         "arr": 910,
         "dep": 910
+      }
+    ]
+  },
+  {
+    "train_code": "G902",
+    "line_ids": [
+      "ic:hk_g_guangshengg"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 695,
+        "dep": 695
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:深圳北",
+        "station_name": "深圳北",
+        "arr": 714,
+        "dep": 717
       }
     ]
   },
@@ -17786,6 +20293,87 @@
     ]
   },
   {
+    "train_code": "G6568",
+    "line_ids": [
+      "ic:hk_g_guangzhoudong"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 701,
+        "dep": 701
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:深圳北",
+        "station_name": "深圳北",
+        "arr": 719,
+        "dep": 722
+      },
+      {
+        "seq": 3,
+        "station_id": "rail:东莞南",
+        "station_name": "东莞南",
+        "arr": 740,
+        "dep": 742
+      },
+      {
+        "seq": 4,
+        "station_id": "rail:常平",
+        "station_name": "常平",
+        "arr": 754,
+        "dep": 756
+      },
+      {
+        "seq": 5,
+        "station_id": "rail:广州新塘",
+        "station_name": "广州新塘",
+        "arr": 777,
+        "dep": 779
+      },
+      {
+        "seq": 6,
+        "station_id": "rail:广州东",
+        "station_name": "广州东",
+        "arr": 793,
+        "dep": 793
+      }
+    ]
+  },
+  {
+    "train_code": "G6529",
+    "line_ids": [
+      "ic:hk_g_guangshengg"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:广州南",
+        "station_name": "广州南",
+        "arr": 706,
+        "dep": 706
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:深圳北",
+        "station_name": "深圳北",
+        "arr": 743,
+        "dep": 746
+      },
+      {
+        "seq": 3,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 764,
+        "dep": 764
+      }
+    ]
+  },
+  {
     "train_code": "C7044",
     "line_ids": [
       "ic:guangshen"
@@ -17840,6 +20428,36 @@
         "station_name": "广州北",
         "arr": 831,
         "dep": 831
+      }
+    ]
+  },
+  {
+    "train_code": "G906",
+    "line_ids": [
+      "ic:hk_g_guangshengg"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 712,
+        "dep": 712
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:深圳北",
+        "station_name": "深圳北",
+        "arr": 732,
+        "dep": 737
+      },
+      {
+        "seq": 3,
+        "station_id": "rail:广州南",
+        "station_name": "广州南",
+        "arr": 768,
+        "dep": 771
       }
     ]
   },
@@ -18048,6 +20666,29 @@
     ]
   },
   {
+    "train_code": "G5817",
+    "line_ids": [
+      "ic:hk_g_guangshengg"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:福田",
+        "station_name": "福田",
+        "arr": 717,
+        "dep": 717
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 732,
+        "dep": 732
+      }
+    ]
+  },
+  {
     "train_code": "C4852",
     "line_ids": [
       "ic:guihui",
@@ -18153,6 +20794,36 @@
         "station_name": "白云机场北",
         "arr": 806,
         "dep": 806
+      }
+    ]
+  },
+  {
+    "train_code": "G6574/G6571",
+    "line_ids": [
+      "ic:hk_g_shenzhenpingshan"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 718,
+        "dep": 718
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:深圳北",
+        "station_name": "深圳北",
+        "arr": 736,
+        "dep": 749
+      },
+      {
+        "seq": 3,
+        "station_id": "rail:深圳坪山",
+        "station_name": "深圳坪山",
+        "arr": 766,
+        "dep": 768
       }
     ]
   },
@@ -18541,6 +21212,43 @@
     ]
   },
   {
+    "train_code": "G6540",
+    "line_ids": [
+      "ic:hk_g_guangshengg"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 723,
+        "dep": 723
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:深圳北",
+        "station_name": "深圳北",
+        "arr": 742,
+        "dep": 746
+      },
+      {
+        "seq": 3,
+        "station_id": "rail:虎门",
+        "station_name": "虎门",
+        "arr": 763,
+        "dep": 765
+      },
+      {
+        "seq": 4,
+        "station_id": "rail:广州南",
+        "station_name": "广州南",
+        "arr": 782,
+        "dep": 782
+      }
+    ]
+  },
+  {
     "train_code": "C7293",
     "line_ids": [
       "ic:ganshen"
@@ -18560,6 +21268,29 @@
         "station_name": "深圳北",
         "arr": 750,
         "dep": 750
+      }
+    ]
+  },
+  {
+    "train_code": "G5643",
+    "line_ids": [
+      "ic:hk_g_guangshengg"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:深圳北",
+        "station_name": "深圳北",
+        "arr": 729,
+        "dep": 729
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 747,
+        "dep": 747
       }
     ]
   },
@@ -18895,6 +21626,89 @@
     ]
   },
   {
+    "train_code": "G5632",
+    "line_ids": [
+      "ic:hk_g_guangshengg"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 733,
+        "dep": 733
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:深圳北",
+        "station_name": "深圳北",
+        "arr": 751,
+        "dep": 751
+      }
+    ]
+  },
+  {
+    "train_code": "G6535",
+    "line_ids": [
+      "ic:hk_g_guangshengg"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:广州南",
+        "station_name": "广州南",
+        "arr": 733,
+        "dep": 733
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:光明城",
+        "station_name": "光明城",
+        "arr": 759,
+        "dep": 761
+      },
+      {
+        "seq": 3,
+        "station_id": "rail:深圳北",
+        "station_name": "深圳北",
+        "arr": 771,
+        "dep": 774
+      },
+      {
+        "seq": 4,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 793,
+        "dep": 793
+      }
+    ]
+  },
+  {
+    "train_code": "G6389",
+    "line_ids": [
+      "ic:hk_g_guangshengg"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:深圳北",
+        "station_name": "深圳北",
+        "arr": 731,
+        "dep": 735
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 753,
+        "dep": 753
+      }
+    ]
+  },
+  {
     "train_code": "S4709",
     "line_ids": [
       "ic:guangqing"
@@ -18921,6 +21735,36 @@
         "station_name": "清城",
         "arr": 769,
         "dep": 769
+      }
+    ]
+  },
+  {
+    "train_code": "G6516",
+    "line_ids": [
+      "ic:hk_g_guangshengg"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 738,
+        "dep": 738
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:深圳北",
+        "station_name": "深圳北",
+        "arr": 756,
+        "dep": 759
+      },
+      {
+        "seq": 3,
+        "station_id": "rail:广州南",
+        "station_name": "广州南",
+        "arr": 795,
+        "dep": 795
       }
     ]
   },
@@ -19638,6 +22482,101 @@
     ]
   },
   {
+    "train_code": "G6583",
+    "line_ids": [
+      "ic:hk_g_guangshengg"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:广州南",
+        "station_name": "广州南",
+        "arr": 742,
+        "dep": 742
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:南沙北",
+        "station_name": "南沙北",
+        "arr": 755,
+        "dep": 760
+      },
+      {
+        "seq": 3,
+        "station_id": "rail:光明城",
+        "station_name": "光明城",
+        "arr": 777,
+        "dep": 779
+      },
+      {
+        "seq": 4,
+        "station_id": "rail:深圳北",
+        "station_name": "深圳北",
+        "arr": 789,
+        "dep": 792
+      },
+      {
+        "seq": 5,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 811,
+        "dep": 811
+      }
+    ]
+  },
+  {
+    "train_code": "G6556",
+    "line_ids": [
+      "ic:hk_g_guangzhoudong"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 743,
+        "dep": 743
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:深圳北",
+        "station_name": "深圳北",
+        "arr": 761,
+        "dep": 766
+      },
+      {
+        "seq": 3,
+        "station_id": "rail:东莞南",
+        "station_name": "东莞南",
+        "arr": 786,
+        "dep": 788
+      },
+      {
+        "seq": 4,
+        "station_id": "rail:常平",
+        "station_name": "常平",
+        "arr": 801,
+        "dep": 808
+      },
+      {
+        "seq": 5,
+        "station_id": "rail:东莞",
+        "station_name": "东莞",
+        "arr": 818,
+        "dep": 824
+      },
+      {
+        "seq": 6,
+        "station_id": "rail:广州东",
+        "station_name": "广州东",
+        "arr": 851,
+        "dep": 851
+      }
+    ]
+  },
+  {
     "train_code": "S4764/S4765",
     "line_ids": [
       "ic:guihui",
@@ -20311,6 +23250,29 @@
     ]
   },
   {
+    "train_code": "G5858",
+    "line_ids": [
+      "ic:hk_g_guangshengg"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 754,
+        "dep": 754
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:福田",
+        "station_name": "福田",
+        "arr": 768,
+        "dep": 768
+      }
+    ]
+  },
+  {
     "train_code": "S4735",
     "line_ids": [
       "ic:guangzhao",
@@ -20373,6 +23335,124 @@
         "station_name": "佛山西",
         "arr": 837,
         "dep": 837
+      }
+    ]
+  },
+  {
+    "train_code": "G6547",
+    "line_ids": [
+      "ic:hk_g_guangzhoudong"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:广州东",
+        "station_name": "广州东",
+        "arr": 758,
+        "dep": 758
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:东莞南",
+        "station_name": "东莞南",
+        "arr": 801,
+        "dep": 803
+      },
+      {
+        "seq": 3,
+        "station_id": "rail:深圳北",
+        "station_name": "深圳北",
+        "arr": 823,
+        "dep": 828
+      },
+      {
+        "seq": 4,
+        "station_id": "rail:福田",
+        "station_name": "福田",
+        "arr": 836,
+        "dep": 839
+      },
+      {
+        "seq": 5,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 853,
+        "dep": 853
+      }
+    ]
+  },
+  {
+    "train_code": "G6520",
+    "line_ids": [
+      "ic:hk_g_guangshengg"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 759,
+        "dep": 759
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:深圳北",
+        "station_name": "深圳北",
+        "arr": 777,
+        "dep": 780
+      },
+      {
+        "seq": 3,
+        "station_id": "rail:虎门",
+        "station_name": "虎门",
+        "arr": 797,
+        "dep": 799
+      },
+      {
+        "seq": 4,
+        "station_id": "rail:广州南",
+        "station_name": "广州南",
+        "arr": 817,
+        "dep": 817
+      }
+    ]
+  },
+  {
+    "train_code": "G6589",
+    "line_ids": [
+      "ic:hk_g_dongguannan"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:东莞南",
+        "station_name": "东莞南",
+        "arr": 758,
+        "dep": 760
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:深圳北",
+        "station_name": "深圳北",
+        "arr": 780,
+        "dep": 785
+      },
+      {
+        "seq": 3,
+        "station_id": "rail:福田",
+        "station_name": "福田",
+        "arr": 793,
+        "dep": 801
+      },
+      {
+        "seq": 4,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 817,
+        "dep": 817
       }
     ]
   },
@@ -20548,6 +23628,36 @@
         "station_name": "白云机场北",
         "arr": 860,
         "dep": 860
+      }
+    ]
+  },
+  {
+    "train_code": "G5644",
+    "line_ids": [
+      "ic:hk_g_guangshengg"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 766,
+        "dep": 766
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:福田",
+        "station_name": "福田",
+        "arr": 780,
+        "dep": 782
+      },
+      {
+        "seq": 3,
+        "station_id": "rail:深圳北",
+        "station_name": "深圳北",
+        "arr": 790,
+        "dep": 790
       }
     ]
   },
@@ -20736,6 +23846,29 @@
     ]
   },
   {
+    "train_code": "G5633",
+    "line_ids": [
+      "ic:hk_g_guangshengg"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:深圳北",
+        "station_name": "深圳北",
+        "arr": 768,
+        "dep": 768
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 786,
+        "dep": 786
+      }
+    ]
+  },
+  {
     "train_code": "C7146/C7147",
     "line_ids": [
       "ic:guangshen"
@@ -20783,6 +23916,36 @@
         "station_name": "深圳",
         "arr": 857,
         "dep": 857
+      }
+    ]
+  },
+  {
+    "train_code": "G6392",
+    "line_ids": [
+      "ic:hk_g_dongguannan"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 775,
+        "dep": 775
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:深圳北",
+        "station_name": "深圳北",
+        "arr": 794,
+        "dep": 797
+      },
+      {
+        "seq": 3,
+        "station_id": "rail:东莞南",
+        "station_name": "东莞南",
+        "arr": 813,
+        "dep": 815
       }
     ]
   },
@@ -22034,6 +25197,29 @@
     ]
   },
   {
+    "train_code": "G5857",
+    "line_ids": [
+      "ic:hk_g_guangshengg"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:福田",
+        "station_name": "福田",
+        "arr": 789,
+        "dep": 789
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 803,
+        "dep": 803
+      }
+    ]
+  },
+  {
     "train_code": "C4843",
     "line_ids": [
       "ic:guihui",
@@ -22190,6 +25376,43 @@
         "station_name": "广州白云",
         "arr": 881,
         "dep": 881
+      }
+    ]
+  },
+  {
+    "train_code": "G6530",
+    "line_ids": [
+      "ic:hk_g_guangshengg"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 795,
+        "dep": 795
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:福田",
+        "station_name": "福田",
+        "arr": 809,
+        "dep": 811
+      },
+      {
+        "seq": 3,
+        "station_id": "rail:深圳北",
+        "station_name": "深圳北",
+        "arr": 820,
+        "dep": 826
+      },
+      {
+        "seq": 4,
+        "station_id": "rail:广州南",
+        "station_name": "广州南",
+        "arr": 863,
+        "dep": 863
       }
     ]
   },
@@ -22352,6 +25575,103 @@
     ]
   },
   {
+    "train_code": "G6507",
+    "line_ids": [
+      "ic:hk_g_guangshengg"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:广州南",
+        "station_name": "广州南",
+        "arr": 800,
+        "dep": 800
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:南沙北",
+        "station_name": "南沙北",
+        "arr": 813,
+        "dep": 819
+      },
+      {
+        "seq": 3,
+        "station_id": "rail:虎门",
+        "station_name": "虎门",
+        "arr": 828,
+        "dep": 830
+      },
+      {
+        "seq": 4,
+        "station_id": "rail:深圳北",
+        "station_name": "深圳北",
+        "arr": 847,
+        "dep": 852
+      },
+      {
+        "seq": 5,
+        "station_id": "rail:福田",
+        "station_name": "福田",
+        "arr": 860,
+        "dep": 862
+      },
+      {
+        "seq": 6,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 877,
+        "dep": 877
+      }
+    ]
+  },
+  {
+    "train_code": "G5808",
+    "line_ids": [
+      "ic:hk_g_guangshengg"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 804,
+        "dep": 804
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:福田",
+        "station_name": "福田",
+        "arr": 818,
+        "dep": 818
+      }
+    ]
+  },
+  {
+    "train_code": "G5645",
+    "line_ids": [
+      "ic:hk_g_guangshengg"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:深圳北",
+        "station_name": "深圳北",
+        "arr": 806,
+        "dep": 806
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 824,
+        "dep": 824
+      }
+    ]
+  },
+  {
     "train_code": "C8015",
     "line_ids": [
       "ic:guangshen"
@@ -22385,6 +25705,50 @@
         "station_name": "深圳",
         "arr": 897,
         "dep": 897
+      }
+    ]
+  },
+  {
+    "train_code": "G6536",
+    "line_ids": [
+      "ic:hk_g_guangshengg"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 812,
+        "dep": 812
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:福田",
+        "station_name": "福田",
+        "arr": 827,
+        "dep": 829
+      },
+      {
+        "seq": 3,
+        "station_id": "rail:深圳北",
+        "station_name": "深圳北",
+        "arr": 837,
+        "dep": 845
+      },
+      {
+        "seq": 4,
+        "station_id": "rail:南沙北",
+        "station_name": "南沙北",
+        "arr": 873,
+        "dep": 875
+      },
+      {
+        "seq": 5,
+        "station_id": "rail:广州南",
+        "station_name": "广州南",
+        "arr": 888,
+        "dep": 888
       }
     ]
   },
@@ -22494,6 +25858,87 @@
         "station_name": "白云机场北",
         "arr": 903,
         "dep": 903
+      }
+    ]
+  },
+  {
+    "train_code": "G919",
+    "line_ids": [
+      "ic:hk_g_guangshengg"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:深圳北",
+        "station_name": "深圳北",
+        "arr": 808,
+        "dep": 813
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 832,
+        "dep": 832
+      }
+    ]
+  },
+  {
+    "train_code": "G6558",
+    "line_ids": [
+      "ic:hk_g_guangzhoudong"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 818,
+        "dep": 818
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:福田",
+        "station_name": "福田",
+        "arr": 832,
+        "dep": 834
+      },
+      {
+        "seq": 3,
+        "station_id": "rail:深圳北",
+        "station_name": "深圳北",
+        "arr": 842,
+        "dep": 845
+      },
+      {
+        "seq": 4,
+        "station_id": "rail:东莞南",
+        "station_name": "东莞南",
+        "arr": 863,
+        "dep": 865
+      },
+      {
+        "seq": 5,
+        "station_id": "rail:东莞",
+        "station_name": "东莞",
+        "arr": 884,
+        "dep": 886
+      },
+      {
+        "seq": 6,
+        "station_id": "rail:广州新塘",
+        "station_name": "广州新塘",
+        "arr": 899,
+        "dep": 901
+      },
+      {
+        "seq": 7,
+        "station_id": "rail:广州东",
+        "station_name": "广州东",
+        "arr": 916,
+        "dep": 916
       }
     ]
   },
@@ -22708,6 +26153,43 @@
         "station_name": "清城",
         "arr": 854,
         "dep": 854
+      }
+    ]
+  },
+  {
+    "train_code": "G6525",
+    "line_ids": [
+      "ic:hk_g_guangshengg"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:广州南",
+        "station_name": "广州南",
+        "arr": 823,
+        "dep": 823
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:深圳北",
+        "station_name": "深圳北",
+        "arr": 854,
+        "dep": 858
+      },
+      {
+        "seq": 3,
+        "station_id": "rail:福田",
+        "station_name": "福田",
+        "arr": 866,
+        "dep": 868
+      },
+      {
+        "seq": 4,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 883,
+        "dep": 883
       }
     ]
   },
@@ -23197,6 +26679,50 @@
     ]
   },
   {
+    "train_code": "G6567",
+    "line_ids": [
+      "ic:hk_g_guangzhoudong"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:广州东",
+        "station_name": "广州东",
+        "arr": 827,
+        "dep": 827
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:广州新塘",
+        "station_name": "广州新塘",
+        "arr": 842,
+        "dep": 845
+      },
+      {
+        "seq": 3,
+        "station_id": "rail:常平",
+        "station_name": "常平",
+        "arr": 868,
+        "dep": 875
+      },
+      {
+        "seq": 4,
+        "station_id": "rail:深圳北",
+        "station_name": "深圳北",
+        "arr": 904,
+        "dep": 913
+      },
+      {
+        "seq": 5,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 932,
+        "dep": 932
+      }
+    ]
+  },
+  {
     "train_code": "C4882",
     "line_ids": [
       "ic:guangzhao",
@@ -23413,6 +26939,29 @@
         "station_name": "花都",
         "arr": 1040,
         "dep": 1040
+      }
+    ]
+  },
+  {
+    "train_code": "G5620",
+    "line_ids": [
+      "ic:hk_g_guangshengg"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 829,
+        "dep": 829
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:深圳北",
+        "station_name": "深圳北",
+        "arr": 847,
+        "dep": 847
       }
     ]
   },
@@ -23685,6 +27234,29 @@
     ]
   },
   {
+    "train_code": "G5807",
+    "line_ids": [
+      "ic:hk_g_guangshengg"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:福田",
+        "station_name": "福田",
+        "arr": 834,
+        "dep": 834
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 848,
+        "dep": 848
+      }
+    ]
+  },
+  {
     "train_code": "C4765",
     "line_ids": [
       "ic:guihui"
@@ -23869,6 +27441,36 @@
     ]
   },
   {
+    "train_code": "G921",
+    "line_ids": [
+      "ic:hk_g_guangshengg"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:深圳北",
+        "station_name": "深圳北",
+        "arr": 832,
+        "dep": 836
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:福田",
+        "station_name": "福田",
+        "arr": 844,
+        "dep": 846
+      },
+      {
+        "seq": 3,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 860,
+        "dep": 860
+      }
+    ]
+  },
+  {
     "train_code": "C7150/C7151",
     "line_ids": [
       "ic:guangshen"
@@ -23999,6 +27601,43 @@
     ]
   },
   {
+    "train_code": "G386/G383",
+    "line_ids": [
+      "ic:hk_g_guangshengg"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 838,
+        "dep": 838
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:福田",
+        "station_name": "福田",
+        "arr": 852,
+        "dep": 854
+      },
+      {
+        "seq": 3,
+        "station_id": "rail:深圳北",
+        "station_name": "深圳北",
+        "arr": 862,
+        "dep": 867
+      },
+      {
+        "seq": 4,
+        "station_id": "rail:广州南",
+        "station_name": "广州南",
+        "arr": 898,
+        "dep": 901
+      }
+    ]
+  },
+  {
     "train_code": "C8016",
     "line_ids": [
       "ic:guangshen"
@@ -24032,6 +27671,36 @@
         "station_name": "广州白云",
         "arr": 921,
         "dep": 921
+      }
+    ]
+  },
+  {
+    "train_code": "G6521",
+    "line_ids": [
+      "ic:hk_g_guangshengg"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:广州南",
+        "station_name": "广州南",
+        "arr": 840,
+        "dep": 840
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:深圳北",
+        "station_name": "深圳北",
+        "arr": 872,
+        "dep": 875
+      },
+      {
+        "seq": 3,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 893,
+        "dep": 893
       }
     ]
   },
@@ -24446,6 +28115,36 @@
     ]
   },
   {
+    "train_code": "G5646",
+    "line_ids": [
+      "ic:hk_g_guangshengg"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 844,
+        "dep": 844
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:福田",
+        "station_name": "福田",
+        "arr": 858,
+        "dep": 860
+      },
+      {
+        "seq": 3,
+        "station_id": "rail:深圳北",
+        "station_name": "深圳北",
+        "arr": 868,
+        "dep": 868
+      }
+    ]
+  },
+  {
     "train_code": "C7065",
     "line_ids": [
       "ic:guangshen"
@@ -24700,6 +28399,36 @@
     ]
   },
   {
+    "train_code": "G920",
+    "line_ids": [
+      "ic:hk_g_dongguannan"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 854,
+        "dep": 854
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:深圳北",
+        "station_name": "深圳北",
+        "arr": 873,
+        "dep": 877
+      },
+      {
+        "seq": 3,
+        "station_id": "rail:东莞南",
+        "station_name": "东莞南",
+        "arr": 893,
+        "dep": 895
+      }
+    ]
+  },
+  {
     "train_code": "C4834",
     "line_ids": [
       "ic:guihui",
@@ -24805,6 +28534,66 @@
         "station_name": "白云机场北",
         "arr": 953,
         "dep": 953
+      }
+    ]
+  },
+  {
+    "train_code": "G927",
+    "line_ids": [
+      "ic:hk_g_guangshengg"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:广州南",
+        "station_name": "广州南",
+        "arr": 854,
+        "dep": 860
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:深圳北",
+        "station_name": "深圳北",
+        "arr": 889,
+        "dep": 895
+      },
+      {
+        "seq": 3,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 915,
+        "dep": 915
+      }
+    ]
+  },
+  {
+    "train_code": "G5621",
+    "line_ids": [
+      "ic:hk_g_guangshengg"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:深圳北",
+        "station_name": "深圳北",
+        "arr": 863,
+        "dep": 863
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:福田",
+        "station_name": "福田",
+        "arr": 872,
+        "dep": 874
+      },
+      {
+        "seq": 3,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 888,
+        "dep": 888
       }
     ]
   },
@@ -25482,6 +29271,64 @@
     ]
   },
   {
+    "train_code": "G6548",
+    "line_ids": [
+      "ic:hk_g_guangzhoudong"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 872,
+        "dep": 872
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:福田",
+        "station_name": "福田",
+        "arr": 886,
+        "dep": 888
+      },
+      {
+        "seq": 3,
+        "station_id": "rail:深圳北",
+        "station_name": "深圳北",
+        "arr": 896,
+        "dep": 899
+      },
+      {
+        "seq": 4,
+        "station_id": "rail:东莞南",
+        "station_name": "东莞南",
+        "arr": 917,
+        "dep": 920
+      },
+      {
+        "seq": 5,
+        "station_id": "rail:东莞",
+        "station_name": "东莞",
+        "arr": 940,
+        "dep": 946
+      },
+      {
+        "seq": 6,
+        "station_id": "rail:广州新塘",
+        "station_name": "广州新塘",
+        "arr": 960,
+        "dep": 962
+      },
+      {
+        "seq": 7,
+        "station_id": "rail:广州东",
+        "station_name": "广州东",
+        "arr": 977,
+        "dep": 977
+      }
+    ]
+  },
+  {
     "train_code": "C4956",
     "line_ids": [
       "ic:guangqing"
@@ -25735,6 +29582,29 @@
     ]
   },
   {
+    "train_code": "G5810",
+    "line_ids": [
+      "ic:hk_g_guangshengg"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 878,
+        "dep": 878
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:福田",
+        "station_name": "福田",
+        "arr": 892,
+        "dep": 892
+      }
+    ]
+  },
+  {
     "train_code": "C8017",
     "line_ids": [
       "ic:guangshen"
@@ -25761,6 +29631,108 @@
         "station_name": "深圳",
         "arr": 958,
         "dep": 958
+      }
+    ]
+  },
+  {
+    "train_code": "G6533",
+    "line_ids": [
+      "ic:hk_g_guangshengg"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:广州南",
+        "station_name": "广州南",
+        "arr": 880,
+        "dep": 880
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:深圳北",
+        "station_name": "深圳北",
+        "arr": 916,
+        "dep": 920
+      },
+      {
+        "seq": 3,
+        "station_id": "rail:福田",
+        "station_name": "福田",
+        "arr": 928,
+        "dep": 930
+      },
+      {
+        "seq": 4,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 945,
+        "dep": 945
+      }
+    ]
+  },
+  {
+    "train_code": "G6557",
+    "line_ids": [
+      "ic:hk_g_guangzhoudong"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:广州东",
+        "station_name": "广州东",
+        "arr": 881,
+        "dep": 881
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:广州新塘",
+        "station_name": "广州新塘",
+        "arr": 895,
+        "dep": 897
+      },
+      {
+        "seq": 3,
+        "station_id": "rail:东莞",
+        "station_name": "东莞",
+        "arr": 911,
+        "dep": 913
+      },
+      {
+        "seq": 4,
+        "station_id": "rail:常平",
+        "station_name": "常平",
+        "arr": 922,
+        "dep": 924
+      },
+      {
+        "seq": 5,
+        "station_id": "rail:东莞南",
+        "station_name": "东莞南",
+        "arr": 937,
+        "dep": 939
+      },
+      {
+        "seq": 6,
+        "station_id": "rail:深圳北",
+        "station_name": "深圳北",
+        "arr": 962,
+        "dep": 966
+      },
+      {
+        "seq": 7,
+        "station_id": "rail:福田",
+        "station_name": "福田",
+        "arr": 975,
+        "dep": 977
+      },
+      {
+        "seq": 8,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 991,
+        "dep": 991
       }
     ]
   },
@@ -26051,6 +30023,36 @@
     ]
   },
   {
+    "train_code": "G5647",
+    "line_ids": [
+      "ic:hk_g_guangshengg"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:深圳北",
+        "station_name": "深圳北",
+        "arr": 885,
+        "dep": 885
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:福田",
+        "station_name": "福田",
+        "arr": 893,
+        "dep": 896
+      },
+      {
+        "seq": 3,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 910,
+        "dep": 910
+      }
+    ]
+  },
+  {
     "train_code": "C7066",
     "line_ids": [
       "ic:guangshen"
@@ -26098,6 +30100,29 @@
         "station_name": "广州北",
         "arr": 995,
         "dep": 995
+      }
+    ]
+  },
+  {
+    "train_code": "G5860",
+    "line_ids": [
+      "ic:hk_g_guangshengg"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 886,
+        "dep": 886
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:福田",
+        "station_name": "福田",
+        "arr": 901,
+        "dep": 901
       }
     ]
   },
@@ -26643,6 +30668,29 @@
     ]
   },
   {
+    "train_code": "G922",
+    "line_ids": [
+      "ic:hk_g_guangshengg"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 894,
+        "dep": 894
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:深圳北",
+        "station_name": "深圳北",
+        "arr": 912,
+        "dep": 926
+      }
+    ]
+  },
+  {
     "train_code": "C7071",
     "line_ids": [
       "ic:guangshen"
@@ -26701,6 +30749,43 @@
     ]
   },
   {
+    "train_code": "G6508",
+    "line_ids": [
+      "ic:hk_g_guangshengg"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 899,
+        "dep": 899
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:深圳北",
+        "station_name": "深圳北",
+        "arr": 917,
+        "dep": 921
+      },
+      {
+        "seq": 3,
+        "station_id": "rail:南沙北",
+        "station_name": "南沙北",
+        "arr": 949,
+        "dep": 953
+      },
+      {
+        "seq": 4,
+        "station_id": "rail:广州南",
+        "station_name": "广州南",
+        "arr": 966,
+        "dep": 966
+      }
+    ]
+  },
+  {
     "train_code": "C8018",
     "line_ids": [
       "ic:guangshen"
@@ -26734,6 +30819,36 @@
         "station_name": "广州白云",
         "arr": 983,
         "dep": 983
+      }
+    ]
+  },
+  {
+    "train_code": "G905",
+    "line_ids": [
+      "ic:hk_g_guangshengg"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:广州南",
+        "station_name": "广州南",
+        "arr": 897,
+        "dep": 901
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:深圳北",
+        "station_name": "深圳北",
+        "arr": 933,
+        "dep": 939
+      },
+      {
+        "seq": 3,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 957,
+        "dep": 957
       }
     ]
   },
@@ -26847,6 +30962,29 @@
     ]
   },
   {
+    "train_code": "G5622",
+    "line_ids": [
+      "ic:hk_g_guangshengg"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 906,
+        "dep": 906
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:深圳北",
+        "station_name": "深圳北",
+        "arr": 924,
+        "dep": 924
+      }
+    ]
+  },
+  {
     "train_code": "S4713",
     "line_ids": [
       "ic:guangqing"
@@ -26873,6 +31011,66 @@
         "station_name": "清城",
         "arr": 941,
         "dep": 941
+      }
+    ]
+  },
+  {
+    "train_code": "G6522",
+    "line_ids": [
+      "ic:hk_g_guangshengg"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 911,
+        "dep": 911
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:深圳北",
+        "station_name": "深圳北",
+        "arr": 931,
+        "dep": 934
+      },
+      {
+        "seq": 3,
+        "station_id": "rail:虎门",
+        "station_name": "虎门",
+        "arr": 951,
+        "dep": 953
+      },
+      {
+        "seq": 4,
+        "station_id": "rail:广州南",
+        "station_name": "广州南",
+        "arr": 970,
+        "dep": 970
+      }
+    ]
+  },
+  {
+    "train_code": "G5809",
+    "line_ids": [
+      "ic:hk_g_guangshengg"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:福田",
+        "station_name": "福田",
+        "arr": 912,
+        "dep": 912
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 926,
+        "dep": 926
       }
     ]
   },
@@ -27201,6 +31399,36 @@
         "station_name": "深圳",
         "arr": 1004,
         "dep": 1004
+      }
+    ]
+  },
+  {
+    "train_code": "G6538",
+    "line_ids": [
+      "ic:hk_g_guangshengg"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 917,
+        "dep": 917
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:深圳北",
+        "station_name": "深圳北",
+        "arr": 935,
+        "dep": 940
+      },
+      {
+        "seq": 3,
+        "station_id": "rail:广州南",
+        "station_name": "广州南",
+        "arr": 976,
+        "dep": 976
       }
     ]
   },
@@ -27887,6 +32115,29 @@
     ]
   },
   {
+    "train_code": "G5859",
+    "line_ids": [
+      "ic:hk_g_guangshengg"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:福田",
+        "station_name": "福田",
+        "arr": 924,
+        "dep": 924
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 939,
+        "dep": 939
+      }
+    ]
+  },
+  {
     "train_code": "S4837",
     "line_ids": [
       "ic:suishen",
@@ -28148,6 +32399,103 @@
         "station_name": "肇庆",
         "arr": 1138,
         "dep": 1138
+      }
+    ]
+  },
+  {
+    "train_code": "G5806",
+    "line_ids": [
+      "ic:hk_g_guangshengg"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 927,
+        "dep": 927
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:福田",
+        "station_name": "福田",
+        "arr": 941,
+        "dep": 941
+      }
+    ]
+  },
+  {
+    "train_code": "G6537",
+    "line_ids": [
+      "ic:hk_g_guangshengg"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:广州南",
+        "station_name": "广州南",
+        "arr": 930,
+        "dep": 930
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:南沙北",
+        "station_name": "南沙北",
+        "arr": 943,
+        "dep": 945
+      },
+      {
+        "seq": 3,
+        "station_id": "rail:虎门",
+        "station_name": "虎门",
+        "arr": 954,
+        "dep": 956
+      },
+      {
+        "seq": 4,
+        "station_id": "rail:深圳北",
+        "station_name": "深圳北",
+        "arr": 973,
+        "dep": 981
+      },
+      {
+        "seq": 5,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 999,
+        "dep": 999
+      }
+    ]
+  },
+  {
+    "train_code": "G928",
+    "line_ids": [
+      "ic:hk_g_guangshengg"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 934,
+        "dep": 934
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:深圳北",
+        "station_name": "深圳北",
+        "arr": 952,
+        "dep": 957
+      },
+      {
+        "seq": 3,
+        "station_id": "rail:广州南",
+        "station_name": "广州南",
+        "arr": 993,
+        "dep": 996
       }
     ]
   },
@@ -28730,6 +33078,71 @@
     ]
   },
   {
+    "train_code": "G6559",
+    "line_ids": [
+      "ic:hk_g_guangzhoudong"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:广州东",
+        "station_name": "广州东",
+        "arr": 940,
+        "dep": 940
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:广州新塘",
+        "station_name": "广州新塘",
+        "arr": 954,
+        "dep": 956
+      },
+      {
+        "seq": 3,
+        "station_id": "rail:东莞",
+        "station_name": "东莞",
+        "arr": 970,
+        "dep": 972
+      },
+      {
+        "seq": 4,
+        "station_id": "rail:常平",
+        "station_name": "常平",
+        "arr": 981,
+        "dep": 983
+      },
+      {
+        "seq": 5,
+        "station_id": "rail:东莞南",
+        "station_name": "东莞南",
+        "arr": 995,
+        "dep": 997
+      },
+      {
+        "seq": 6,
+        "station_id": "rail:深圳北",
+        "station_name": "深圳北",
+        "arr": 1017,
+        "dep": 1020
+      },
+      {
+        "seq": 7,
+        "station_id": "rail:福田",
+        "station_name": "福田",
+        "arr": 1028,
+        "dep": 1030
+      },
+      {
+        "seq": 8,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 1044,
+        "dep": 1044
+      }
+    ]
+  },
+  {
     "train_code": "C4966",
     "line_ids": [
       "ic:suishen"
@@ -28900,6 +33313,36 @@
     ]
   },
   {
+    "train_code": "G5623",
+    "line_ids": [
+      "ic:hk_g_guangshengg"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:深圳北",
+        "station_name": "深圳北",
+        "arr": 944,
+        "dep": 944
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:福田",
+        "station_name": "福田",
+        "arr": 953,
+        "dep": 955
+      },
+      {
+        "seq": 3,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 969,
+        "dep": 969
+      }
+    ]
+  },
+  {
     "train_code": "C7077",
     "line_ids": [
       "ic:guangshen"
@@ -28961,6 +33404,29 @@
         "station_name": "深圳",
         "arr": 1066,
         "dep": 1066
+      }
+    ]
+  },
+  {
+    "train_code": "G5634",
+    "line_ids": [
+      "ic:hk_g_guangshengg"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 946,
+        "dep": 946
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:深圳北",
+        "station_name": "深圳北",
+        "arr": 964,
+        "dep": 964
       }
     ]
   },
@@ -29047,6 +33513,50 @@
         "station_name": "惠州北",
         "arr": 1053,
         "dep": 1053
+      }
+    ]
+  },
+  {
+    "train_code": "G6570",
+    "line_ids": [
+      "ic:hk_g_guangzhoudong"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 951,
+        "dep": 951
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:深圳北",
+        "station_name": "深圳北",
+        "arr": 969,
+        "dep": 972
+      },
+      {
+        "seq": 3,
+        "station_id": "rail:东莞南",
+        "station_name": "东莞南",
+        "arr": 990,
+        "dep": 992
+      },
+      {
+        "seq": 4,
+        "station_id": "rail:常平",
+        "station_name": "常平",
+        "arr": 1004,
+        "dep": 1006
+      },
+      {
+        "seq": 5,
+        "station_id": "rail:广州东",
+        "station_name": "广州东",
+        "arr": 1042,
+        "dep": 1042
       }
     ]
   },
@@ -29448,6 +33958,29 @@
     ]
   },
   {
+    "train_code": "G5805",
+    "line_ids": [
+      "ic:hk_g_guangshengg"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:福田",
+        "station_name": "福田",
+        "arr": 960,
+        "dep": 960
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 974,
+        "dep": 974
+      }
+    ]
+  },
+  {
     "train_code": "S4726",
     "line_ids": [
       "ic:guangzhao",
@@ -29614,6 +34147,36 @@
     ]
   },
   {
+    "train_code": "G910/G907",
+    "line_ids": [
+      "ic:hk_g_guangshengg"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:广州南",
+        "station_name": "广州南",
+        "arr": 955,
+        "dep": 961
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:深圳北",
+        "station_name": "深圳北",
+        "arr": 991,
+        "dep": 997
+      },
+      {
+        "seq": 3,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 1017,
+        "dep": 1017
+      }
+    ]
+  },
+  {
     "train_code": "S4737",
     "line_ids": [
       "ic:guangzhao",
@@ -29676,6 +34239,50 @@
         "station_name": "佛山西",
         "arr": 1038,
         "dep": 1038
+      }
+    ]
+  },
+  {
+    "train_code": "G6580",
+    "line_ids": [
+      "ic:hk_g_guangshengg"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 964,
+        "dep": 964
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:福田",
+        "station_name": "福田",
+        "arr": 978,
+        "dep": 980
+      },
+      {
+        "seq": 3,
+        "station_id": "rail:深圳北",
+        "station_name": "深圳北",
+        "arr": 988,
+        "dep": 991
+      },
+      {
+        "seq": 4,
+        "station_id": "rail:光明城",
+        "station_name": "光明城",
+        "arr": 1000,
+        "dep": 1005
+      },
+      {
+        "seq": 5,
+        "station_id": "rail:广州南",
+        "station_name": "广州南",
+        "arr": 1039,
+        "dep": 1044
       }
     ]
   },
@@ -30051,6 +34658,29 @@
     ]
   },
   {
+    "train_code": "G5828",
+    "line_ids": [
+      "ic:hk_g_guangshengg"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 970,
+        "dep": 970
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:福田",
+        "station_name": "福田",
+        "arr": 984,
+        "dep": 984
+      }
+    ]
+  },
+  {
     "train_code": "C4863",
     "line_ids": [
       "ic:guangzhao",
@@ -30267,6 +34897,36 @@
         "station_name": "肇庆",
         "arr": 1190,
         "dep": 1190
+      }
+    ]
+  },
+  {
+    "train_code": "G6512",
+    "line_ids": [
+      "ic:hk_g_guangshengg"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 976,
+        "dep": 976
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:深圳北",
+        "station_name": "深圳北",
+        "arr": 994,
+        "dep": 997
+      },
+      {
+        "seq": 3,
+        "station_id": "rail:广州南",
+        "station_name": "广州南",
+        "arr": 1027,
+        "dep": 1027
       }
     ]
   },
@@ -30615,6 +35275,66 @@
     ]
   },
   {
+    "train_code": "G5635",
+    "line_ids": [
+      "ic:hk_g_guangshengg"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:深圳北",
+        "station_name": "深圳北",
+        "arr": 986,
+        "dep": 986
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:福田",
+        "station_name": "福田",
+        "arr": 994,
+        "dep": 996
+      },
+      {
+        "seq": 3,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 1010,
+        "dep": 1010
+      }
+    ]
+  },
+  {
+    "train_code": "G6586",
+    "line_ids": [
+      "ic:hk_g_guangshengg"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 987,
+        "dep": 987
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:深圳北",
+        "station_name": "深圳北",
+        "arr": 1005,
+        "dep": 1015
+      },
+      {
+        "seq": 3,
+        "station_id": "rail:广州南",
+        "station_name": "广州南",
+        "arr": 1046,
+        "dep": 1046
+      }
+    ]
+  },
+  {
     "train_code": "C6771/C6774",
     "line_ids": [
       "ic:guangshengg",
@@ -30877,6 +35597,73 @@
         "station_name": "竹料",
         "arr": 1138,
         "dep": 1138
+      }
+    ]
+  },
+  {
+    "train_code": "G5648",
+    "line_ids": [
+      "ic:hk_g_guangshengg"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 992,
+        "dep": 992
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:深圳北",
+        "station_name": "深圳北",
+        "arr": 1010,
+        "dep": 1010
+      }
+    ]
+  },
+  {
+    "train_code": "G6523",
+    "line_ids": [
+      "ic:hk_g_guangshengg"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:广州南",
+        "station_name": "广州南",
+        "arr": 992,
+        "dep": 992
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:虎门",
+        "station_name": "虎门",
+        "arr": 1009,
+        "dep": 1014
+      },
+      {
+        "seq": 3,
+        "station_id": "rail:深圳北",
+        "station_name": "深圳北",
+        "arr": 1032,
+        "dep": 1036
+      },
+      {
+        "seq": 4,
+        "station_id": "rail:福田",
+        "station_name": "福田",
+        "arr": 1044,
+        "dep": 1046
+      },
+      {
+        "seq": 5,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 1060,
+        "dep": 1060
       }
     ]
   },
@@ -31513,6 +36300,129 @@
     ]
   },
   {
+    "train_code": "G6549",
+    "line_ids": [
+      "ic:hk_g_guangzhoudong"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:广州东",
+        "station_name": "广州东",
+        "arr": 1007,
+        "dep": 1007
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:广州新塘",
+        "station_name": "广州新塘",
+        "arr": 1021,
+        "dep": 1023
+      },
+      {
+        "seq": 3,
+        "station_id": "rail:东莞",
+        "station_name": "东莞",
+        "arr": 1037,
+        "dep": 1039
+      },
+      {
+        "seq": 4,
+        "station_id": "rail:常平",
+        "station_name": "常平",
+        "arr": 1048,
+        "dep": 1056
+      },
+      {
+        "seq": 5,
+        "station_id": "rail:东莞南",
+        "station_name": "东莞南",
+        "arr": 1068,
+        "dep": 1070
+      },
+      {
+        "seq": 6,
+        "station_id": "rail:深圳北",
+        "station_name": "深圳北",
+        "arr": 1090,
+        "dep": 1093
+      },
+      {
+        "seq": 7,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 1111,
+        "dep": 1111
+      }
+    ]
+  },
+  {
+    "train_code": "G6560",
+    "line_ids": [
+      "ic:hk_g_guangzhoudong"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 1009,
+        "dep": 1009
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:福田",
+        "station_name": "福田",
+        "arr": 1023,
+        "dep": 1025
+      },
+      {
+        "seq": 3,
+        "station_id": "rail:深圳北",
+        "station_name": "深圳北",
+        "arr": 1033,
+        "dep": 1037
+      },
+      {
+        "seq": 4,
+        "station_id": "rail:东莞南",
+        "station_name": "东莞南",
+        "arr": 1055,
+        "dep": 1057
+      },
+      {
+        "seq": 5,
+        "station_id": "rail:常平",
+        "station_name": "常平",
+        "arr": 1069,
+        "dep": 1070
+      },
+      {
+        "seq": 6,
+        "station_id": "rail:东莞",
+        "station_name": "东莞",
+        "arr": 1080,
+        "dep": 1081
+      },
+      {
+        "seq": 7,
+        "station_id": "rail:广州新塘",
+        "station_name": "广州新塘",
+        "arr": 1094,
+        "dep": 1096
+      },
+      {
+        "seq": 8,
+        "station_id": "rail:广州东",
+        "station_name": "广州东",
+        "arr": 1112,
+        "dep": 1112
+      }
+    ]
+  },
+  {
     "train_code": "C4878",
     "line_ids": [
       "ic:guangzhao",
@@ -31729,6 +36639,29 @@
         "station_name": "花都",
         "arr": 1230,
         "dep": 1230
+      }
+    ]
+  },
+  {
+    "train_code": "G5827",
+    "line_ids": [
+      "ic:hk_g_guangshengg"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:福田",
+        "station_name": "福田",
+        "arr": 1010,
+        "dep": 1010
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 1025,
+        "dep": 1025
       }
     ]
   },
@@ -32722,6 +37655,36 @@
     ]
   },
   {
+    "train_code": "G384/G385",
+    "line_ids": [
+      "ic:hk_g_guangshengg"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:广州南",
+        "station_name": "广州南",
+        "arr": 1016,
+        "dep": 1019
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:深圳北",
+        "station_name": "深圳北",
+        "arr": 1050,
+        "dep": 1054
+      },
+      {
+        "seq": 3,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 1072,
+        "dep": 1072
+      }
+    ]
+  },
+  {
     "train_code": "C8022",
     "line_ids": [
       "ic:guangshen"
@@ -32755,6 +37718,29 @@
         "station_name": "广州白云",
         "arr": 1106,
         "dep": 1106
+      }
+    ]
+  },
+  {
+    "train_code": "G6526",
+    "line_ids": [
+      "ic:hk_g_guangshengg"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 1020,
+        "dep": 1020
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:广州南",
+        "station_name": "广州南",
+        "arr": 1068,
+        "dep": 1068
       }
     ]
   },
@@ -32909,6 +37895,89 @@
         "station_name": "番禺",
         "arr": 1130,
         "dep": 1130
+      }
+    ]
+  },
+  {
+    "train_code": "G5814",
+    "line_ids": [
+      "ic:hk_g_guangshengg"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 1030,
+        "dep": 1030
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:福田",
+        "station_name": "福田",
+        "arr": 1044,
+        "dep": 1044
+      }
+    ]
+  },
+  {
+    "train_code": "G5649",
+    "line_ids": [
+      "ic:hk_g_guangshengg"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:深圳北",
+        "station_name": "深圳北",
+        "arr": 1031,
+        "dep": 1031
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:福田",
+        "station_name": "福田",
+        "arr": 1039,
+        "dep": 1041
+      },
+      {
+        "seq": 3,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 1055,
+        "dep": 1055
+      }
+    ]
+  },
+  {
+    "train_code": "G6114",
+    "line_ids": [
+      "ic:hk_g_guangshengg"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 1036,
+        "dep": 1036
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:深圳北",
+        "station_name": "深圳北",
+        "arr": 1054,
+        "dep": 1058
+      },
+      {
+        "seq": 3,
+        "station_id": "rail:广州南",
+        "station_name": "广州南",
+        "arr": 1088,
+        "dep": 1093
       }
     ]
   },
@@ -33226,6 +38295,36 @@
     ]
   },
   {
+    "train_code": "G381",
+    "line_ids": [
+      "ic:hk_g_guangshengg"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:广州南",
+        "station_name": "广州南",
+        "arr": 1037,
+        "dep": 1041
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:深圳北",
+        "station_name": "深圳北",
+        "arr": 1070,
+        "dep": 1074
+      },
+      {
+        "seq": 3,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 1092,
+        "dep": 1092
+      }
+    ]
+  },
+  {
     "train_code": "C4982",
     "line_ids": [
       "ic:suishen"
@@ -33382,6 +38481,29 @@
     ]
   },
   {
+    "train_code": "G5830",
+    "line_ids": [
+      "ic:hk_g_guangshengg"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 1044,
+        "dep": 1044
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:福田",
+        "station_name": "福田",
+        "arr": 1058,
+        "dep": 1058
+      }
+    ]
+  },
+  {
     "train_code": "C4826",
     "line_ids": [
       "ic:guihui",
@@ -33487,6 +38609,29 @@
         "station_name": "白云机场北",
         "arr": 1136,
         "dep": 1136
+      }
+    ]
+  },
+  {
+    "train_code": "G6576/G6577",
+    "line_ids": [
+      "ic:hk_g_guangshengg"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:深圳北",
+        "station_name": "深圳北",
+        "arr": 1037,
+        "dep": 1047
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 1067,
+        "dep": 1067
       }
     ]
   },
@@ -34288,6 +39433,43 @@
     ]
   },
   {
+    "train_code": "G6513",
+    "line_ids": [
+      "ic:hk_g_guangshengg"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:广州南",
+        "station_name": "广州南",
+        "arr": 1056,
+        "dep": 1056
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:光明城",
+        "station_name": "光明城",
+        "arr": 1081,
+        "dep": 1083
+      },
+      {
+        "seq": 3,
+        "station_id": "rail:深圳北",
+        "station_name": "深圳北",
+        "arr": 1093,
+        "dep": 1098
+      },
+      {
+        "seq": 4,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 1116,
+        "dep": 1116
+      }
+    ]
+  },
+  {
     "train_code": "C4947",
     "line_ids": [
       "ic:suishen"
@@ -34558,6 +39740,57 @@
     ]
   },
   {
+    "train_code": "G6562",
+    "line_ids": [
+      "ic:hk_g_guangzhoudong"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 1062,
+        "dep": 1062
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:深圳北",
+        "station_name": "深圳北",
+        "arr": 1081,
+        "dep": 1086
+      },
+      {
+        "seq": 3,
+        "station_id": "rail:东莞南",
+        "station_name": "东莞南",
+        "arr": 1104,
+        "dep": 1107
+      },
+      {
+        "seq": 4,
+        "station_id": "rail:东莞",
+        "station_name": "东莞",
+        "arr": 1129,
+        "dep": 1141
+      },
+      {
+        "seq": 5,
+        "station_id": "rail:广州新塘",
+        "station_name": "广州新塘",
+        "arr": 1156,
+        "dep": 1158
+      },
+      {
+        "seq": 6,
+        "station_id": "rail:广州东",
+        "station_name": "广州东",
+        "arr": 1174,
+        "dep": 1174
+      }
+    ]
+  },
+  {
     "train_code": "C7091",
     "line_ids": [
       "ic:guangshen"
@@ -34619,6 +39852,29 @@
         "station_name": "深圳",
         "arr": 1170,
         "dep": 1170
+      }
+    ]
+  },
+  {
+    "train_code": "G5813",
+    "line_ids": [
+      "ic:hk_g_guangshengg"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:福田",
+        "station_name": "福田",
+        "arr": 1065,
+        "dep": 1065
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 1079,
+        "dep": 1079
       }
     ]
   },
@@ -34728,6 +39984,115 @@
         "station_name": "东莞西",
         "arr": 1159,
         "dep": 1159
+      }
+    ]
+  },
+  {
+    "train_code": "G6569",
+    "line_ids": [
+      "ic:hk_g_guangzhoudong"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:广州东",
+        "station_name": "广州东",
+        "arr": 1067,
+        "dep": 1067
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:广州新塘",
+        "station_name": "广州新塘",
+        "arr": 1081,
+        "dep": 1083
+      },
+      {
+        "seq": 3,
+        "station_id": "rail:东莞",
+        "station_name": "东莞",
+        "arr": 1097,
+        "dep": 1099
+      },
+      {
+        "seq": 4,
+        "station_id": "rail:常平",
+        "station_name": "常平",
+        "arr": 1108,
+        "dep": 1115
+      },
+      {
+        "seq": 5,
+        "station_id": "rail:东莞南",
+        "station_name": "东莞南",
+        "arr": 1128,
+        "dep": 1129
+      },
+      {
+        "seq": 6,
+        "station_id": "rail:光明城",
+        "station_name": "光明城",
+        "arr": 1139,
+        "dep": 1141
+      },
+      {
+        "seq": 7,
+        "station_id": "rail:深圳北",
+        "station_name": "深圳北",
+        "arr": 1155,
+        "dep": 1158
+      },
+      {
+        "seq": 8,
+        "station_id": "rail:福田",
+        "station_name": "福田",
+        "arr": 1166,
+        "dep": 1168
+      },
+      {
+        "seq": 9,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 1182,
+        "dep": 1182
+      }
+    ]
+  },
+  {
+    "train_code": "G6585",
+    "line_ids": [
+      "ic:hk_g_guangshengg"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:广州南",
+        "station_name": "广州南",
+        "arr": 1067,
+        "dep": 1067
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:南沙北",
+        "station_name": "南沙北",
+        "arr": 1080,
+        "dep": 1084
+      },
+      {
+        "seq": 3,
+        "station_id": "rail:深圳北",
+        "station_name": "深圳北",
+        "arr": 1107,
+        "dep": 1114
+      },
+      {
+        "seq": 4,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 1133,
+        "dep": 1133
       }
     ]
   },
@@ -35097,6 +40462,112 @@
     ]
   },
   {
+    "train_code": "G5829",
+    "line_ids": [
+      "ic:hk_g_guangshengg"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:福田",
+        "station_name": "福田",
+        "arr": 1073,
+        "dep": 1073
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 1087,
+        "dep": 1087
+      }
+    ]
+  },
+  {
+    "train_code": "G5650",
+    "line_ids": [
+      "ic:hk_g_guangshengg"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 1074,
+        "dep": 1074
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:深圳北",
+        "station_name": "深圳北",
+        "arr": 1092,
+        "dep": 1092
+      }
+    ]
+  },
+  {
+    "train_code": "G917",
+    "line_ids": [
+      "ic:hk_g_guangshengg"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:广州南",
+        "station_name": "广州南",
+        "arr": 1071,
+        "dep": 1076
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:南沙北",
+        "station_name": "南沙北",
+        "arr": 1089,
+        "dep": 1093
+      },
+      {
+        "seq": 3,
+        "station_id": "rail:深圳北",
+        "station_name": "深圳北",
+        "arr": 1115,
+        "dep": 1119
+      },
+      {
+        "seq": 4,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 1139,
+        "dep": 1139
+      }
+    ]
+  },
+  {
+    "train_code": "G925",
+    "line_ids": [
+      "ic:hk_g_guangshengg"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:深圳北",
+        "station_name": "深圳北",
+        "arr": 1072,
+        "dep": 1079
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 1097,
+        "dep": 1097
+      }
+    ]
+  },
+  {
     "train_code": "C4745",
     "line_ids": [
       "ic:guihui"
@@ -35281,6 +40752,66 @@
     ]
   },
   {
+    "train_code": "G6524",
+    "line_ids": [
+      "ic:hk_g_guangshengg"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 1080,
+        "dep": 1080
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:深圳北",
+        "station_name": "深圳北",
+        "arr": 1098,
+        "dep": 1107
+      },
+      {
+        "seq": 3,
+        "station_id": "rail:南沙北",
+        "station_name": "南沙北",
+        "arr": 1130,
+        "dep": 1134
+      },
+      {
+        "seq": 4,
+        "station_id": "rail:广州南",
+        "station_name": "广州南",
+        "arr": 1148,
+        "dep": 1148
+      }
+    ]
+  },
+  {
+    "train_code": "G6391",
+    "line_ids": [
+      "ic:hk_g_guangshengg"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:深圳北",
+        "station_name": "深圳北",
+        "arr": 1077,
+        "dep": 1084
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 1102,
+        "dep": 1102
+      }
+    ]
+  },
+  {
     "train_code": "C7088",
     "line_ids": [
       "ic:guangshen"
@@ -35321,6 +40852,36 @@
         "station_name": "广州白云",
         "arr": 1170,
         "dep": 1170
+      }
+    ]
+  },
+  {
+    "train_code": "G6578/G6575",
+    "line_ids": [
+      "ic:hk_g_shenzhenpingshan"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 1087,
+        "dep": 1087
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:深圳北",
+        "station_name": "深圳北",
+        "arr": 1105,
+        "dep": 1116
+      },
+      {
+        "seq": 3,
+        "station_id": "rail:深圳坪山",
+        "station_name": "深圳坪山",
+        "arr": 1133,
+        "dep": 1134
       }
     ]
   },
@@ -35544,6 +41105,43 @@
     ]
   },
   {
+    "train_code": "G6590",
+    "line_ids": [
+      "ic:hk_g_guangshengg"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 1093,
+        "dep": 1093
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:福田",
+        "station_name": "福田",
+        "arr": 1107,
+        "dep": 1109
+      },
+      {
+        "seq": 3,
+        "station_id": "rail:深圳北",
+        "station_name": "深圳北",
+        "arr": 1118,
+        "dep": 1124
+      },
+      {
+        "seq": 4,
+        "station_id": "rail:光明城",
+        "station_name": "光明城",
+        "arr": 1136,
+        "dep": 1141
+      }
+    ]
+  },
+  {
     "train_code": "C4990",
     "line_ids": [
       "ic:suishen"
@@ -35696,6 +41294,29 @@
         "station_name": "竹料",
         "arr": 1240,
         "dep": 1240
+      }
+    ]
+  },
+  {
+    "train_code": "G5862",
+    "line_ids": [
+      "ic:hk_g_guangshengg"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 1099,
+        "dep": 1099
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:福田",
+        "station_name": "福田",
+        "arr": 1114,
+        "dep": 1114
       }
     ]
   },
@@ -36516,6 +42137,29 @@
     ]
   },
   {
+    "train_code": "G5651",
+    "line_ids": [
+      "ic:hk_g_guangshengg"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:深圳北",
+        "station_name": "深圳北",
+        "arr": 1110,
+        "dep": 1110
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 1128,
+        "dep": 1128
+      }
+    ]
+  },
+  {
     "train_code": "C4716",
     "line_ids": [
       "ic:guihui"
@@ -36809,6 +42453,29 @@
     ]
   },
   {
+    "train_code": "G5656",
+    "line_ids": [
+      "ic:hk_g_guangshengg"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 1112,
+        "dep": 1112
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:深圳北",
+        "station_name": "深圳北",
+        "arr": 1130,
+        "dep": 1130
+      }
+    ]
+  },
+  {
     "train_code": "C7170/C7171",
     "line_ids": [
       "ic:guangshen"
@@ -36886,6 +42553,29 @@
         "station_name": "深圳",
         "arr": 1197,
         "dep": 1197
+      }
+    ]
+  },
+  {
+    "train_code": "G926",
+    "line_ids": [
+      "ic:hk_g_guangshengg"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 1117,
+        "dep": 1117
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:深圳北",
+        "station_name": "深圳北",
+        "arr": 1136,
+        "dep": 1140
       }
     ]
   },
@@ -37332,6 +43022,36 @@
     ]
   },
   {
+    "train_code": "G5614",
+    "line_ids": [
+      "ic:hk_g_guangshengg"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 1123,
+        "dep": 1123
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:福田",
+        "station_name": "福田",
+        "arr": 1137,
+        "dep": 1139
+      },
+      {
+        "seq": 3,
+        "station_id": "rail:深圳北",
+        "station_name": "深圳北",
+        "arr": 1147,
+        "dep": 1147
+      }
+    ]
+  },
+  {
     "train_code": "C7096",
     "line_ids": [
       "ic:guangshen"
@@ -37664,6 +43384,29 @@
     ]
   },
   {
+    "train_code": "G5832",
+    "line_ids": [
+      "ic:hk_g_guangshengg"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 1129,
+        "dep": 1129
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:福田",
+        "station_name": "福田",
+        "arr": 1143,
+        "dep": 1143
+      }
+    ]
+  },
+  {
     "train_code": "S4816",
     "line_ids": [
       "ic:suishen",
@@ -37744,6 +43487,161 @@
     ]
   },
   {
+    "train_code": "G6561",
+    "line_ids": [
+      "ic:hk_g_guangzhoudong"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:广州东",
+        "station_name": "广州东",
+        "arr": 1130,
+        "dep": 1130
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:东莞",
+        "station_name": "东莞",
+        "arr": 1159,
+        "dep": 1168
+      },
+      {
+        "seq": 3,
+        "station_id": "rail:常平",
+        "station_name": "常平",
+        "arr": 1178,
+        "dep": 1180
+      },
+      {
+        "seq": 4,
+        "station_id": "rail:东莞南",
+        "station_name": "东莞南",
+        "arr": 1192,
+        "dep": 1194
+      },
+      {
+        "seq": 5,
+        "station_id": "rail:光明城",
+        "station_name": "光明城",
+        "arr": 1204,
+        "dep": 1206
+      },
+      {
+        "seq": 6,
+        "station_id": "rail:深圳北",
+        "station_name": "深圳北",
+        "arr": 1222,
+        "dep": 1225
+      },
+      {
+        "seq": 7,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 1244,
+        "dep": 1244
+      }
+    ]
+  },
+  {
+    "train_code": "G5861",
+    "line_ids": [
+      "ic:hk_g_guangshengg"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:福田",
+        "station_name": "福田",
+        "arr": 1133,
+        "dep": 1133
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 1147,
+        "dep": 1147
+      }
+    ]
+  },
+  {
+    "train_code": "G6550",
+    "line_ids": [
+      "ic:hk_g_guangzhoudong"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 1134,
+        "dep": 1134
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:深圳北",
+        "station_name": "深圳北",
+        "arr": 1152,
+        "dep": 1158
+      },
+      {
+        "seq": 3,
+        "station_id": "rail:常平",
+        "station_name": "常平",
+        "arr": 1187,
+        "dep": 1189
+      },
+      {
+        "seq": 4,
+        "station_id": "rail:广州新塘",
+        "station_name": "广州新塘",
+        "arr": 1209,
+        "dep": 1211
+      },
+      {
+        "seq": 5,
+        "station_id": "rail:广州东",
+        "station_name": "广州东",
+        "arr": 1226,
+        "dep": 1226
+      }
+    ]
+  },
+  {
+    "train_code": "G6046/G6047",
+    "line_ids": [
+      "ic:hk_g_guangshengg"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:广州南",
+        "station_name": "广州南",
+        "arr": 1129,
+        "dep": 1139
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:深圳北",
+        "station_name": "深圳北",
+        "arr": 1176,
+        "dep": 1181
+      },
+      {
+        "seq": 3,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 1199,
+        "dep": 1199
+      }
+    ]
+  },
+  {
     "train_code": "C8026",
     "line_ids": [
       "ic:guangshen"
@@ -37777,6 +43675,43 @@
         "station_name": "广州白云",
         "arr": 1222,
         "dep": 1222
+      }
+    ]
+  },
+  {
+    "train_code": "G6514",
+    "line_ids": [
+      "ic:hk_g_guangshengg"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 1140,
+        "dep": 1140
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:深圳北",
+        "station_name": "深圳北",
+        "arr": 1158,
+        "dep": 1161
+      },
+      {
+        "seq": 3,
+        "station_id": "rail:南沙北",
+        "station_name": "南沙北",
+        "arr": 1182,
+        "dep": 1187
+      },
+      {
+        "seq": 4,
+        "station_id": "rail:广州南",
+        "station_name": "广州南",
+        "arr": 1200,
+        "dep": 1200
       }
     ]
   },
@@ -38533,6 +44468,36 @@
     ]
   },
   {
+    "train_code": "G923",
+    "line_ids": [
+      "ic:hk_g_dongguannan"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:东莞南",
+        "station_name": "东莞南",
+        "arr": 1147,
+        "dep": 1149
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:深圳北",
+        "station_name": "深圳北",
+        "arr": 1167,
+        "dep": 1170
+      },
+      {
+        "seq": 3,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 1188,
+        "dep": 1188
+      }
+    ]
+  },
+  {
     "train_code": "C8860",
     "line_ids": [
       "ic:ganshen"
@@ -38551,6 +44516,36 @@
         "station_id": "rail:东莞南",
         "station_name": "东莞南",
         "arr": 1171,
+        "dep": 1178
+      }
+    ]
+  },
+  {
+    "train_code": "G5652",
+    "line_ids": [
+      "ic:hk_g_guangshengg"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 1153,
+        "dep": 1153
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:福田",
+        "station_name": "福田",
+        "arr": 1167,
+        "dep": 1169
+      },
+      {
+        "seq": 3,
+        "station_id": "rail:深圳北",
+        "station_name": "深圳北",
+        "arr": 1178,
         "dep": 1178
       }
     ]
@@ -38977,6 +44972,66 @@
     ]
   },
   {
+    "train_code": "G5831",
+    "line_ids": [
+      "ic:hk_g_guangshengg"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:福田",
+        "station_name": "福田",
+        "arr": 1160,
+        "dep": 1160
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 1174,
+        "dep": 1174
+      }
+    ]
+  },
+  {
+    "train_code": "G6398",
+    "line_ids": [
+      "ic:hk_g_dongguannan"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 1160,
+        "dep": 1160
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:福田",
+        "station_name": "福田",
+        "arr": 1174,
+        "dep": 1176
+      },
+      {
+        "seq": 3,
+        "station_id": "rail:深圳北",
+        "station_name": "深圳北",
+        "arr": 1184,
+        "dep": 1189
+      },
+      {
+        "seq": 4,
+        "station_id": "rail:东莞南",
+        "station_name": "东莞南",
+        "arr": 1205,
+        "dep": 1207
+      }
+    ]
+  },
+  {
     "train_code": "S4728",
     "line_ids": [
       "ic:guangzhao",
@@ -39178,6 +45233,43 @@
         "station_name": "广州白云",
         "arr": 1201,
         "dep": 1201
+      }
+    ]
+  },
+  {
+    "train_code": "G387",
+    "line_ids": [
+      "ic:hk_g_guangshengg"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:广州南",
+        "station_name": "广州南",
+        "arr": 1166,
+        "dep": 1169
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:虎门",
+        "station_name": "虎门",
+        "arr": 1186,
+        "dep": 1190
+      },
+      {
+        "seq": 3,
+        "station_id": "rail:深圳北",
+        "station_name": "深圳北",
+        "arr": 1210,
+        "dep": 1214
+      },
+      {
+        "seq": 4,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 1232,
+        "dep": 1232
       }
     ]
   },
@@ -39610,6 +45702,94 @@
         "station_name": "白云机场北",
         "arr": 1269,
         "dep": 1269
+      }
+    ]
+  },
+  {
+    "train_code": "G6531",
+    "line_ids": [
+      "ic:hk_g_guangshengg"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:广州南",
+        "station_name": "广州南",
+        "arr": 1177,
+        "dep": 1177
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:深圳北",
+        "station_name": "深圳北",
+        "arr": 1214,
+        "dep": 1219
+      },
+      {
+        "seq": 3,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 1238,
+        "dep": 1238
+      }
+    ]
+  },
+  {
+    "train_code": "G6588",
+    "line_ids": [
+      "ic:hk_g_guangshengg"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 1183,
+        "dep": 1183
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:福田",
+        "station_name": "福田",
+        "arr": 1197,
+        "dep": 1199
+      },
+      {
+        "seq": 3,
+        "station_id": "rail:深圳北",
+        "station_name": "深圳北",
+        "arr": 1207,
+        "dep": 1212
+      },
+      {
+        "seq": 4,
+        "station_id": "rail:光明城",
+        "station_name": "光明城",
+        "arr": 1221,
+        "dep": 1225
+      },
+      {
+        "seq": 5,
+        "station_id": "rail:虎门",
+        "station_name": "虎门",
+        "arr": 1238,
+        "dep": 1240
+      },
+      {
+        "seq": 6,
+        "station_id": "rail:南沙北",
+        "station_name": "南沙北",
+        "arr": 1249,
+        "dep": 1253
+      },
+      {
+        "seq": 7,
+        "station_id": "rail:广州南",
+        "station_name": "广州南",
+        "arr": 1268,
+        "dep": 1268
       }
     ]
   },
@@ -40091,6 +46271,59 @@
         "station_name": "飞霞",
         "arr": 1277,
         "dep": 1277
+      }
+    ]
+  },
+  {
+    "train_code": "G5824",
+    "line_ids": [
+      "ic:hk_g_guangshengg"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 1194,
+        "dep": 1194
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:福田",
+        "station_name": "福田",
+        "arr": 1210,
+        "dep": 1210
+      }
+    ]
+  },
+  {
+    "train_code": "G5653",
+    "line_ids": [
+      "ic:hk_g_guangshengg"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:深圳北",
+        "station_name": "深圳北",
+        "arr": 1195,
+        "dep": 1195
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:福田",
+        "station_name": "福田",
+        "arr": 1203,
+        "dep": 1205
+      },
+      {
+        "seq": 3,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 1219,
+        "dep": 1219
       }
     ]
   },
@@ -40836,6 +47069,29 @@
     ]
   },
   {
+    "train_code": "G896",
+    "line_ids": [
+      "ic:hk_g_guangshengg"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 1200,
+        "dep": 1200
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:深圳北",
+        "station_name": "深圳北",
+        "arr": 1218,
+        "dep": 1226
+      }
+    ]
+  },
+  {
     "train_code": "C4864",
     "line_ids": [
       "ic:guangzhao",
@@ -41017,6 +47273,29 @@
         "station_name": "竹料",
         "arr": 1380,
         "dep": 1380
+      }
+    ]
+  },
+  {
+    "train_code": "G5658",
+    "line_ids": [
+      "ic:hk_g_guangshengg"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 1205,
+        "dep": 1205
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:深圳北",
+        "station_name": "深圳北",
+        "arr": 1223,
+        "dep": 1223
       }
     ]
   },
@@ -41292,6 +47571,36 @@
     ]
   },
   {
+    "train_code": "G5612",
+    "line_ids": [
+      "ic:hk_g_guangshengg"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 1211,
+        "dep": 1211
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:福田",
+        "station_name": "福田",
+        "arr": 1225,
+        "dep": 1227
+      },
+      {
+        "seq": 3,
+        "station_id": "rail:深圳北",
+        "station_name": "深圳北",
+        "arr": 1235,
+        "dep": 1235
+      }
+    ]
+  },
+  {
     "train_code": "S4719",
     "line_ids": [
       "ic:guangqing"
@@ -41318,6 +47627,50 @@
         "station_name": "清城",
         "arr": 1244,
         "dep": 1244
+      }
+    ]
+  },
+  {
+    "train_code": "G916/G913",
+    "line_ids": [
+      "ic:hk_g_guangshengg"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:广州南",
+        "station_name": "广州南",
+        "arr": 1208,
+        "dep": 1213
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:虎门",
+        "station_name": "虎门",
+        "arr": 1230,
+        "dep": 1232
+      },
+      {
+        "seq": 3,
+        "station_id": "rail:深圳北",
+        "station_name": "深圳北",
+        "arr": 1250,
+        "dep": 1257
+      },
+      {
+        "seq": 4,
+        "station_id": "rail:福田",
+        "station_name": "福田",
+        "arr": 1266,
+        "dep": 1268
+      },
+      {
+        "seq": 5,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 1282,
+        "dep": 1282
       }
     ]
   },
@@ -41627,6 +47980,36 @@
     ]
   },
   {
+    "train_code": "G5618",
+    "line_ids": [
+      "ic:hk_g_guangshengg"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 1220,
+        "dep": 1220
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:福田",
+        "station_name": "福田",
+        "arr": 1234,
+        "dep": 1240
+      },
+      {
+        "seq": 3,
+        "station_id": "rail:深圳北",
+        "station_name": "深圳北",
+        "arr": 1249,
+        "dep": 1249
+      }
+    ]
+  },
+  {
     "train_code": "C7109",
     "line_ids": [
       "ic:guangshen"
@@ -41688,6 +48071,50 @@
         "station_name": "深圳",
         "arr": 1331,
         "dep": 1331
+      }
+    ]
+  },
+  {
+    "train_code": "G6079",
+    "line_ids": [
+      "ic:hk_g_guangzhoubei"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:广州北",
+        "station_name": "广州北",
+        "arr": 1231,
+        "dep": 1233
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:广州南",
+        "station_name": "广州南",
+        "arr": 1251,
+        "dep": 1254
+      },
+      {
+        "seq": 3,
+        "station_id": "rail:虎门",
+        "station_name": "虎门",
+        "arr": 1271,
+        "dep": 1273
+      },
+      {
+        "seq": 4,
+        "station_id": "rail:深圳北",
+        "station_name": "深圳北",
+        "arr": 1290,
+        "dep": 1293
+      },
+      {
+        "seq": 5,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 1311,
+        "dep": 1311
       }
     ]
   },
@@ -42132,6 +48559,73 @@
     ]
   },
   {
+    "train_code": "G5823",
+    "line_ids": [
+      "ic:hk_g_guangshengg"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:福田",
+        "station_name": "福田",
+        "arr": 1235,
+        "dep": 1235
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 1250,
+        "dep": 1250
+      }
+    ]
+  },
+  {
+    "train_code": "G6509",
+    "line_ids": [
+      "ic:hk_g_guangshengg"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:广州南",
+        "station_name": "广州南",
+        "arr": 1235,
+        "dep": 1235
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:南沙北",
+        "station_name": "南沙北",
+        "arr": 1248,
+        "dep": 1250
+      },
+      {
+        "seq": 3,
+        "station_id": "rail:光明城",
+        "station_name": "光明城",
+        "arr": 1267,
+        "dep": 1269
+      },
+      {
+        "seq": 4,
+        "station_id": "rail:深圳北",
+        "station_name": "深圳北",
+        "arr": 1279,
+        "dep": 1283
+      },
+      {
+        "seq": 5,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 1301,
+        "dep": 1301
+      }
+    ]
+  },
+  {
     "train_code": "C4847",
     "line_ids": [
       "ic:guihui",
@@ -42337,6 +48831,36 @@
         "station_name": "广州白云",
         "arr": 1317,
         "dep": 1317
+      }
+    ]
+  },
+  {
+    "train_code": "G5654",
+    "line_ids": [
+      "ic:hk_g_guangshengg"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 1239,
+        "dep": 1239
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:福田",
+        "station_name": "福田",
+        "arr": 1253,
+        "dep": 1255
+      },
+      {
+        "seq": 3,
+        "station_id": "rail:深圳北",
+        "station_name": "深圳北",
+        "arr": 1263,
+        "dep": 1263
       }
     ]
   },
@@ -42552,6 +49076,71 @@
         "station_name": "深圳",
         "arr": 1317,
         "dep": 1317
+      }
+    ]
+  },
+  {
+    "train_code": "G6563",
+    "line_ids": [
+      "ic:hk_g_guangzhoudong"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:广州东",
+        "station_name": "广州东",
+        "arr": 1240,
+        "dep": 1240
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:广州新塘",
+        "station_name": "广州新塘",
+        "arr": 1254,
+        "dep": 1256
+      },
+      {
+        "seq": 3,
+        "station_id": "rail:东莞",
+        "station_name": "东莞",
+        "arr": 1270,
+        "dep": 1272
+      },
+      {
+        "seq": 4,
+        "station_id": "rail:常平",
+        "station_name": "常平",
+        "arr": 1281,
+        "dep": 1283
+      },
+      {
+        "seq": 5,
+        "station_id": "rail:东莞南",
+        "station_name": "东莞南",
+        "arr": 1295,
+        "dep": 1297
+      },
+      {
+        "seq": 6,
+        "station_id": "rail:深圳北",
+        "station_name": "深圳北",
+        "arr": 1319,
+        "dep": 1323
+      },
+      {
+        "seq": 7,
+        "station_id": "rail:福田",
+        "station_name": "福田",
+        "arr": 1331,
+        "dep": 1333
+      },
+      {
+        "seq": 8,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 1347,
+        "dep": 1347
       }
     ]
   },
@@ -42915,6 +49504,66 @@
         "station_name": "深圳坪山",
         "arr": 1306,
         "dep": 1308
+      }
+    ]
+  },
+  {
+    "train_code": "G903",
+    "line_ids": [
+      "ic:hk_g_guangzhoubei"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:广州北",
+        "station_name": "广州北",
+        "arr": 1247,
+        "dep": 1249
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:广州南",
+        "station_name": "广州南",
+        "arr": 1266,
+        "dep": 1269
+      },
+      {
+        "seq": 3,
+        "station_id": "rail:深圳北",
+        "station_name": "深圳北",
+        "arr": 1298,
+        "dep": 1303
+      },
+      {
+        "seq": 4,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 1321,
+        "dep": 1321
+      }
+    ]
+  },
+  {
+    "train_code": "G5670",
+    "line_ids": [
+      "ic:hk_g_guangshengg"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 1252,
+        "dep": 1252
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:深圳北",
+        "station_name": "深圳北",
+        "arr": 1272,
+        "dep": 1272
       }
     ]
   },
@@ -43327,6 +49976,50 @@
         "station_name": "飞霞",
         "arr": 1427,
         "dep": 1427
+      }
+    ]
+  },
+  {
+    "train_code": "G6532",
+    "line_ids": [
+      "ic:hk_g_guangshengg"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 1257,
+        "dep": 1257
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:福田",
+        "station_name": "福田",
+        "arr": 1271,
+        "dep": 1276
+      },
+      {
+        "seq": 3,
+        "station_id": "rail:深圳北",
+        "station_name": "深圳北",
+        "arr": 1284,
+        "dep": 1287
+      },
+      {
+        "seq": 4,
+        "station_id": "rail:虎门",
+        "station_name": "虎门",
+        "arr": 1304,
+        "dep": 1306
+      },
+      {
+        "seq": 5,
+        "station_id": "rail:广州南",
+        "station_name": "广州南",
+        "arr": 1323,
+        "dep": 1323
       }
     ]
   },
@@ -43813,6 +50506,64 @@
     ]
   },
   {
+    "train_code": "G6564",
+    "line_ids": [
+      "ic:hk_g_guangzhoudong"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 1262,
+        "dep": 1262
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:深圳北",
+        "station_name": "深圳北",
+        "arr": 1280,
+        "dep": 1283
+      },
+      {
+        "seq": 3,
+        "station_id": "rail:东莞南",
+        "station_name": "东莞南",
+        "arr": 1301,
+        "dep": 1303
+      },
+      {
+        "seq": 4,
+        "station_id": "rail:常平",
+        "station_name": "常平",
+        "arr": 1315,
+        "dep": 1317
+      },
+      {
+        "seq": 5,
+        "station_id": "rail:东莞",
+        "station_name": "东莞",
+        "arr": 1326,
+        "dep": 1328
+      },
+      {
+        "seq": 6,
+        "station_id": "rail:广州新塘",
+        "station_name": "广州新塘",
+        "arr": 1342,
+        "dep": 1344
+      },
+      {
+        "seq": 7,
+        "station_id": "rail:广州东",
+        "station_name": "广州东",
+        "arr": 1358,
+        "dep": 1358
+      }
+    ]
+  },
+  {
     "train_code": "C7294",
     "line_ids": [
       "ic:ganshen"
@@ -43876,6 +50627,89 @@
         "station_name": "广州东",
         "arr": 1336,
         "dep": 1336
+      }
+    ]
+  },
+  {
+    "train_code": "G5826",
+    "line_ids": [
+      "ic:hk_g_guangshengg"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 1272,
+        "dep": 1272
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:福田",
+        "station_name": "福田",
+        "arr": 1286,
+        "dep": 1286
+      }
+    ]
+  },
+  {
+    "train_code": "G901",
+    "line_ids": [
+      "ic:hk_g_dongguannan"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:东莞南",
+        "station_name": "东莞南",
+        "arr": 1269,
+        "dep": 1273
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:深圳北",
+        "station_name": "深圳北",
+        "arr": 1291,
+        "dep": 1298
+      },
+      {
+        "seq": 3,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 1316,
+        "dep": 1316
+      }
+    ]
+  },
+  {
+    "train_code": "G5655",
+    "line_ids": [
+      "ic:hk_g_guangshengg"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:深圳北",
+        "station_name": "深圳北",
+        "arr": 1278,
+        "dep": 1278
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:福田",
+        "station_name": "福田",
+        "arr": 1286,
+        "dep": 1292
+      },
+      {
+        "seq": 3,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 1306,
+        "dep": 1306
       }
     ]
   },
@@ -44345,6 +51179,50 @@
     ]
   },
   {
+    "train_code": "G6587",
+    "line_ids": [
+      "ic:hk_g_guangshengg"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:广州南",
+        "station_name": "广州南",
+        "arr": 1288,
+        "dep": 1288
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:虎门",
+        "station_name": "虎门",
+        "arr": 1305,
+        "dep": 1307
+      },
+      {
+        "seq": 3,
+        "station_id": "rail:深圳北",
+        "station_name": "深圳北",
+        "arr": 1325,
+        "dep": 1329
+      },
+      {
+        "seq": 4,
+        "station_id": "rail:福田",
+        "station_name": "福田",
+        "arr": 1337,
+        "dep": 1339
+      },
+      {
+        "seq": 5,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 1353,
+        "dep": 1353
+      }
+    ]
+  },
+  {
     "train_code": "C4857",
     "line_ids": [
       "ic:guihui",
@@ -44779,6 +51657,36 @@
     ]
   },
   {
+    "train_code": "G5660",
+    "line_ids": [
+      "ic:hk_g_guangshengg"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 1304,
+        "dep": 1304
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:福田",
+        "station_name": "福田",
+        "arr": 1318,
+        "dep": 1320
+      },
+      {
+        "seq": 3,
+        "station_id": "rail:深圳北",
+        "station_name": "深圳北",
+        "arr": 1328,
+        "dep": 1338
+      }
+    ]
+  },
+  {
     "train_code": "C7108",
     "line_ids": [
       "ic:guangshen"
@@ -44849,6 +51757,29 @@
         "station_name": "广州南",
         "arr": 1344,
         "dep": 1344
+      }
+    ]
+  },
+  {
+    "train_code": "G5825",
+    "line_ids": [
+      "ic:hk_g_guangshengg"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:福田",
+        "station_name": "福田",
+        "arr": 1312,
+        "dep": 1312
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 1327,
+        "dep": 1327
       }
     ]
   },
@@ -45023,6 +51954,36 @@
         "station_name": "广州白云",
         "arr": 1396,
         "dep": 1396
+      }
+    ]
+  },
+  {
+    "train_code": "G5604",
+    "line_ids": [
+      "ic:hk_g_guangshengg"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 1322,
+        "dep": 1322
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:福田",
+        "station_name": "福田",
+        "arr": 1336,
+        "dep": 1338
+      },
+      {
+        "seq": 3,
+        "station_id": "rail:深圳北",
+        "station_name": "深圳北",
+        "arr": 1347,
+        "dep": 1347
       }
     ]
   },
@@ -45299,6 +52260,50 @@
         "station_name": "深圳",
         "arr": 1423,
         "dep": 1423
+      }
+    ]
+  },
+  {
+    "train_code": "G6502",
+    "line_ids": [
+      "ic:hk_g_guangshengg"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 1331,
+        "dep": 1331
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:福田",
+        "station_name": "福田",
+        "arr": 1345,
+        "dep": 1347
+      },
+      {
+        "seq": 3,
+        "station_id": "rail:深圳北",
+        "station_name": "深圳北",
+        "arr": 1355,
+        "dep": 1358
+      },
+      {
+        "seq": 4,
+        "station_id": "rail:虎门",
+        "station_name": "虎门",
+        "arr": 1375,
+        "dep": 1377
+      },
+      {
+        "seq": 5,
+        "station_id": "rail:广州南",
+        "station_name": "广州南",
+        "arr": 1394,
+        "dep": 1394
       }
     ]
   },
@@ -45621,6 +52626,43 @@
     ]
   },
   {
+    "train_code": "G6506",
+    "line_ids": [
+      "ic:hk_g_guangshengg"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 1346,
+        "dep": 1346
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:福田",
+        "station_name": "福田",
+        "arr": 1360,
+        "dep": 1362
+      },
+      {
+        "seq": 3,
+        "station_id": "rail:深圳北",
+        "station_name": "深圳北",
+        "arr": 1370,
+        "dep": 1374
+      },
+      {
+        "seq": 4,
+        "station_id": "rail:广州南",
+        "station_name": "广州南",
+        "arr": 1403,
+        "dep": 1403
+      }
+    ]
+  },
+  {
     "train_code": "C7120",
     "line_ids": [
       "ic:guangshen"
@@ -45847,6 +52889,73 @@
     ]
   },
   {
+    "train_code": "G6504",
+    "line_ids": [
+      "ic:hk_g_guangshengg"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 1357,
+        "dep": 1357
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:福田",
+        "station_name": "福田",
+        "arr": 1371,
+        "dep": 1373
+      },
+      {
+        "seq": 3,
+        "station_id": "rail:深圳北",
+        "station_name": "深圳北",
+        "arr": 1381,
+        "dep": 1386
+      },
+      {
+        "seq": 4,
+        "station_id": "rail:广州南",
+        "station_name": "广州南",
+        "arr": 1416,
+        "dep": 1416
+      }
+    ]
+  },
+  {
+    "train_code": "G5608",
+    "line_ids": [
+      "ic:hk_g_guangshengg"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 1380,
+        "dep": 1380
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:福田",
+        "station_name": "福田",
+        "arr": 1394,
+        "dep": 1397
+      },
+      {
+        "seq": 3,
+        "station_id": "rail:深圳北",
+        "station_name": "深圳北",
+        "arr": 1405,
+        "dep": 1405
+      }
+    ]
+  },
+  {
     "train_code": "C4813",
     "line_ids": [
       "ic:guangqing"
@@ -45915,6 +53024,59 @@
         "station_name": "飞霞",
         "arr": 1439,
         "dep": 1439
+      }
+    ]
+  },
+  {
+    "train_code": "G897",
+    "line_ids": [
+      "ic:hk_g_guangshengg"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:广州南",
+        "station_name": "广州南",
+        "arr": 1822,
+        "dep": 1827
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:深圳北",
+        "station_name": "深圳北",
+        "arr": 1857,
+        "dep": 1861
+      },
+      {
+        "seq": 3,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 1879,
+        "dep": 1879
+      }
+    ]
+  },
+  {
+    "train_code": "G899",
+    "line_ids": [
+      "ic:hk_g_guangshengg"
+    ],
+    "service_class": "ticket_12306",
+    "stops": [
+      {
+        "seq": 1,
+        "station_id": "rail:深圳北",
+        "station_name": "深圳北",
+        "arr": 1842,
+        "dep": 1867
+      },
+      {
+        "seq": 2,
+        "station_id": "rail:香港西九龙",
+        "station_name": "香港西九龙",
+        "arr": 1885,
+        "dep": 1885
       }
     ]
   }

@@ -64,7 +64,7 @@ class TrainPositionTests(unittest.TestCase):
     def test_page_has_train_layer_and_opacity_in_map_controls(self):
         html = (ROOT / "web" / "map.html").read_text(encoding="utf-8")
         self.assertIn("train_positions.js", html)
-        self.assertIn("城际列车位置", html)
+        self.assertIn("列车位置（含香港直通）", html)
         self.assertIn("train-time", html)
         self.assertIn("basemap-opacity-control", html)
         self.assertIn('id="basemap-opacity" type="range" min="0" max="100" value="27"', html)

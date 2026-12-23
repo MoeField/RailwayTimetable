@@ -50,6 +50,8 @@ jobs:
           fi
       - name: Fetch 12306 data
         run: uv run python scripts/fetch_12306.py --date "${{ steps.service_date.outputs.date }}" --concurrency 2 --refresh
+      - name: Fetch 14-day Hong Kong direct calendar
+        run: uv run python scripts/fetch_hk_calendar.py --start "${{ steps.service_date.outputs.date }}" --days 14 --concurrency 4
       - name: Build processed data
         run: uv run python scripts/build_network.py --date "${{ steps.service_date.outputs.date }}"
       - name: Build map and compact timetable

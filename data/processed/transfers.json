@@ -200,6 +200,14 @@
     "note": "站内换乘，按默认 5 分钟估算"
   },
   {
+    "from": "rail:福田",
+    "to": "metro:深圳:福田",
+    "type": "rail-metro",
+    "transfer_type": "in_station",
+    "minutes": 5,
+    "note": "站内换乘，按默认 5 分钟估算"
+  },
+  {
     "from": "rail:科韵路",
     "to": "metro:广州:科韵路",
     "type": "rail-metro",

@@ -19,7 +19,7 @@
 | `to_station` | 换乘站名；站内换乘和 `from_station` 相同；站外换乘写到达站，例如 `汉溪长隆` |
 | `from_line` | 从哪条线/哪个类别出发 |
 | `to_line` | 换到哪条线/哪个类别 |
-| `transfer_type` | `in_station`（站内）、`out_of_station`（出站/站外）、`same_platform`（同台） |
+| `transfer_type` | `in_station`（站内）、`out_of_station`（出站/站外）、`same_platform`（同台）；跨境直通默认 `hk_transfer`（30 分钟）、`hk_boarding`（香港西九龙上车 45 分钟），一般无需手写 |
 | `walk_minutes` | 走路用时（分钟），可留空 |
 | `run_minutes` | 跑步用时（分钟），可留空 |
 | `source` | 例如 `实测`、`官方`、`估算` |
@@ -81,6 +81,8 @@ T004,琶洲,琶洲,广州地铁8号线,广州城际,in_station,,5,实测,your-gi
 | 同台换乘 | 2 分钟 | 1 分钟 |
 
 广州长隆—汉溪长隆、陈村—陈村目前按 `out_of_station` 处理；广州南—番禺、广州新塘—新塘南、花都—广州北、虎门—虎门北目前自动生成站外铁路换乘连接，默认也是 10 分钟。
+
+香港西九龙直通车的换乘默认按 30 分钟；从香港西九龙上车（包括起点或换乘）默认预留 45 分钟。如要针对具体线路对覆盖，可写 `hk_transfer` / `hk_boarding` 类型的记录，或在 `from_line` / `to_line` 写具体虚拟线名。
 
 ## 多条记录
 

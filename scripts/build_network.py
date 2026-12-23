@@ -95,6 +95,66 @@ TICKET_CORRIDORS = [
 
 CORRIDORS = list(BUS_LINES) + TICKET_CORRIDORS
 
+# Virtual G/T/D through-lines to Hong Kong West Kowloon.  A through train is
+# represented on one of these lines by its in-scope stop pattern; the lines
+# share the common Shenzhen North/Futian/West Kowloon tail.  This avoids
+# inventing a separate line for every 58 stop patterns while still keeping
+# through trains on a single ride.
+HK_G_CORRIDORS = [
+    {
+        "id": "ic:hk_g_guangshengg",
+        "name": "广深港高铁（香港西九龙）",
+        "short": "广深港G",
+        "color": "#b91c1c",
+        "service_class": "ticket_12306",
+        "dedicated": False,
+        "hk_g": True,
+        "stations": ["广州南", "南沙北", "虎门", "光明城", "深圳北", "福田", "香港西九龙"],
+    },
+    {
+        "id": "ic:hk_g_guangzhoudong",
+        "name": "广州东—香港西九龙",
+        "short": "广州东—香港西九龙",
+        "color": "#b91c1c",
+        "service_class": "ticket_12306",
+        "dedicated": False,
+        "hk_g": True,
+        "stations": ["广州东", "广州新塘", "东莞", "常平", "东莞南", "光明城", "深圳北", "福田", "香港西九龙"],
+    },
+    {
+        "id": "ic:hk_g_dongguannan",
+        "name": "东莞南—香港西九龙",
+        "short": "东莞南—香港西九龙",
+        "color": "#b91c1c",
+        "service_class": "ticket_12306",
+        "dedicated": False,
+        "hk_g": True,
+        "stations": ["东莞南", "深圳北", "福田", "香港西九龙"],
+    },
+    {
+        "id": "ic:hk_g_shenzhenpingshan",
+        "name": "深圳坪山—香港西九龙",
+        "short": "深圳坪山—香港西九龙",
+        "color": "#b91c1c",
+        "service_class": "ticket_12306",
+        "dedicated": False,
+        "hk_g": True,
+        "stations": ["深圳坪山", "深圳北", "福田", "香港西九龙"],
+    },
+    {
+        "id": "ic:hk_g_guangzhoubei",
+        "name": "广州北—香港西九龙",
+        "short": "广州北—香港西九龙",
+        "color": "#b91c1c",
+        "service_class": "ticket_12306",
+        "dedicated": False,
+        "hk_g": True,
+        "stations": ["广州北", "广州南", "南沙北", "虎门", "光明城", "深圳北", "福田", "香港西九龙"],
+    },
+]
+
+ALL_CORRIDORS = list(BUS_LINES) + TICKET_CORRIDORS + HK_G_CORRIDORS
+
 SERVICE_CLASS_LABELS = {
     "bus_intercity": "广州城际",
     "ticket_12306": "国铁",
@@ -135,6 +195,7 @@ RAIL_TO_METRO = {
     "平湖": [("深圳", "平湖")],
     "深圳": [("深圳", "罗湖")],
     "深圳北": [("深圳", "深圳北站")],
+    "福田": [("深圳", "福田")],
     "深圳机场": [("深圳", "机场")],
     "深圳机场北": [("深圳", "机场北")],
     "光明城": [("深圳", "光明城")],
@@ -450,8 +511,9 @@ def normalise_stop(stop: dict) -> dict:
 # Intercity
 # ---------------------------------------------------------------------------
 def build_intercity(station_info: dict[str, dict], osm_nodes: list[dict], date: str):
-    corridor_by_id = {c["id"]: c for c in CORRIDORS}
-    corridor_by_name = {c["name"]: c for c in CORRIDORS}
+    corridor_by_id = {c["id"]: c for c in ALL_CORRIDORS}
+    all_corridor_by_id = corridor_by_id
+    corridor_by_name = {c["name"]: c for c in ALL_CORRIDORS}
     bus_scope = {name for c in CORRIDORS if c["service_class"] == "bus_intercity" for name in c["stations"]}
     ticket_scope = {name for c in CORRIDORS if c["service_class"] == "ticket_12306" for name in c["stations"]}
 
@@ -501,7 +563,6 @@ def build_intercity(station_info: dict[str, dict], osm_nodes: list[dict], date: 
         key = tuple((s["name"], s["arr"], s["dep"]) for s in stops)
         if key in seen_keys:
             continue
-        seen_keys.add(key)
 
         if not prefix_is_cs(td, names):
             continue
@@ -527,12 +588,79 @@ def build_intercity(station_info: dict[str, dict], osm_nodes: list[dict], date: 
             if not (cross_city or dedicated):
                 continue
             service_class = "ticket_12306"
+        seen_keys.add(key)
         raw_trips.append(
             {
                 "train_code": td.get("stationTrainCodeAll") or td.get("trainCode") or path.stem,
                 "train_no": payload.get("data", {}).get("trainNo"),
                 "line_ids": used,
                 "service_class": service_class,
+                "stops": scope_stops,
+            }
+        )
+
+    # G/T/D through trains touching Hong Kong West Kowloon.  Keep only the
+    # three-city + Hong Kong section, and assign each train to the most
+    # specific virtual through-line for its stop pattern.
+    def is_hk_g(code: str) -> bool:
+        # Current-day cross-border services are mostly G; future dates around
+        # 2026-12-28 use T-prefixed high-speed through services.
+        return bool(re.match(r"^[GDT]\d", code))
+
+    def hk_scope_stop(stop: dict) -> bool:
+        name = stop["name"]
+        return name == "香港西九龙" or city_of(name) in CITIES
+
+    def assign_hk_g_line(names: list[str]) -> dict | None:
+        if "广州北" in names:
+            preferred = ["ic:hk_g_guangzhoubei", "ic:hk_g_guangshengg"]
+        elif "广州东" in names:
+            preferred = ["ic:hk_g_guangzhoudong", "ic:hk_g_guangshengg"]
+        elif "深圳坪山" in names:
+            preferred = ["ic:hk_g_shenzhenpingshan", "ic:hk_g_guangshengg"]
+        elif "东莞南" in names:
+            preferred = ["ic:hk_g_dongguannan", "ic:hk_g_guangshengg"]
+        else:
+            preferred = ["ic:hk_g_guangshengg"]
+        for lid in preferred:
+            c = corridor_by_id.get(lid)
+            if c and all(n in c["stations"] for n in names):
+                return c
+        # Last-resort: any virtual line that contains all stops.
+        for c in HK_G_CORRIDORS:
+            if all(n in c["stations"] for n in names):
+                return c
+        return None
+
+    for path in sorted(TRAINS.glob(f"*_{date}.json")):
+        payload = json.loads(path.read_text(encoding="utf-8"))
+        td = payload.get("data", {}).get("trainDetail", {})
+        code = str(td.get("stationTrainCodeAll") or td.get("trainCode") or path.stem)
+        if not is_hk_g(code):
+            continue
+        stops = [normalise_stop(s) for s in get_train_stops(payload)]
+        if not stops:
+            continue
+        all_names = [s["name"] for s in stops]
+        if "香港西九龙" not in all_names:
+            continue
+        scope_stops = [s for s in stops if hk_scope_stop(s)]
+        if len(scope_stops) < 2 or "香港西九龙" not in {s["name"] for s in scope_stops}:
+            continue
+        scope_names = [s["name"] for s in scope_stops]
+        line = assign_hk_g_line(scope_names)
+        if line is None:
+            continue
+        key = tuple((s["name"], s["arr"], s["dep"]) for s in scope_stops)
+        if key in seen_keys:
+            continue
+        seen_keys.add(key)
+        raw_trips.append(
+            {
+                "train_code": code,
+                "train_no": payload.get("data", {}).get("trainNo"),
+                "line_ids": [line["id"]],
+                "service_class": "ticket_12306",
                 "stops": scope_stops,
             }
         )
@@ -550,7 +678,7 @@ def build_intercity(station_info: dict[str, dict], osm_nodes: list[dict], date: 
             if n in station_info:
                 station_tele[n] = station_info[n]["telecode"]
 
-    for c in CORRIDORS:
+    for c in ALL_CORRIDORS:
         for n in c["stations"]:
             station_lines[n].add(c["id"])
             station_cities.setdefault(n, city_of(n) or "未知")
@@ -558,7 +686,7 @@ def build_intercity(station_info: dict[str, dict], osm_nodes: list[dict], date: 
                 station_tele.setdefault(n, station_info[n]["telecode"])
 
     def station_service_class(name: str) -> str:
-        classes = {corridor_by_id[lid]["service_class"] for lid in station_lines[name]}
+        classes = {all_corridor_by_id[lid]["service_class"] for lid in station_lines[name]}
         if classes == {"bus_intercity"}:
             return "bus_intercity"
         if classes == {"ticket_12306"}:
@@ -600,7 +728,7 @@ def build_intercity(station_info: dict[str, dict], osm_nodes: list[dict], date: 
                 "in_scope": True,
                 "service_class": station_service_class(name),
                 "service_class_label": SERVICE_CLASS_LABELS.get(station_service_class(name), "未知"),
-                "lines": "|".join(sorted(corridor_by_id[x]["name"] for x in station_lines[name])),
+                "lines": "|".join(sorted(all_corridor_by_id[x]["name"] for x in station_lines[name])),
                 "line_ids": sorted(station_lines[name]),
                 "lat_wgs84": round(lat, 6),
                 "lon_wgs84": round(lon, 6),
@@ -965,7 +1093,7 @@ def main() -> None:
         json.dumps(all_stations, ensure_ascii=False, indent=2), encoding="utf-8"
     )
     (PROCESSED / "intercity_lines.json").write_text(
-        json.dumps(CORRIDORS, ensure_ascii=False, indent=2), encoding="utf-8"
+        json.dumps(ALL_CORRIDORS, ensure_ascii=False, indent=2), encoding="utf-8"
     )
     (PROCESSED / "intercity_trips.json").write_text(
         json.dumps(trips, ensure_ascii=False, indent=2), encoding="utf-8"
@@ -992,7 +1120,7 @@ def main() -> None:
                     "coordinate_systems": ["WGS-84", "GCJ-02"],
                 },
                 "stations": all_stations,
-                "intercity_lines": CORRIDORS,
+                "intercity_lines": ALL_CORRIDORS,
                 "metro_lines": metro_lines,
                 "transfers": transfers,
             },
@@ -1006,7 +1134,7 @@ def main() -> None:
         "effective_date": effective_date,
         "intercity_stations": len(rail_stations),
         "metro_stations": len(metro_stations),
-        "intercity_lines": len(CORRIDORS),
+        "intercity_lines": len(ALL_CORRIDORS),
         "metro_lines": len(metro_lines),
         "metro_patterns": sum(len(x["patterns"]) for x in metro_lines),
         "intercity_trips": len(trips),

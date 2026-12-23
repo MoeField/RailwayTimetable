@@ -33,13 +33,17 @@ CASES = [
     ("rail:广州南", "rail:番禺", "08:00", "walk"),
     ("metro:广州:体育西路", "rail:深圳北", "08:00", "walk"),
     ("rail:广州东", "rail:深圳", "10:00", "walk", "arrive"),
+    ("rail:广州南", "rail:香港西九龙", "08:00", "walk"),
+    ("rail:香港西九龙", "rail:广州南", "08:30", "walk"),
+    ("rail:广州北", "rail:香港西九龙", "08:00", "walk"),
+    ("rail:广州东", "rail:香港西九龙", "08:20", "walk"),
 ]
 
 
 def _normalise(journey: dict) -> dict:
     if "error" in journey:
         return {"error": journey["error"]}
-    keys = ["arrival_time", "duration_min", "transfers", "transfer_mode", "departure_time", "service_date", "time_mode", "arrive_by"]
+    keys = ["arrival_time", "duration_min", "transfers", "transfer_mode", "departure_time", "service_date", "time_mode", "arrive_by", "boarding_buffer_min"]
     result = {key: journey.get(key) for key in keys}
     result["legs"] = []
     for leg in journey.get("legs", []):
@@ -94,11 +98,13 @@ class JavaScriptPlannerTests(unittest.TestCase):
         html = (ROOT / "web" / "map.html").read_text(encoding="utf-8")
         self.assertIn('./planner.js', html)
         self.assertIn('./train_positions.js', html)
-        self.assertIn('城际列车位置', html)
+        self.assertIn('列车位置（含香港直通）', html)
         self.assertIn('./timetable.js', html)
         self.assertIn('./timetable.json', html)
         self.assertNotIn('./intercity_trips.json', html)
         self.assertIn('./transfer_times.csv', html)
+        self.assertIn('./hk_calendar.json', html)
+        self.assertIn('香港西九龙直通', html)
         self.assertNotIn('/api/plan', html)
         self.assertNotIn('staticPages', html)
 
@@ -109,6 +115,12 @@ class JavaScriptPlannerTests(unittest.TestCase):
             (ROOT / "web" / "transfer_times.csv").read_bytes(),
             (ROOT / "data" / "transfer_times.csv").read_bytes(),
             "run scripts/build_map.py after changing transfer_times.csv",
+        )
+        self.assertTrue((ROOT / "web" / "hk_calendar.json").exists(), "run scripts/build_map.py")
+        self.assertEqual(
+            (ROOT / "web" / "hk_calendar.json").read_bytes(),
+            (ROOT / "data" / "processed" / "hk_calendar.json").read_bytes(),
+            "run scripts/build_map.py after updating hk_calendar.json",
         )
 
 

@@ -2,8 +2,10 @@
 
 Model
 -----
-* Intercity C/S services use the actual 12306 stop times for the effective
-  service day.
+* Intercity C/S services and G/T/D Hong Kong West Kowloon through services use
+  the actual 12306 stop times for the effective service day.
+* Cross-border G/T/D transfers use a 30-minute default; boarding at Hong Kong
+  West Kowloon adds a 45-minute border/security buffer.
 * Metro services use a frequency model: line-level first/last departures,
   weekday peak/off-peak headways, station-to-station running times from
   MetroEditor distances or straight-line fallbacks, and a small dwell time.
@@ -229,8 +231,10 @@ class JourneyRouter:
                 "service_class": line.get("service_class", "ticket_12306"),
                 "color": line.get("color", "#b91c1c"),
                 "is_metro": False,
+                "hk_g": bool(line.get("hk_g")),
             }
         self.line_meta.update(SYNTHETIC_LINES)
+        self.hk_west_kowloon = "rail:香港西九龙"
 
         # Rail <-> metro links, carrying the transfer type (in_station /
         # out_of_station).  The actual minutes come from transfer_times.csv or
@@ -308,9 +312,19 @@ class JourneyRouter:
         for ti, trip in enumerate(trips):
             stops = trip["stops"]
             fallback = "ic:connector_bus" if trip.get("service_class") == "bus_intercity" else "ic:connector_ticket"
+            declared = [lid for lid in (trip.get("line_ids") or []) if lid in self.intercity_lines]
             seg_lines: list[str] = []
             for a, b in zip(stops, stops[1:]):
-                seg_lines.append(segment_line_map.get((a["station_name"], b["station_name"]), fallback))
+                line_id = None
+                # Prefer the line(s) the builder actually assigned to this trip.
+                # This keeps through G/T/D Hong Kong services on their virtual
+                # through-line instead of falling back to an earlier C/S corridor.
+                for lid in declared:
+                    names = self.intercity_lines[lid].get("stations") or []
+                    if a["station_name"] in names and b["station_name"] in names:
+                        line_id = lid
+                        break
+                seg_lines.append(line_id or segment_line_map.get((a["station_name"], b["station_name"]), fallback))
             self.trip_segment_lines[trip["train_code"]] = seg_lines
             for i, lid in enumerate(seg_lines):
                 a = stops[i]["station_id"]
@@ -335,6 +349,20 @@ class JourneyRouter:
         if not line_id:
             return ""
         return self.line_meta.get(line_id, {}).get("name", "")
+
+    def _hk_transfer_type(
+        self,
+        from_sid: str,
+        to_sid: str,
+        from_lid: str,
+        to_lid: str,
+    ) -> str:
+        """30-minute transfer for G/T/D HK services; 45 minutes at West Kowloon."""
+        if from_sid == self.hk_west_kowloon or to_sid == self.hk_west_kowloon:
+            return "hk_boarding"
+        if self.line_meta.get(from_lid, {}).get("hk_g") or self.line_meta.get(to_lid, {}).get("hk_g"):
+            return "hk_transfer"
+        return "in_station"
 
     def _transfer_time(
         self,
@@ -412,6 +440,8 @@ class JourneyRouter:
 
         mode = transfer_mode
         start_min = parse_hhmm(departure_time)
+        boarding_buffer = 45.0 if origin == self.hk_west_kowloon else 0.0
+        initial_ready = start_min + boarding_buffer
         # Virtual start node so an initial walk to a linked station can also be
         # reconstructed as a real leg.
         start_node = ("O", origin, "")
@@ -426,9 +456,10 @@ class JourneyRouter:
                 prev[node] = (parent, action)
                 heapq.heappush(pq, (time, node))
 
-        # Initial boarding states at the origin.
+        # Initial boarding states at the origin.  Starting at Hong Kong West
+        # Kowloon requires the 45-minute border/security buffer before boarding.
         for lid in sorted(self.lines_at_station.get(origin, set())):
-            relax(("R", origin, lid), float(start_min), start_node, {"type": "start"})
+            relax(("R", origin, lid), float(initial_ready), start_node, {"type": "start"})
 
         # The user may walk from the origin to an adjacent linked station
         # before boarding the first vehicle.
@@ -437,7 +468,7 @@ class JourneyRouter:
                 minutes, source, note = self._initial_walk_time(origin, other, to_lid, ttype, mode)
                 relax(
                     ("R", other, to_lid),
-                    float(start_min) + minutes,
+                    float(initial_ready) + minutes,
                     start_node,
                     {
                         "type": "walk",
@@ -522,8 +553,9 @@ class JourneyRouter:
             else:
                 # Change to another line at the same physical station.
                 for to_lid in sorted(self.lines_at_station.get(sid, set())):
+                    transfer_type = self._hk_transfer_type(sid, sid, lid, to_lid)
                     minutes, source, note = self._transfer_time(
-                        sid, sid, lid, to_lid, "in_station", mode
+                        sid, sid, lid, to_lid, transfer_type, mode
                     )
                     relax(
                         ("R", sid, to_lid),
@@ -535,7 +567,7 @@ class JourneyRouter:
                             "minutes": minutes,
                             "from_line": lid,
                             "to_line": to_lid,
-                            "transfer_type": "in_station",
+                            "transfer_type": transfer_type,
                             "source": source,
                             "note": note,
                         },
@@ -544,8 +576,9 @@ class JourneyRouter:
                 # reverse) and then board a line there.
                 for other, ttype in self.links.get(sid, []):
                     for to_lid in sorted(self.lines_at_station.get(other, set())):
+                        transfer_type = self._hk_transfer_type(sid, other, lid, to_lid)
                         minutes, source, note = self._transfer_time(
-                            sid, other, lid, to_lid, ttype, mode
+                            sid, other, lid, to_lid, transfer_type, mode
                         )
                         relax(
                             ("R", other, to_lid),
@@ -558,7 +591,7 @@ class JourneyRouter:
                                 "minutes": minutes,
                                 "from_line": lid,
                                 "to_line": to_lid,
-                                "transfer_type": ttype,
+                                "transfer_type": transfer_type,
                                 "source": source,
                                 "note": note,
                             },
@@ -686,6 +719,7 @@ class JourneyRouter:
             "duration_min": round(arrival - start_min, 1),
             "transfers": transfers,
             "transfer_mode": mode,
+            "boarding_buffer_min": boarding_buffer if boarding_buffer else 0,
             "legs": merged,
         }
 
