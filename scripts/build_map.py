@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Embed the generated network and build the compact browser timetable."""
+from datetime import datetime, timezone
 from pathlib import Path
 import json
 
@@ -9,6 +10,7 @@ network = json.loads((ROOT / "data" / "processed" / "network.json").read_text(en
 trips = json.loads((ROOT / "data" / "processed" / "intercity_trips.json").read_text(encoding="utf-8"))
 payload = json.dumps(network, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
 out = template.replace("/*__NETWORK_JSON__*/null", payload)
+out = out.replace("__BUILD_VERSION__", datetime.now(timezone.utc).strftime("%Y%m%d%H%M%S"))
 (ROOT / "web" / "map.html").write_text(out, encoding="utf-8")
 # Keep a copy next to the page so the map + CSV can be served as a self-contained folder.
 (ROOT / "web" / "stations.csv").write_bytes((ROOT / "data" / "processed" / "stations.csv").read_bytes())

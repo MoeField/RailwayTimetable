@@ -52,9 +52,18 @@
       );
       this.lines = new Map((network.intercity_lines || []).map((line) => [line.id, line]));
       this.segmentLineMap = new Map();
+      this.stationAdjacency = new Map();
       for (const line of network.intercity_lines || []) {
         const names = line.stations || [];
         for (let i = 0; i < names.length; i += 1) {
+          if (i + 1 < names.length) {
+            const a = names[i];
+            const b = names[i + 1];
+            if (!this.stationAdjacency.has(a)) this.stationAdjacency.set(a, []);
+            if (!this.stationAdjacency.has(b)) this.stationAdjacency.set(b, []);
+            this.stationAdjacency.get(a).push({ to: b, lineId: line.id });
+            this.stationAdjacency.get(b).push({ to: a, lineId: line.id });
+          }
           for (let j = i + 1; j < names.length; j += 1) {
             const a = names[i];
             const b = names[j];
@@ -63,6 +72,7 @@
           }
         }
       }
+      this.connectorPathCache = new Map();
       this.tripLines = new Map();
       for (const trip of this.trips) {
         const stops = trip.stops || [];
@@ -134,18 +144,33 @@
       };
     }
 
-    _projectAlongLine(lineId, fromName, toName, progress) {
-      const line = this.lines.get(lineId);
-      if (!line || !Array.isArray(line.stations)) return null;
-      const fromIndex = line.stations.indexOf(fromName);
-      const toIndex = line.stations.indexOf(toName);
-      if (fromIndex < 0 || toIndex < 0 || fromIndex === toIndex) return null;
-      const names = [];
-      if (fromIndex < toIndex) {
-        for (let i = fromIndex; i <= toIndex; i += 1) names.push(line.stations[i]);
-      } else {
-        for (let i = fromIndex; i >= toIndex; i -= 1) names.push(line.stations[i]);
+    _inferConnectorPath(fromName, toName) {
+      const key = pairKey(fromName, toName);
+      if (this.connectorPathCache.has(key)) return this.connectorPathCache.get(key);
+      const queue = [{ station: fromName, stations: [fromName], lineIds: [] }];
+      const seen = new Set([fromName]);
+      let result = null;
+      while (queue.length) {
+        const current = queue.shift();
+        if (current.station === toName) {
+          result = { stations: current.stations, lineIds: current.lineIds };
+          break;
+        }
+        for (const edge of this.stationAdjacency.get(current.station) || []) {
+          if (seen.has(edge.to)) continue;
+          seen.add(edge.to);
+          queue.push({
+            station: edge.to,
+            stations: current.stations.concat(edge.to),
+            lineIds: current.lineIds.concat(edge.lineId),
+          });
+        }
       }
+      this.connectorPathCache.set(key, result);
+      return result;
+    }
+
+    _projectAlongPath(names, progress) {
       const points = names.map((name) => this.railByName.get(name)).filter(Boolean);
       if (points.length < 2) return null;
       const cumulative = [0];
@@ -171,6 +196,21 @@
       };
     }
 
+    _projectAlongLine(lineId, fromName, toName, progress) {
+      const line = this.lines.get(lineId);
+      if (!line || !Array.isArray(line.stations)) return null;
+      const fromIndex = line.stations.indexOf(fromName);
+      const toIndex = line.stations.indexOf(toName);
+      if (fromIndex < 0 || toIndex < 0 || fromIndex === toIndex) return null;
+      const names = [];
+      if (fromIndex < toIndex) {
+        for (let i = fromIndex; i <= toIndex; i += 1) names.push(line.stations[i]);
+      } else {
+        for (let i = fromIndex; i >= toIndex; i -= 1) names.push(line.stations[i]);
+      }
+      return this._projectAlongPath(names, progress);
+    }
+
     _onSegment(trip, stops, index, lineIds, minutes) {
       const a = this._station(stops[index]);
       const b = this._station(stops[index + 1]);
@@ -179,13 +219,24 @@
       const duration = arr - dep;
       const progress = duration > 0 ? clamp((minutes - dep) / duration, 0, 1) : 1;
       const lineId = lineIds[index];
+      const fromName = stops[index].station_name;
+      const toName = stops[index + 1].station_name;
+      let projected = this._projectAlongLine(lineId, fromName, toName, progress);
+      let inferredLineName = null;
+      if (!projected && (!this.lines.has(lineId) || lineId.startsWith('ic:connector'))) {
+        const path = this._inferConnectorPath(fromName, toName);
+        if (path) {
+          projected = this._projectAlongPath(path.stations, progress);
+          const names = [];
+          for (const id of path.lineIds) {
+            const name = this.lines.get(id) && this.lines.get(id).name;
+            if (name && !names.includes(name)) names.push(name);
+          }
+          if (names.length) inferredLineName = names.join(' → ');
+        }
+      }
       const data = this._base(trip, stops, lineId, index, index);
-      const projected = this._projectAlongLine(
-        lineId,
-        stops[index].station_name,
-        stops[index + 1].station_name,
-        progress
-      );
+      if (inferredLineName) data.lineName = inferredLineName;
       return {
         ...data,
         status: progress >= 1 ? 'arriving' : 'moving',

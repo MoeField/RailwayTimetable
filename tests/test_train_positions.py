@@ -42,6 +42,25 @@ class TrainPositionTests(unittest.TestCase):
         self.assertEqual(c8003["eta"], "08:57")
         self.assertAlmostEqual(c8003["progress"], 30 / 57, places=6)
 
+    def test_connector_segment_uses_corridor_path(self):
+        node = shutil.which("node")
+        if not node:
+            self.skipTest("node is not installed")
+        proc = subprocess.run(
+            [node, str(HARNESS)],
+            input=json.dumps([718]),
+            text=True,
+            capture_output=True,
+            cwd=str(ROOT),
+            timeout=120,
+        )
+        self.assertEqual(proc.returncode, 0, proc.stderr[-2000:])
+        positions = json.loads(proc.stdout)[0]
+        s4834 = next(train for train in positions if train["tripCode"] == "S4834")
+        self.assertEqual(s4834["from"], "虎门北")
+        self.assertEqual(s4834["to"], "广州莲花山")
+        self.assertEqual(s4834["lineName"], "穗深城际 → 广惠城际")
+
     def test_page_has_train_layer_and_opacity_in_map_controls(self):
         html = (ROOT / "web" / "map.html").read_text(encoding="utf-8")
         self.assertIn("train_positions.js", html)
