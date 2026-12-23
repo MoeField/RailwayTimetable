@@ -25,6 +25,16 @@
     return Math.max(lo, Math.min(hi, value));
   }
 
+  function haversineKm(lat1, lon1, lat2, lon2) {
+    const r = 6371.0088;
+    const p1 = lat1 * Math.PI / 180;
+    const p2 = lat2 * Math.PI / 180;
+    const dp = (lat2 - lat1) * Math.PI / 180;
+    const dl = (lon2 - lon1) * Math.PI / 180;
+    const a = Math.sin(dp / 2) ** 2 + Math.cos(p1) * Math.cos(p2) * Math.sin(dl / 2) ** 2;
+    return 2 * r * Math.asin(Math.sqrt(a));
+  }
+
   function formatMinutes(value) {
     const rounded = Math.round(value);
     const hh = Math.floor(rounded / 60) % 24;
@@ -37,6 +47,9 @@
       this.network = network;
       this.trips = Array.isArray(trips) ? trips : [];
       this.stations = new Map((network.stations || []).map((s) => [s.id, s]));
+      this.railByName = new Map(
+        (network.stations || []).filter((s) => s.kind === 'intercity').map((s) => [s.name, s])
+      );
       this.lines = new Map((network.intercity_lines || []).map((line) => [line.id, line]));
       this.segmentLineMap = new Map();
       for (const line of network.intercity_lines || []) {
@@ -121,6 +134,43 @@
       };
     }
 
+    _projectAlongLine(lineId, fromName, toName, progress) {
+      const line = this.lines.get(lineId);
+      if (!line || !Array.isArray(line.stations)) return null;
+      const fromIndex = line.stations.indexOf(fromName);
+      const toIndex = line.stations.indexOf(toName);
+      if (fromIndex < 0 || toIndex < 0 || fromIndex === toIndex) return null;
+      const names = [];
+      if (fromIndex < toIndex) {
+        for (let i = fromIndex; i <= toIndex; i += 1) names.push(line.stations[i]);
+      } else {
+        for (let i = fromIndex; i >= toIndex; i -= 1) names.push(line.stations[i]);
+      }
+      const points = names.map((name) => this.railByName.get(name)).filter(Boolean);
+      if (points.length < 2) return null;
+      const cumulative = [0];
+      for (let i = 1; i < points.length; i += 1) {
+        cumulative.push(
+          cumulative[i - 1] +
+            haversineKm(points[i - 1].lat_gcj02, points[i - 1].lon_gcj02, points[i].lat_gcj02, points[i].lon_gcj02)
+        );
+      }
+      const total = cumulative[cumulative.length - 1];
+      if (total <= 0) return null;
+      const target = clamp(progress, 0, 1) * total;
+      let segment = 1;
+      while (segment < cumulative.length - 1 && cumulative[segment] < target) segment += 1;
+      const startDistance = cumulative[segment - 1];
+      const segmentDistance = cumulative[segment] - startDistance;
+      const fraction = segmentDistance > 0 ? clamp((target - startDistance) / segmentDistance, 0, 1) : 0;
+      const a = points[segment - 1];
+      const b = points[segment];
+      return {
+        lat: a.lat_gcj02 + (b.lat_gcj02 - a.lat_gcj02) * fraction,
+        lon: a.lon_gcj02 + (b.lon_gcj02 - a.lon_gcj02) * fraction,
+      };
+    }
+
     _onSegment(trip, stops, index, lineIds, minutes) {
       const a = this._station(stops[index]);
       const b = this._station(stops[index + 1]);
@@ -130,11 +180,21 @@
       const progress = duration > 0 ? clamp((minutes - dep) / duration, 0, 1) : 1;
       const lineId = lineIds[index];
       const data = this._base(trip, stops, lineId, index, index);
+      const projected = this._projectAlongLine(
+        lineId,
+        stops[index].station_name,
+        stops[index + 1].station_name,
+        progress
+      );
       return {
         ...data,
         status: progress >= 1 ? 'arriving' : 'moving',
-        lat: a.lat_gcj02 + (b.lat_gcj02 - a.lat_gcj02) * progress,
-        lon: a.lon_gcj02 + (b.lon_gcj02 - a.lon_gcj02) * progress,
+        lat: projected
+          ? projected.lat
+          : a.lat_gcj02 + (b.lat_gcj02 - a.lat_gcj02) * progress,
+        lon: projected
+          ? projected.lon
+          : a.lon_gcj02 + (b.lon_gcj02 - a.lon_gcj02) * progress,
         from: this._brief(stops[index]),
         to: this._brief(stops[index + 1]),
         progress,

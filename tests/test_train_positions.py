@@ -48,6 +48,8 @@ class TrainPositionTests(unittest.TestCase):
         self.assertIn("城际列车位置", html)
         self.assertIn("train-time", html)
         self.assertIn("basemap-opacity-control", html)
+        self.assertIn('id="basemap-opacity" type="range" min="0" max="100" value="27"', html)
+        self.assertIn('class="train-symbol', html)
         self.assertNotIn('<div class="basemap-control">', html)
 
 

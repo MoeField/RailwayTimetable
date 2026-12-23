@@ -39,8 +39,8 @@
     .train-control-time button { font: inherit; font-size: 11px; padding: 5px 7px; border: 1px solid #cbd5e1; border-radius: 6px; background: #f8fafc; cursor: pointer; }
     .train-status { margin-top: 6px; color: var(--muted); line-height: 1.4; }
     .train-icon { background: transparent; border: 0; }
-    .train-position { display: block; width: 12px; height: 12px; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 0 0 1px rgba(15,23,42,.28), 0 2px 5px rgba(15,23,42,.25); background: #047857; }
-    .train-position.ticket_12306 { background: #b91c1c; }
+    .train-symbol { display: block; overflow: visible; color: #047857; filter: drop-shadow(0 0 0 1px rgba(15,23,42,.28)) drop-shadow(0 2px 3px rgba(15,23,42,.25)); transform-origin: center; }
+    .train-symbol.ticket_12306 { color: #b91c1c; }
     .search-wrap { position: relative; margin: 0 0 14px; }
     #search { width: 100%; font: inherit; font-size: 14px; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 9px; outline: none; background: #fff; }
     #search:focus { border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37,99,235,.12); }
@@ -582,8 +582,8 @@ const layerControl = L.control.layers(
 
 const opacityBox = L.DomUtil.create('div', 'basemap-opacity-control');
 opacityBox.innerHTML = `
-  <label for="basemap-opacity">底图透明度 <output id="basemap-opacity-value">100%</output></label>
-  <input id="basemap-opacity" type="range" min="0" max="100" value="100" step="1" aria-label="高德底图透明度">
+  <label for="basemap-opacity">底图透明度 <output id="basemap-opacity-value">27%</output></label>
+  <input id="basemap-opacity" type="range" min="0" max="100" value="27" step="1" aria-label="高德底图透明度">
 `;
 layerControl.getContainer().appendChild(opacityBox);
 const basemapOpacity = document.getElementById('basemap-opacity');
@@ -613,6 +613,15 @@ function clockHHMM() {
 function parseClock(value) {
   const parts = String(value || '').split(':');
   return parseInt(parts[0], 10) * 60 + parseInt(parts[1], 10);
+}
+
+function bearingDegrees(lat1, lon1, lat2, lon2) {
+  const p1 = lat1 * Math.PI / 180;
+  const p2 = lat2 * Math.PI / 180;
+  const dl = (lon2 - lon1) * Math.PI / 180;
+  const y = Math.sin(dl) * Math.cos(p2);
+  const x = Math.cos(p1) * Math.sin(p2) - Math.sin(p1) * Math.cos(p2) * Math.cos(dl);
+  return (Math.atan2(y, x) * 180 / Math.PI + 360) % 360;
 }
 
 let trainManager = null;
@@ -674,11 +683,16 @@ async function refreshTrainPositions() {
     const positions = trainManager.positionsAt(minutes);
     trainPositionLayer.clearLayers();
     for (const p of positions) {
+      const nextStation = stationById.get(p.nextStation.id);
+      let rotation = 0;
+      if (nextStation && p.status !== 'dwelling') {
+        rotation = bearingDegrees(p.lat, p.lon, nextStation.lat_gcj02, nextStation.lon_gcj02);
+      }
       const icon = L.divIcon({
         className: 'train-icon',
-        html: `<span class="train-position ${esc(p.serviceClass)}"></span>`,
-        iconSize: [12, 12],
-        iconAnchor: [6, 6],
+        html: `<svg class="train-symbol ${esc(p.serviceClass)}" viewBox="0 0 16 16" width="16" height="16" style="transform:rotate(${rotation}deg)" aria-hidden="true"><path d="M8 1.5 L14.5 13.5 L1.5 13.5 Z" fill="currentColor" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg>`,
+        iconSize: [16, 16],
+        iconAnchor: [8, 8],
       });
       const marker = L.marker([p.lat, p.lon], { icon, pane: 'trainPane', keyboard: false });
       const movement = p.status === 'dwelling'
