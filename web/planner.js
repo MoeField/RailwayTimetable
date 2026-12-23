@@ -28,7 +28,7 @@
       is_metro: false,
     },
     'ic:connector_ticket': {
-      name: '仅12306城际（连接段）',
+      name: '国铁城际（连接段）',
       service_class: 'ticket_12306',
       color: '#b91c1c',
       is_metro: false,
@@ -595,7 +595,7 @@
       const meta = this.lineMeta.get(lineId) || { service_class: 'ticket_12306', is_metro: false };
       if (meta.is_metro) return ['地铁'];
       if (meta.service_class === 'bus_intercity') return ['公交化城际', '城际'];
-      return ['仅12306', '城际'];
+      return ['国铁', '仅12306', '城际'];
     }
 
     _lineName(lineId) {
@@ -921,6 +921,40 @@
         service_date: this.serviceDate,
         legs: merged,
       };
+    }
+
+    planArriveBy(origin, destination, arrivalTime, transferMode) {
+      const mode = transferMode || 'walk';
+      if (!this.stations.has(origin) || !this.stations.has(destination)) throw new Error('unknown station');
+      if (mode !== 'walk' && mode !== 'run') throw new Error("transfer_mode must be 'walk' or 'run'");
+      const deadline = parseHHMM(arrivalTime);
+      let low = 0;
+      let high = deadline;
+      let best = null;
+      let bestDeparture = 0;
+      while (low <= high) {
+        const mid = Math.floor((low + high) / 2);
+        let journey;
+        try {
+          journey = this.plan(origin, destination, formatMinutes(mid), mode);
+        } catch (err) {
+          high = mid - 1;
+          continue;
+        }
+        const arrival = mid + journey.duration_min;
+        if (arrival <= deadline + 1e-6) {
+          best = journey;
+          bestDeparture = mid;
+          low = mid + 1;
+        } else {
+          high = mid - 1;
+        }
+      }
+      if (!best) throw new Error('no journey found by this arrival time');
+      best.departure_time = formatMinutes(bestDeparture);
+      best.time_mode = 'arrive';
+      best.arrive_by = arrivalTime;
+      return best;
     }
   }
 

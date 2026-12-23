@@ -22,7 +22,12 @@ SERVICE_DATE = router.network["meta"]["effective_date"]
 class PlanRequest(BaseModel):
     origin: str = Field(description="station id, e.g. rail:广州东 or metro:广州:体育西路")
     destination: str = Field(description="station id")
-    departure_time: str = Field(default="08:00", pattern=r"^([01]\d|2[0-3]):[0-5]\d$")
+    departure_time: str = Field(
+        default="08:00",
+        pattern=r"^([01]\d|2[0-3]):[0-5]\d$",
+        description="departure time, or latest arrival time when time_mode=arrive",
+    )
+    time_mode: Literal["depart", "arrive"] = "depart"
     transfer_mode: Literal["walk", "run"] = "walk"
 
 
@@ -70,7 +75,12 @@ def stations() -> list[dict]:
 @app.post("/api/plan")
 def plan(req: PlanRequest) -> dict:
     try:
-        journey = router.plan(req.origin, req.destination, req.departure_time, transfer_mode=req.transfer_mode)
+        if req.time_mode == "arrive":
+            journey = router.plan_arrive_by(
+                req.origin, req.destination, req.departure_time, transfer_mode=req.transfer_mode
+            )
+        else:
+            journey = router.plan(req.origin, req.destination, req.departure_time, transfer_mode=req.transfer_mode)
     except KeyError:
         raise HTTPException(status_code=404, detail="unknown station id")
     except LookupError:

@@ -97,8 +97,8 @@ CORRIDORS = list(BUS_LINES) + TICKET_CORRIDORS
 
 SERVICE_CLASS_LABELS = {
     "bus_intercity": "公交化城际",
-    "ticket_12306": "仅12306",
-    "both": "公交化+12306",
+    "ticket_12306": "国铁",
+    "both": "公交化+国铁",
     "metro": "地铁",
 }
 

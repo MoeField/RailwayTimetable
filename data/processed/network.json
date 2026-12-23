@@ -45,7 +45,7 @@
       "network": "intercity",
       "in_scope": true,
       "service_class": "ticket_12306",
-      "service_class_label": "仅12306",
+      "service_class_label": "国铁",
       "lines": "广深铁路（C字头）",
       "line_ids": [
         "ic:guangshen"
@@ -67,7 +67,7 @@
       "network": "intercity",
       "in_scope": true,
       "service_class": "ticket_12306",
-      "service_class_label": "仅12306",
+      "service_class_label": "国铁",
       "lines": "赣深高铁（C字头）",
       "line_ids": [
         "ic:ganshen"
@@ -222,7 +222,7 @@
       "network": "intercity",
       "in_scope": true,
       "service_class": "ticket_12306",
-      "service_class_label": "仅12306",
+      "service_class_label": "国铁",
       "lines": "广深铁路（C字头）",
       "line_ids": [
         "ic:guangshen"
@@ -332,7 +332,7 @@
       "network": "intercity",
       "in_scope": true,
       "service_class": "ticket_12306",
-      "service_class_label": "仅12306",
+      "service_class_label": "国铁",
       "lines": "广深铁路（C字头）",
       "line_ids": [
         "ic:guangshen"
@@ -398,7 +398,7 @@
       "network": "intercity",
       "in_scope": true,
       "service_class": "ticket_12306",
-      "service_class_label": "仅12306",
+      "service_class_label": "国铁",
       "lines": "广深港高铁（C字头）",
       "line_ids": [
         "ic:guangshengg"
@@ -904,7 +904,7 @@
       "network": "intercity",
       "in_scope": true,
       "service_class": "ticket_12306",
-      "service_class_label": "仅12306",
+      "service_class_label": "国铁",
       "lines": "广深港高铁（C字头）",
       "line_ids": [
         "ic:guangshengg"
@@ -1036,7 +1036,7 @@
       "network": "intercity",
       "in_scope": true,
       "service_class": "ticket_12306",
-      "service_class_label": "仅12306",
+      "service_class_label": "国铁",
       "lines": "广深铁路（C字头）",
       "line_ids": [
         "ic:guangshen"
@@ -1058,7 +1058,7 @@
       "network": "intercity",
       "in_scope": true,
       "service_class": "ticket_12306",
-      "service_class_label": "仅12306",
+      "service_class_label": "国铁",
       "lines": "广深铁路（C字头）",
       "line_ids": [
         "ic:guangshen"
@@ -1080,7 +1080,7 @@
       "network": "intercity",
       "in_scope": true,
       "service_class": "ticket_12306",
-      "service_class_label": "仅12306",
+      "service_class_label": "国铁",
       "lines": "广深铁路（C字头）",
       "line_ids": [
         "ic:guangshen"
@@ -1102,7 +1102,7 @@
       "network": "intercity",
       "in_scope": true,
       "service_class": "ticket_12306",
-      "service_class_label": "仅12306",
+      "service_class_label": "国铁",
       "lines": "广深港高铁（C字头）",
       "line_ids": [
         "ic:guangshengg"
@@ -1146,7 +1146,7 @@
       "network": "intercity",
       "in_scope": true,
       "service_class": "ticket_12306",
-      "service_class_label": "仅12306",
+      "service_class_label": "国铁",
       "lines": "广深铁路（C字头）",
       "line_ids": [
         "ic:guangshen"
@@ -1168,7 +1168,7 @@
       "network": "intercity",
       "in_scope": true,
       "service_class": "both",
-      "service_class_label": "公交化+12306",
+      "service_class_label": "公交化+国铁",
       "lines": "广深铁路（C字头）|广清城际",
       "line_ids": [
         "ic:guangqing",
@@ -1879,7 +1879,7 @@
       "network": "intercity",
       "in_scope": true,
       "service_class": "ticket_12306",
-      "service_class_label": "仅12306",
+      "service_class_label": "国铁",
       "lines": "广深港高铁（C字头）",
       "line_ids": [
         "ic:guangshengg"
@@ -1901,7 +1901,7 @@
       "network": "intercity",
       "in_scope": true,
       "service_class": "ticket_12306",
-      "service_class_label": "仅12306",
+      "service_class_label": "国铁",
       "lines": "广深铁路（C字头）",
       "line_ids": [
         "ic:guangshen"
@@ -1945,7 +1945,7 @@
       "network": "intercity",
       "in_scope": true,
       "service_class": "ticket_12306",
-      "service_class_label": "仅12306",
+      "service_class_label": "国铁",
       "lines": "广深铁路（C字头）",
       "line_ids": [
         "ic:guangshen"
@@ -1967,7 +1967,7 @@
       "network": "intercity",
       "in_scope": true,
       "service_class": "ticket_12306",
-      "service_class_label": "仅12306",
+      "service_class_label": "国铁",
       "lines": "厦深铁路（C字头）|广深港高铁（C字头）|赣深高铁（C字头）",
       "line_ids": [
         "ic:ganshen",
@@ -1991,7 +1991,7 @@
       "network": "intercity",
       "in_scope": true,
       "service_class": "ticket_12306",
-      "service_class_label": "仅12306",
+      "service_class_label": "国铁",
       "lines": "厦深铁路（C字头）",
       "line_ids": [
         "ic:xiashen"

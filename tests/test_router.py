@@ -3,7 +3,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from railwaytimetable.router import JourneyRouter
+from railwaytimetable.router import JourneyRouter, parse_hhmm
 
 ROOT = Path(__file__).resolve().parents[1]
 SNAPSHOT = ROOT / "tests" / "fixtures" / "snapshot"
@@ -136,6 +136,17 @@ class RouterTests(unittest.TestCase):
         j = self.router.plan("rail:广州东", "rail:深圳", "03:00")
         self.assertEqual(j["legs"][0]["trip_code"], "C7001")
         self.assertEqual(j["arrival_time"], "07:22")
+
+    def test_arrive_by_latest_departure(self):
+        j = self.router.plan_arrive_by("rail:广州东", "rail:深圳", "10:00")
+        self.assertEqual(j["departure_time"], "09:00")
+        self.assertEqual(j["arrival_time"], "09:57")
+        self.assertEqual(j["time_mode"], "arrive")
+        self.assertEqual(j["arrive_by"], "10:00")
+        later = self.router.plan("rail:广州东", "rail:深圳", "09:01")
+        self.assertGreater(parse_hhmm(later["arrival_time"]), 10 * 60)
+        with self.assertRaises(LookupError):
+            self.router.plan_arrive_by("rail:广州东", "rail:深圳", "05:00")
 
     def test_after_last_train(self):
         with self.assertRaises(LookupError):

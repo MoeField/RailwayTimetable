@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>广州—东莞—深圳 公交化城际 + 仅12306 + 地铁 整合地图与路径规划</title>
+  <title>广州—东莞—深圳 公交化城际 + 国铁 + 地铁 整合地图与路径规划</title>
   <link rel="stylesheet" href="./vendor/leaflet/leaflet.css">
   <style>
     :root {
@@ -117,8 +117,8 @@
 <body>
 <div id="app">
   <aside id="sidebar">
-    <h1>广州—东莞—深圳<br>公交化城际 · 仅12306 · 地铁<br>整合地图与路径规划</h1>
-    <div class="sub">数据日期 <span id="service-date-label">—</span> · 公交化城际六线完整 · 仅12306城际 · 地铁 · 底图：高德 GCJ-02</div>
+    <h1>广州—东莞—深圳<br>公交化城际 · 国铁 · 地铁<br>整合地图与路径规划</h1>
+    <div class="sub">数据日期 <span id="service-date-label">—</span> · 公交化城际六线完整 · 国铁城际 · 地铁 · 底图：高德 GCJ-02</div>
     <div class="stats">
       <div class="stat"><b id="stat-rail">—</b><span>城际/国铁站</span></div>
       <div class="stat"><b id="stat-metro">—</b><span>地铁站</span></div>
@@ -134,13 +134,20 @@
         <button id="plan-go" type="button">规划路径</button>
       </div>
       <div class="planner-options">
+        <label for="plan-time-mode">时间依据</label>
+        <select id="plan-time-mode" aria-label="时间依据">
+          <option value="depart">按出发时间</option>
+          <option value="arrive">按到达时间</option>
+        </select>
+      </div>
+      <div class="planner-options">
         <label for="plan-transfer-mode">换乘方式</label>
         <select id="plan-transfer-mode" aria-label="换乘方式">
           <option value="walk">走路</option>
           <option value="run">跑步</option>
         </select>
       </div>
-      <div class="hint">运行图：<span id="service-date-hint">—</span>。城际为 12306 逐班时刻；地铁按首末班 + 行车间隔模型。路径规划在浏览器本地计算，无需 API；点击地图车站可设为起点/终点；换乘未实测时按默认时间估算。</div>
+      <div class="hint">运行图：<span id="service-date-hint">—</span>。城际为 12306 逐班时刻；地铁按首末班 + 行车间隔模型。路径规划在浏览器本地计算，默认当前时间，可按出发或到达时间；点击地图车站可设为起点/终点；换乘未实测时按默认时间估算。</div>
       <div id="plan-result"></div>
     </div>
     <div class="search-wrap">
@@ -153,17 +160,17 @@
     <div class="section-title">图例</div>
     <div class="legend">
       <div><span class="dot" style="background:#fff;border-color:#047857;box-shadow:0 0 0 1px #047857"></span>公交化城际站</div>
-      <div><span class="dot" style="background:#fff;border-color:#b91c1c;box-shadow:0 0 0 1px #b91c1c"></span>仅12306站</div>
+      <div><span class="dot" style="background:#fff;border-color:#b91c1c;box-shadow:0 0 0 1px #b91c1c"></span>国铁站</div>
       <div><span class="dot" style="background:#fff;border-color:#7c3aed;box-shadow:0 0 0 1px #7c3aed"></span>同站两类都有</div>
       <div><span class="dot" style="background:#fff;border-color:#334155;box-shadow:0 0 0 1px #334155"></span>地铁站</div>
       <div><span class="line-swatch" style="border-color:#047857"></span>公交化城际</div>
-      <div><span class="line-swatch dashed" style="border-color:#b91c1c"></span>仅12306</div>
+      <div><span class="line-swatch dashed" style="border-color:#b91c1c"></span>国铁</div>
       <div><span class="line-swatch" style="border-color:#2563eb"></span>地铁</div>
     </div>
-    <div class="hint">“同站两类都有”指同一站名同时有公交化城际和仅12306线路；虎门/虎门北、广州南/番禺等是两个站名，通过站外换乘连接。</div>
+    <div class="hint">“同站两类都有”指同一站名同时有公交化城际和国铁线路；虎门/虎门北、广州南/番禺等是两个站名，通过站外换乘连接。</div>
     <div class="note">
       <b>公交化城际：</b>穗深、广惠、广肇、广清、广州东环、琶莲六线完整，含佛山、惠州、肇庆、清远各站。<br>
-      <b>仅12306：</b>广深铁路 C、广深港/赣深/厦深 C 字头，仍保留三市范围；G / D 字头未纳入。<br>
+      <b>国铁：</b>广深铁路 C、广深港/赣深/厦深 C 字头，仍保留三市范围；G / D 字头未纳入。<br>
       <b>地铁：</b>广州、深圳、东莞运营线路；广佛线与 7 号线含佛山段，佛山站已标为范围外。<br>
       <b>未纳入：</b>12 号线中段、13 号线西段计划 2026-12-30 开通；4 号线官桥站预计 2026 年底开通；14 号线广州火车站段未开通；白云机场南站目前飞站。<br>
       <b>线形：</b>当前为站间示意连线，不是实际轨道线形。路径规划已接入：城际按 12306 逐班时刻，地铁按首末班 + 行车间隔的高频模型，全部在浏览器本地计算；地铁逐班时刻仍需后续替换。底图使用高德公开瓦片（GCJ-02），车站与线路按 GCJ-02 坐标绘制。
@@ -368,14 +375,25 @@ function submitSearch() {
 }
 search.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); submitSearch(); } });
 
-// Journey planner.  The API is served by the FastAPI app; if this page is
-// opened as a standalone file the request fails and a helpful message is shown.
+// Journey planner: all search runs in the browser.
 const planOrigin = document.getElementById('plan-origin');
 const planDest = document.getElementById('plan-dest');
 const planTime = document.getElementById('plan-time');
+const planTimeMode = document.getElementById('plan-time-mode');
 const planTransferMode = document.getElementById('plan-transfer-mode');
 const planGo = document.getElementById('plan-go');
 const planResult = document.getElementById('plan-result');
+
+function formatNowTime() {
+  const now = new Date();
+  return String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
+}
+planTime.value = formatNowTime();
+function updatePlanTimeLabel() {
+  planTime.setAttribute('aria-label', planTimeMode.value === 'arrive' ? '最晚到达时间' : '出发时间');
+}
+planTimeMode.addEventListener('change', updatePlanTimeLabel);
+updatePlanTimeLabel();
 
 function setStationRole(stationId, role) {
   const s = stationById.get(stationId);
@@ -402,7 +420,7 @@ function renderJourney(j) {
   const legs = j.legs.map(leg => {
     if (leg.type === 'ride') {
       const service = leg.service_class || (leg.mode === 'intercity' ? 'ticket_12306' : 'metro');
-      const modeLabel = service === 'bus_intercity' ? '公交化城际' : service === 'ticket_12306' ? '仅12306' : '地铁';
+      const modeLabel = service === 'bus_intercity' ? '公交化城际' : service === 'ticket_12306' ? '国铁' : '地铁';
       const wait = leg.wait_min >= 1 ? `候车 ${Math.round(leg.wait_min)} 分` : '立即上车';
       const stopCount = (leg.stop_ids || leg.stops || []).length;
       const name = leg.mode === 'intercity' ? (leg.trip_code || leg.line_name) : leg.line_name;
@@ -428,7 +446,11 @@ function renderJourney(j) {
     }
     return '';
   }).join('');
-  planResult.innerHTML = `<div class="plan-head">${esc(j.departure_time)} → ${esc(j.arrival_time)}<span>${Math.round(j.duration_min)} 分钟 · 换乘 ${j.transfers} 次 · ${j.transfer_mode === 'run' ? '跑步换乘' : '走路换乘'} · 运行图 ${esc(j.service_date || '')}</span></div>${legs}`;
+  const isArrive = j.time_mode === 'arrive';
+  const timeHead = isArrive
+    ? `最晚出发 ${esc(j.departure_time)} → 到达 ${esc(j.arrival_time)}（不晚于 ${esc(j.arrive_by)}）`
+    : `${esc(j.departure_time)} → ${esc(j.arrival_time)}`;
+  planResult.innerHTML = `<div class="plan-head">${timeHead}<span>${Math.round(j.duration_min)} 分钟 · 换乘 ${j.transfers} 次 · ${j.transfer_mode === 'run' ? '跑步换乘' : '走路换乘'} · 运行图 ${esc(j.service_date || '')}</span></div>${legs}`;
 }
 
 function drawJourney(j) {
@@ -515,12 +537,17 @@ async function planJourney() {
     planResult.innerHTML = '<div class="plan-error">请先选择两个车站，例如“广州东”和“深圳机场”。</div>';
     return;
   }
-  const departure = planTime.value || '08:00';
+  const timeValue = planTime.value || formatNowTime();
+  const arriveBy = planTimeMode.value === 'arrive';
   planGo.disabled = true;
-  planResult.innerHTML = '<div class="plan-empty">正在加载时刻表并搜索…</div>';
+  planResult.innerHTML = arriveBy
+    ? '<div class="plan-empty">正在按到达时间逆推最晚出发…</div>'
+    : '<div class="plan-empty">正在加载时刻表并搜索…</div>';
   try {
     const planner = await getClientPlanner();
-    const journey = planner.plan(origin.id, destination.id, departure, planTransferMode.value);
+    const journey = arriveBy
+      ? planner.planArriveBy(origin.id, destination.id, timeValue, planTransferMode.value)
+      : planner.plan(origin.id, destination.id, timeValue, planTransferMode.value);
     renderJourney(journey);
     drawJourney(journey);
   } catch (err) {
@@ -536,7 +563,7 @@ async function planJourney() {
 }
 
 planGo.addEventListener('click', planJourney);
-for (const el of [planOrigin, planDest, planTime, planTransferMode]) {
+for (const el of [planOrigin, planDest, planTime, planTimeMode, planTransferMode]) {
   el.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); planJourney(); } });
 }
 
@@ -545,7 +572,7 @@ const layerControl = L.control.layers(
   {
     '城际列车位置': trainPositionLayer,
     '公交化城际': busLinesLayer,
-    '仅12306': ticketLinesLayer,
+    '国铁': ticketLinesLayer,
     '地铁': metroLinesLayer,
     '城际车站 / 站名': intercityStationsLayer,
     '地铁车站': metroStationsLayer

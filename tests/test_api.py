@@ -53,6 +53,23 @@ class ApiTests(unittest.TestCase):
         )
         self.assertEqual(r.status_code, 404)
 
+    def test_plan_arrive_by(self):
+        r = self.client.post(
+            "/api/plan",
+            json={
+                "origin": "rail:广州东",
+                "destination": "rail:深圳",
+                "departure_time": "10:00",
+                "time_mode": "arrive",
+            },
+        )
+        self.assertEqual(r.status_code, 200)
+        body = r.json()
+        expected = router.plan_arrive_by("rail:广州东", "rail:深圳", "10:00")
+        self.assertEqual(body["departure_time"], expected["departure_time"])
+        self.assertEqual(body["arrival_time"], expected["arrival_time"])
+        self.assertEqual(body["time_mode"], "arrive")
+
     def test_plan_transfer_mode(self):
         r = self.client.post(
             "/api/plan",

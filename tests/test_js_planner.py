@@ -32,13 +32,14 @@ CASES = [
     ("rail:广州长隆", "metro:广州:汉溪长隆", "08:00", "run"),
     ("rail:广州南", "rail:番禺", "08:00", "walk"),
     ("metro:广州:体育西路", "rail:深圳北", "08:00", "walk"),
+    ("rail:广州东", "rail:深圳", "10:00", "walk", "arrive"),
 ]
 
 
 def _normalise(journey: dict) -> dict:
     if "error" in journey:
         return {"error": journey["error"]}
-    keys = ["arrival_time", "duration_min", "transfers", "transfer_mode", "departure_time", "service_date"]
+    keys = ["arrival_time", "duration_min", "transfers", "transfer_mode", "departure_time", "service_date", "time_mode", "arrive_by"]
     result = {key: journey.get(key) for key in keys}
     result["legs"] = []
     for leg in journey.get("legs", []):
@@ -80,7 +81,10 @@ class JavaScriptPlannerTests(unittest.TestCase):
         self.assertEqual(len(js_results), len(CASES))
         for case, js_result in zip(CASES, js_results):
             try:
-                py_result = self.router.plan(case[0], case[1], case[2], transfer_mode=case[3])
+                if len(case) > 4 and case[4] == "arrive":
+                    py_result = self.router.plan_arrive_by(case[0], case[1], case[2], transfer_mode=case[3])
+                else:
+                    py_result = self.router.plan(case[0], case[1], case[2], transfer_mode=case[3])
                 py_result["service_date"] = self.router.network["meta"]["effective_date"]
             except LookupError as exc:
                 py_result = {"error": str(exc)}

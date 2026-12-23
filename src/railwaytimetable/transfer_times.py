@@ -6,7 +6,7 @@ or running mode.  Rows are optional: if a pair has no row, the router falls
 back to the default for the transfer type.
 
 Line fields accept either an exact line name (e.g. ``广州地铁8号线``) or a
-category (``地铁``, ``公交化城际``, ``仅12306``, ``城际``).  Station fields use
+category (``地铁``, ``公交化城际``, ``国铁``, ``城际``; legacy ``仅12306`` is accepted).  Station fields use
 the map's station names.  The router tries exact matches first, then category
 fallbacks.
 """

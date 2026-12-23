@@ -14,9 +14,12 @@ const trips = TimetableCodec.decodeTimetable(compact, network);
 const transferCsv = fs.readFileSync(path.join(root, 'data', 'transfer_times.csv'), 'utf8');
 const router = new Planner.JourneyRouter(network, trips, transferCsv);
 const cases = JSON.parse(fs.readFileSync(0, 'utf8'));
-const results = cases.map(([origin, destination, departure, mode]) => {
+const results = cases.map((caseRow) => {
+  const [origin, destination, departure, mode, timeMode] = caseRow;
   try {
-    return router.plan(origin, destination, departure, mode);
+    return timeMode === 'arrive'
+      ? router.planArriveBy(origin, destination, departure, mode)
+      : router.plan(origin, destination, departure, mode);
   } catch (err) {
     return { error: err.message };
   }

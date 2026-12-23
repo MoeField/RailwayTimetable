@@ -46,7 +46,7 @@ SYNTHETIC_LINES = {
         "is_metro": False,
     },
     "ic:connector_ticket": {
-        "name": "仅12306城际（连接段）",
+        "name": "国铁城际（连接段）",
         "service_class": "ticket_12306",
         "color": "#b91c1c",
         "is_metro": False,
@@ -329,7 +329,7 @@ class JourneyRouter:
             return ["地铁"]
         if meta.get("service_class") == "bus_intercity":
             return ["公交化城际", "城际"]
-        return ["仅12306", "城际"]
+        return ["国铁", "仅12306", "城际"]
 
     def _line_name(self, line_id: str | None) -> str:
         if not line_id:
@@ -688,6 +688,54 @@ class JourneyRouter:
             "transfer_mode": mode,
             "legs": merged,
         }
+
+    def plan_arrive_by(
+        self,
+        origin: str,
+        destination: str,
+        arrival_time: str,
+        weekday: bool = True,
+        transfer_mode: str = "walk",
+    ) -> dict:
+        """Find the latest departure that arrives no later than arrival_time.
+
+        The forward earliest-arrival function is monotonic in departure time,
+        so a minute-level binary search over the existing forward planner is
+        exact at the timetable's minute resolution.  This reuses the complete
+        line-aware/transfer logic instead of maintaining a second reverse graph.
+        """
+        if transfer_mode not in {"walk", "run"}:
+            raise ValueError("transfer_mode must be 'walk' or 'run'")
+        deadline = parse_hhmm(arrival_time)
+        low, high = 0, deadline
+        best: dict | None = None
+        best_departure = 0
+        while low <= high:
+            mid = (low + high) // 2
+            try:
+                journey = self.plan(
+                    origin,
+                    destination,
+                    format_minutes(mid),
+                    weekday=weekday,
+                    transfer_mode=transfer_mode,
+                )
+            except LookupError:
+                high = mid - 1
+                continue
+            arrival = mid + journey["duration_min"]
+            if arrival <= deadline + 1e-6:
+                best = journey
+                best_departure = mid
+                low = mid + 1
+            else:
+                high = mid - 1
+        if best is None:
+            raise LookupError("no journey found by this arrival time")
+        best["departure_time"] = format_minutes(best_departure)
+        best["time_mode"] = "arrive"
+        best["arrive_by"] = arrival_time
+        return best
 
 
 def main() -> None:
