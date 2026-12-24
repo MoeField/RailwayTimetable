@@ -55,6 +55,10 @@
     border_crossing: 'border',
     '口岸': 'border',
     '跨境': 'border',
+    shuttle: 'shuttle',
+    shuttle_bus: 'shuttle',
+    '接驳': 'shuttle',
+    '接驳车': 'shuttle',
   };
 
   const DEFAULTS = {
@@ -66,6 +70,7 @@
     hk_transfer: { walk: 30.0, run: 30.0 },
     hk_boarding: { walk: 45.0, run: 45.0 },
     border: { walk: 30.0, run: 30.0 },
+    shuttle: { walk: 20.0, run: 20.0 },
   };
 
   function parseHHMM(value) {
@@ -146,6 +151,7 @@
     if (normalized === 'hk_boarding') table = DEFAULTS.hk_boarding;
     else if (normalized === 'hk_transfer') table = DEFAULTS.hk_transfer;
     else if (normalized === 'border') table = DEFAULTS.border;
+    else if (normalized === 'shuttle') table = DEFAULTS.shuttle;
     else if (normalized === 'out_of_station') table = DEFAULTS.out_of_station;
     else if (normalized === 'same_platform') table = DEFAULTS.same_platform;
     else if (fromIsMetro && toIsMetro) table = DEFAULTS.in_station_metro;

@@ -25489,6 +25489,14 @@
       "note": "旺角—旺角东站步行连接，按默认站外换乘 10 分钟估算"
     },
     {
+      "from": "metro:东莞:梅塘",
+      "to": "metro:深圳:深理工",
+      "type": "shuttle",
+      "transfer_type": "shuttle",
+      "minutes": 20,
+      "note": "莞深畅行接驳线（莞747路区间线）：梅塘↔深理工，按 20 分钟估算（含步行；不含候车）"
+    },
+    {
       "from": "rail:广州北",
       "to": "rail:花都",
       "type": "rail-rail",

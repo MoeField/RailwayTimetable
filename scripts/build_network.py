@@ -1173,6 +1173,21 @@ def main() -> None:
                 }
             )
 
+    # Cross-city metro shuttle: 莞深畅行接驳线（莞747路区间线）between
+    # Dongguan Metro Line 1 梅塘 and Shenzhen Metro Line 6 Branch 深理工.
+    # 4.2 km; a 10-minute ride plus walking; the user-facing model uses 20 min.
+    if "metro:东莞:梅塘" in metro_ids and "metro:深圳:深理工" in metro_ids:
+        transfers.append(
+            {
+                "from": "metro:东莞:梅塘",
+                "to": "metro:深圳:深理工",
+                "type": "shuttle",
+                "transfer_type": "shuttle",
+                "minutes": 20,
+                "note": "莞深畅行接驳线（莞747路区间线）：梅塘↔深理工，按 20 分钟估算（含步行；不含候车）",
+            }
+        )
+
     # Two nearby rail stations often share the same metro interchange but are
     # distinct rail stations (广州南/番禺, 广州新塘/新塘南, 花都/广州北,
     # 虎门/虎门北).  Add a direct rail-rail walking link so the planner does

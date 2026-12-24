@@ -39,7 +39,7 @@ class DailyDataQualityTests(unittest.TestCase):
         for tr in self.router.network.get("transfers", []):
             self.assertIn(tr["from"], self.router.stations)
             self.assertIn(tr["to"], self.router.stations)
-            self.assertIn(tr.get("transfer_type", "in_station"), {"in_station", "out_of_station", "same_platform", "border"})
+            self.assertIn(tr.get("transfer_type", "in_station"), {"in_station", "out_of_station", "same_platform", "border", "shuttle"})
 
     def test_planner_returns_a_journey_for_live_data(self):
         # No specific train code is asserted: this is a smoke check that the

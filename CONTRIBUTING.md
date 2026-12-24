@@ -19,7 +19,7 @@
 | `to_station` | 换乘站名；站内换乘和 `from_station` 相同；站外换乘写到达站，例如 `汉溪长隆` |
 | `from_line` | 从哪条线/哪个类别出发 |
 | `to_line` | 换到哪条线/哪个类别 |
-| `transfer_type` | `in_station`（站内）、`out_of_station`（出站/站外）、`same_platform`（同台）；跨境直通默认 `hk_transfer`（30 分钟）、`hk_boarding`（香港西九龙上车 45 分钟）、`border`（罗湖/福田口岸 30 分钟），一般无需手写 |
+| `transfer_type` | `in_station`（站内）、`out_of_station`（出站/站外）、`same_platform`（同台）；跨境直通默认 `hk_transfer`（30 分钟）、`hk_boarding`（香港西九龙上车 45 分钟）、`border`（罗湖/福田口岸 30 分钟）、`shuttle`（梅塘—深理工接驳 20 分钟），一般无需手写 |
 | `walk_minutes` | 走路用时（分钟），可留空 |
 | `run_minutes` | 跑步用时（分钟），可留空 |
 | `source` | 例如 `实测`、`官方`、`估算` |

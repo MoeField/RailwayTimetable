@@ -20,7 +20,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_FILE = ROOT / "data" / "transfer_times.csv"
 
-TRANSFER_TYPES = {"in_station", "out_of_station", "same_platform", "hk_transfer", "hk_boarding", "border"}
+TRANSFER_TYPES = {"in_station", "out_of_station", "same_platform", "hk_transfer", "hk_boarding", "border", "shuttle"}
 TYPE_ALIASES = {
     "in_station": "in_station",
     "inside": "in_station",
@@ -41,6 +41,10 @@ TYPE_ALIASES = {
     "border_crossing": "border",
     "口岸": "border",
     "跨境": "border",
+    "shuttle": "shuttle",
+    "shuttle_bus": "shuttle",
+    "接驳": "shuttle",
+    "接驳车": "shuttle",
 }
 
 # Defaults are deliberately simple and documented in the README.  A missing
@@ -60,6 +64,9 @@ DEFAULTS = {
     # Lo Wu/Lok Ma Chau to Sheung Shui East Rail shuttle and waiting are
     # folded into this 30-minute allowance.
     "border": {"walk": 30.0, "run": 30.0},
+    # Cross-city metro shuttle (梅塘—深理工); not a walking transfer, but the
+    # planner treats it as a fixed 20-minute connection with no extra wait.
+    "shuttle": {"walk": 20.0, "run": 20.0},
 }
 
 
@@ -82,6 +89,8 @@ def default_minutes(
         table = DEFAULTS["hk_transfer"]
     elif transfer_type == "border":
         table = DEFAULTS["border"]
+    elif transfer_type == "shuttle":
+        table = DEFAULTS["shuttle"]
     elif transfer_type == "out_of_station":
         table = DEFAULTS["out_of_station"]
     elif transfer_type == "same_platform":
