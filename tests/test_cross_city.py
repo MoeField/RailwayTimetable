@@ -25,14 +25,22 @@ class CrossCityTests(unittest.TestCase):
         self.assertEqual((leg["from"]["name"], leg["to"]["name"]), ("梅塘", "深理工"))
 
     def test_dongguan_line1_to_shenzhen_line6_branch(self):
-        j = self.router.plan("metro:东莞:东莞西站", "metro:深圳:光明城", "08:00")
+        # From Dongguan West, the shuttle is the only way to reach 深理工;
+        # continuing to 光明城 uses the Shenzhen Line 6 Branch.
+        j = self.router.plan("metro:东莞:东莞西站", "metro:深圳:深理工", "08:00")
         shuttle = [leg for leg in j["legs"] if leg.get("transfer_type") == "shuttle"]
         self.assertEqual(len(shuttle), 1)
         self.assertEqual(shuttle[0]["minutes"], 20.0)
         rides = [leg for leg in j["legs"] if leg["type"] == "ride"]
         self.assertEqual(rides[0]["line_id"], "dg:1")
-        self.assertEqual(rides[-1]["line_id"], "sz:SZ6_Z")
-        self.assertTrue(all(leg["wait_min"] >= 0 for leg in rides))
+        self.assertEqual(rides[0]["from"]["name"], "东莞西站")
+
+        j2 = self.router.plan("metro:东莞:梅塘", "metro:深圳:光明城", "08:00")
+        shuttle2 = [leg for leg in j2["legs"] if leg.get("transfer_type") == "shuttle"]
+        self.assertEqual(len(shuttle2), 1)
+        rides2 = [leg for leg in j2["legs"] if leg["type"] == "ride"]
+        self.assertEqual(rides2[-1]["line_id"], "sz:SZ6_Z")
+        self.assertTrue(all(leg["wait_min"] >= 0 for leg in rides2))
 
     def test_no_guangzhou_dongguan_pure_metro_shuttle_link(self):
         # There is no equivalent short metro-to-metro shuttle today; the
