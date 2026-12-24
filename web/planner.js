@@ -51,6 +51,10 @@
     '香港换乘': 'hk_transfer',
     hk_boarding: 'hk_boarding',
     '香港上车': 'hk_boarding',
+    border: 'border',
+    border_crossing: 'border',
+    '口岸': 'border',
+    '跨境': 'border',
   };
 
   const DEFAULTS = {
@@ -61,6 +65,7 @@
     same_platform: { walk: 2.0, run: 1.0 },
     hk_transfer: { walk: 30.0, run: 30.0 },
     hk_boarding: { walk: 45.0, run: 45.0 },
+    border: { walk: 30.0, run: 30.0 },
   };
 
   function parseHHMM(value) {
@@ -106,7 +111,8 @@
 
   function tripStarts(serviceStart, serviceEnd, peak, offpeak) {
     let t = parseHHMM(serviceStart);
-    const end = parseHHMM(serviceEnd);
+    let end = parseHHMM(serviceEnd);
+    if (end <= t) end += NIGHT;
     const starts = [];
     while (t <= end) {
       starts.push(t);
@@ -139,6 +145,7 @@
     let table;
     if (normalized === 'hk_boarding') table = DEFAULTS.hk_boarding;
     else if (normalized === 'hk_transfer') table = DEFAULTS.hk_transfer;
+    else if (normalized === 'border') table = DEFAULTS.border;
     else if (normalized === 'out_of_station') table = DEFAULTS.out_of_station;
     else if (normalized === 'same_platform') table = DEFAULTS.same_platform;
     else if (fromIsMetro && toIsMetro) table = DEFAULTS.in_station_metro;
@@ -623,9 +630,11 @@
     }
 
     _hkTransferType(fromSid, toSid, fromLid, toLid) {
-      if (fromSid === this.hkWestKowloon || toSid === this.hkWestKowloon) return 'hk_boarding';
       const fromMeta = this.lineMeta.get(fromLid) || {};
       const toMeta = this.lineMeta.get(toLid) || {};
+      if (toSid === this.hkWestKowloon && toMeta.hk_g) return 'in_station';
+      if (fromSid === this.hkWestKowloon && fromMeta.hk_g && toMeta.hk_g) return 'in_station';
+      if (fromSid === this.hkWestKowloon && fromMeta.hk_g && !toMeta.hk_g) return 'hk_transfer';
       if (fromMeta.hk_g || toMeta.hk_g) return 'hk_transfer';
       return 'in_station';
     }
@@ -691,8 +700,6 @@
       if (origin === destination) return this._emptyJourney(origin, destination, departureTime, mode);
 
       const startMin = parseHHMM(departureTime);
-      const boardingBuffer = origin === this.hkWestKowloon ? 45.0 : 0.0;
-      const initialReady = startMin + boardingBuffer;
       const startKey = JourneyRouter.nodeKey('O', origin, '');
       const dist = new Map([[startKey, startMin]]);
       const prev = new Map();
@@ -709,13 +716,13 @@
       };
 
       for (const lid of this._sortedLinesAt(origin)) {
-        relax('R', origin, lid, initialReady, startKey, { type: 'start' });
+        relax('R', origin, lid, startMin, startKey, { type: 'start' });
       }
 
       for (const link of this.links.get(origin) || []) {
         for (const toLid of this._sortedLinesAt(link.other)) {
           const [minutes, source, note] = this._initialWalkTime(origin, link.other, toLid, link.ttype, mode);
-          relax('R', link.other, toLid, initialReady + minutes, startKey, {
+          relax('R', link.other, toLid, startMin + minutes, startKey, {
             type: 'walk',
             from: origin,
             to: link.other,
@@ -769,9 +776,10 @@
               });
             }
           } else if (meta) {
+            const ready = time + (sid === this.hkWestKowloon && meta.hk_g ? 45.0 : 0.0);
             const refs = this.railRefs.get(JourneyRouter.pairKey(sid, lid)) || [];
             for (const ref of refs) {
-              if (ref.dep < time - 1e-9) continue;
+              if (ref.dep < ready - 1e-9) continue;
               const trip = this.trips[ref.ti];
               const stops = trip.stops;
               const segLines = this.tripSegmentLines.get(trip.train_code);
@@ -817,7 +825,8 @@
           }
           for (const link of this.links.get(sid) || []) {
             for (const toLid of this._sortedLinesAt(link.other)) {
-              const transferType = this._hkTransferType(sid, link.other, lid, toLid);
+              let transferType = this._hkTransferType(sid, link.other, lid, toLid);
+              if (transferType === 'in_station') transferType = link.ttype;
               const [minutes, source, note] = this._transferTime(sid, link.other, lid, toLid, transferType, mode);
               relax('R', link.other, toLid, time + minutes, key, {
                 type: 'walk',
@@ -941,6 +950,11 @@
       }
 
       const rides = merged.filter((leg) => leg.type === 'ride');
+      const boardingBuffer = rides.some(
+        (ride) => ride.from.id === this.hkWestKowloon && (this.lineMeta.get(ride.line_id) || {}).hk_g,
+      )
+        ? 45.0
+        : 0.0;
       return {
         origin: this._stationBrief(origin),
         destination: this._stationBrief(destination),

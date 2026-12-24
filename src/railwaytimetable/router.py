@@ -85,6 +85,9 @@ def _is_peak(t: int) -> bool:
 def _trip_starts(service_start: str, service_end: str, peak: float, offpeak: float) -> list[int]:
     t = parse_hhmm(service_start)
     end = parse_hhmm(service_end)
+    if end <= t:
+        # Services that run past midnight (e.g. MTR 05:30–01:00).
+        end += NIGHT
     starts: list[int] = []
     while t <= end:
         starts.append(t)
@@ -357,10 +360,21 @@ class JourneyRouter:
         from_lid: str,
         to_lid: str,
     ) -> str:
-        """30-minute transfer for G/T/D HK services; 45 minutes at West Kowloon."""
-        if from_sid == self.hk_west_kowloon or to_sid == self.hk_west_kowloon:
-            return "hk_boarding"
-        if self.line_meta.get(from_lid, {}).get("hk_g") or self.line_meta.get(to_lid, {}).get("hk_g"):
+        """30-minute transfer involving a HK G/T/D service; 45 minutes when boarding it at West Kowloon."""
+        to_hk_g = bool(self.line_meta.get(to_lid, {}).get("hk_g"))
+        from_hk_g = bool(self.line_meta.get(from_lid, {}).get("hk_g"))
+        # Boarding a G/T/D train at West Kowloon is handled by the 45-minute
+        # ride-edge buffer, not as a transfer penalty.  So MTR -> HSR and
+        # HSR -> HSR transfers at West Kowloon keep their normal walk/transfer
+        # time; the buffer is added only when the train is boarded.
+        if to_sid == self.hk_west_kowloon and to_hk_g:
+            return "in_station"
+        if from_sid == self.hk_west_kowloon and from_hk_g and to_hk_g:
+            return "in_station"
+        if from_sid == self.hk_west_kowloon and from_hk_g and not to_hk_g:
+            # Leaving a cross-border train for the MTR: 30-minute transfer.
+            return "hk_transfer"
+        if from_hk_g or to_hk_g:
             return "hk_transfer"
         return "in_station"
 
@@ -440,8 +454,6 @@ class JourneyRouter:
 
         mode = transfer_mode
         start_min = parse_hhmm(departure_time)
-        boarding_buffer = 45.0 if origin == self.hk_west_kowloon else 0.0
-        initial_ready = start_min + boarding_buffer
         # Virtual start node so an initial walk to a linked station can also be
         # reconstructed as a real leg.
         start_node = ("O", origin, "")
@@ -456,10 +468,11 @@ class JourneyRouter:
                 prev[node] = (parent, action)
                 heapq.heappush(pq, (time, node))
 
-        # Initial boarding states at the origin.  Starting at Hong Kong West
-        # Kowloon requires the 45-minute border/security buffer before boarding.
+        # Initial boarding states at the origin.  The 45-minute West Kowloon
+        # buffer is applied when actually boarding a G/T/D train (ride edge),
+        # so walking to/from the station itself is not penalised.
         for lid in sorted(self.lines_at_station.get(origin, set())):
-            relax(("R", origin, lid), float(initial_ready), start_node, {"type": "start"})
+            relax(("R", origin, lid), float(start_min), start_node, {"type": "start"})
 
         # The user may walk from the origin to an adjacent linked station
         # before boarding the first vehicle.
@@ -468,7 +481,7 @@ class JourneyRouter:
                 minutes, source, note = self._initial_walk_time(origin, other, to_lid, ttype, mode)
                 relax(
                     ("R", other, to_lid),
-                    float(initial_ready) + minutes,
+                    float(start_min) + minutes,
                     start_node,
                     {
                         "type": "walk",
@@ -523,8 +536,9 @@ class JourneyRouter:
                             }
                             relax(("S", st_id, pattern.line_id), float(arrival), node, action)
                 else:
+                    ready = time + (45.0 if sid == self.hk_west_kowloon and meta.get("hk_g") else 0.0)
                     for dep, ti, idx in self.rail_refs.get((sid, lid), []):
-                        if dep < time - 1e-9:
+                        if dep < ready - 1e-9:
                             continue
                         trip = self.trips[ti]
                         stops = trip["stops"]
@@ -577,6 +591,8 @@ class JourneyRouter:
                 for other, ttype in self.links.get(sid, []):
                     for to_lid in sorted(self.lines_at_station.get(other, set())):
                         transfer_type = self._hk_transfer_type(sid, other, lid, to_lid)
+                        if transfer_type == "in_station":
+                            transfer_type = ttype
                         minutes, source, note = self._transfer_time(
                             sid, other, lid, to_lid, transfer_type, mode
                         )
@@ -711,6 +727,15 @@ class JourneyRouter:
 
         rides = [leg for leg in merged if leg["type"] == "ride"]
         transfers = max(0, len(rides) - 1)
+        boarding_buffer = (
+            45.0
+            if any(
+                ride["from"]["id"] == self.hk_west_kowloon
+                and self.line_meta.get(ride.get("line_id", ""), {}).get("hk_g")
+                for ride in rides
+            )
+            else 0.0
+        )
         return {
             "origin": self._station_brief(origin),
             "destination": self._station_brief(destination),

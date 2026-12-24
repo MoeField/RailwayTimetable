@@ -1,10 +1,10 @@
 {
   "effective_date": "2026-12-22",
   "intercity_stations": 107,
-  "metro_stations": 713,
+  "metro_stations": 810,
   "intercity_lines": 15,
-  "metro_lines": 37,
-  "metro_patterns": 41,
+  "metro_lines": 47,
+  "metro_patterns": 53,
   "intercity_trips": 681,
   "intercity_trips_by_service_class": {
     "ticket_12306": 354,
@@ -27,7 +27,7 @@
     "ic:xiashen": 8,
     "ic:hk_g_shenzhenpingshan": 3
   },
-  "transfers": 39,
+  "transfers": 46,
   "stations_by_city": {
     "东莞": 66,
     "佛山": 33,
@@ -36,7 +36,7 @@
     "深圳": 364,
     "清远": 6,
     "肇庆": 6,
-    "香港": 1
+    "香港": 98
   },
   "rail_stations_by_service_class": {
     "bus_intercity": 88,
@@ -166,6 +166,7 @@
     "东莞": 40,
     "佛山": 24,
     "广州": 295,
-    "深圳": 354
+    "深圳": 354,
+    "香港": 97
   }
 }

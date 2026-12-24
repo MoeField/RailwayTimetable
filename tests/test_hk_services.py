@@ -90,12 +90,60 @@ class HongKongServiceTests(unittest.TestCase):
             ),
             "hk_transfer",
         )
+        # Boarding a G train at West Kowloon is now a ride-edge 45-minute
+        # buffer, not a transfer penalty; arriving/leaving HSR is normal.
         self.assertEqual(
             self.router._hk_transfer_type(
                 "rail:香港西九龙", "rail:香港西九龙", "ic:hk_g_guangshengg", "ic:hk_g_guangshengg"
             ),
-            "hk_boarding",
+            "in_station",
         )
+        self.assertEqual(
+            self.router._hk_transfer_type(
+                "metro:香港:柯士甸", "rail:香港西九龙", "hk:tml", "ic:hk_g_guangshengg"
+            ),
+            "in_station",
+        )
+        self.assertEqual(
+            self.router._hk_transfer_type(
+                "rail:香港西九龙", "metro:香港:九龙", "ic:hk_g_guangshengg", "hk:tcl"
+            ),
+            "hk_transfer",
+        )
+        self.assertEqual(default_minutes("border", False, False, "walk"), 30.0)
+        self.assertEqual(default_minutes("border", False, False, "run"), 30.0)
+
+    def test_border_crossings_fold_into_sheung_shui(self):
+        for origin in ("metro:深圳:罗湖", "metro:深圳:福田口岸"):
+            with self.subTest(origin=origin):
+                j = self.router.plan(origin, "metro:香港:中环", "08:00")
+                borders = [leg for leg in j["legs"] if leg.get("transfer_type") == "border"]
+                self.assertEqual(len(borders), 1)
+                self.assertEqual(borders[0]["minutes"], 30)
+                self.assertEqual(borders[0]["from"]["name"], origin.split(":")[-1])
+                self.assertEqual(borders[0]["to"]["name"], "上水")
+                rides = [leg for leg in j["legs"] if leg["type"] == "ride"]
+                self.assertEqual(rides[0]["from"]["name"], "上水")
+                self.assertEqual(rides[0]["line_name"], "港铁东铁线")
+                self.assertGreater(rides[0]["wait_min"], 0)
+
+    def test_hsr_to_mtr_has_no_boarding_buffer_and_mtr_to_hsr_does(self):
+        hk_to_mtr = self.router.plan("rail:香港西九龙", "metro:香港:中环", "09:00")
+        self.assertEqual(hk_to_mtr["boarding_buffer_min"], 0)
+        first_ride = next(leg for leg in hk_to_mtr["legs"] if leg["type"] == "ride")
+        self.assertNotIn("香港西九龙", first_ride["line_name"])
+        self.assertLess(hk_to_mtr["duration_min"], 40)
+
+        mtr_to_hk = self.router.plan("metro:香港:中环", "rail:广州南", "09:00")
+        self.assertEqual(mtr_to_hk["boarding_buffer_min"], 45)
+        g_rides = [leg for leg in mtr_to_hk["legs"] if leg["type"] == "ride" and "香港西九龙" in leg["line_name"]]
+        self.assertTrue(g_rides)
+        self.assertGreaterEqual(g_rides[0]["wait_min"], 45)
+
+    def test_mtr_late_night_service_crosses_midnight(self):
+        j = self.router.plan("metro:香港:上水", "metro:香港:中环", "23:50")
+        self.assertIn("+1天", j["arrival_time"])
+        self.assertTrue(any(leg["line_name"] == "港铁东铁线" for leg in j["legs"] if leg["type"] == "ride"))
 
     def test_hk_train_positions_use_hk_virtual_line(self):
         node = shutil.which("node")

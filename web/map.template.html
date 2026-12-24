@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>广州—东莞—深圳 广州城际 + 国铁 + 地铁 整合地图与路径规划</title>
+  <title>广州—东莞—深圳—香港 广州城际 + 国铁 + 地铁 整合地图与路径规划</title>
   <link rel="stylesheet" href="./vendor/leaflet/leaflet.css">
   <style>
     :root {
@@ -136,8 +136,8 @@
 <body>
 <div id="app">
   <aside id="sidebar">
-    <h1>广州—东莞—深圳<br>广州城际 · 国铁 · 地铁<br>整合地图与路径规划</h1>
-    <div class="sub">数据日期 <span id="service-date-label">—</span> · 广州城际六线完整 · 国铁城际 · 地铁 · 底图：高德 GCJ-02</div>
+    <h1>广州—东莞—深圳—香港<br>广州城际 · 国铁 · 地铁<br>整合地图与路径规划</h1>
+    <div class="sub">数据日期 <span id="service-date-label">—</span> · 广州城际六线完整 · 国铁/香港直通 · 港铁 · 地铁 · 底图：高德 GCJ-02</div>
     <div class="stats">
       <div class="stat"><b id="stat-rail">—</b><span>城际/国铁站</span></div>
       <div class="stat"><b id="stat-metro">—</b><span>地铁站</span></div>
@@ -199,7 +199,8 @@
     <div class="note">
       <b>广州城际：</b>穗深、广惠、广肇、广清、广州东环、琶莲六线完整，含佛山、惠州、肇庆、清远各站。<br>
       <b>国铁：</b>广深铁路 C、广深港/赣深/厦深 C 字头，保留三市范围；另纳入三市各站直达香港西九龙的 G/T 车次，跨境换乘默认 30 分钟、香港西九龙上车预留 45 分钟。其他 G/D 字头未纳入。<br>
-      <b>地铁：</b>广州、深圳、东莞运营线路；广佛线与 7 号线含佛山段，佛山站已标为范围外。<br>
+      <b>地铁：</b>广州、深圳、东莞运营线路；广佛线与 7 号线含佛山段，佛山站已标为范围外；香港地铁（港铁 10 线）按首末班 + 班次间隔模型接入，首末班/间隔为规划近似值，马场特别班次未纳入。<br>
+      <b>罗湖 / 福田口岸：</b>跨境换乘统一落在上水，按 30 分钟估算（含罗湖/落马洲↔上水东铁接驳与候车）；港铁段再按班次间隔加等车时间。福田口岸约 06:30–22:30、罗湖口岸约 06:30–24:00，当前未按口岸开放时间过滤。<br>
       <b>未纳入：</b>12 号线中段、13 号线西段计划 2026-12-30 开通；4 号线官桥站预计 2026 年底开通；14 号线广州火车站段未开通；白云机场南站目前飞站。<br>
       <b>线形：</b>当前为站间示意连线，不是实际轨道线形。路径规划已接入：城际按 12306 逐班时刻，地铁按首末班 + 行车间隔的高频模型，全部在浏览器本地计算；地铁逐班时刻仍需后续替换。底图使用高德公开瓦片（GCJ-02），车站与线路按 GCJ-02 坐标绘制。
     </div>
@@ -463,7 +464,7 @@ function renderJourney(j) {
     if (leg.type === 'transfer') {
       const target = leg.to ? ` → ${esc(leg.to.name)}` : '';
       const src = leg.source && leg.source !== '默认' ? ` · ${esc(leg.source)}` : '';
-      const label = leg.transfer_type === 'hk_boarding' ? '香港西九龙上车' : leg.transfer_type === 'hk_transfer' ? '跨境换乘' : (leg.mode === 'walk+transfer' ? '步行换乘' : '换乘');
+      const label = leg.transfer_type === 'border' ? '口岸换乘' : leg.transfer_type === 'hk_boarding' ? '香港西九龙上车' : leg.transfer_type === 'hk_transfer' ? '跨境换乘' : (leg.mode === 'walk+transfer' ? '步行换乘' : '换乘');
       return `<div class="plan-leg transfer"><b>${label}</b> · ${esc(leg.station.name)}${target} · ${Math.round(leg.minutes)} 分${src}</div>`;
     }
     if (leg.type === 'walk') {
@@ -471,7 +472,7 @@ function renderJourney(j) {
       const same = leg.from.name === leg.to.name;
       const src = leg.source && leg.source !== '默认' ? ` · ${esc(leg.source)}` : '';
       const route = same ? esc(leg.from.name) : `${esc(leg.from.name)} → ${esc(leg.to.name)}`;
-      const label = leg.transfer_type === 'hk_transfer' ? '跨境换乘' : leg.transfer_type === 'hk_boarding' ? '香港西九龙上车' : out ? '出站换乘' : '站内换乘';
+      const label = leg.transfer_type === 'border' ? '口岸换乘' : leg.transfer_type === 'hk_transfer' ? '跨境换乘' : leg.transfer_type === 'hk_boarding' ? '香港西九龙上车' : out ? '出站换乘' : '站内换乘';
       return `<div class="plan-leg transfer"><b>${label}</b> · ${route} · ${Math.round(leg.minutes)} 分${src}</div>`;
     }
     return '';

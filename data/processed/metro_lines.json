@@ -3740,5 +3740,689 @@
         ]
       }
     ]
+  },
+  {
+    "id": "hk:twl",
+    "name": "港铁荃湾线",
+    "city": "香港",
+    "mode": "metro",
+    "color": "#ed1d24",
+    "max_speed_kmh": 80,
+    "avg_speed_kmh": 36,
+    "service_start": "05:50",
+    "service_end": "01:00",
+    "headway_peak_min": 3.0,
+    "headway_offpeak_min": 5.0,
+    "patterns": [
+      {
+        "id": "TWL_0",
+        "direction": "中环 → 荃湾",
+        "loop": null,
+        "stop_ids": [
+          "metro:香港:中环",
+          "metro:香港:金钟",
+          "metro:香港:尖沙咀",
+          "metro:香港:佐敦",
+          "metro:香港:油麻地",
+          "metro:香港:旺角",
+          "metro:香港:太子",
+          "metro:香港:深水埗",
+          "metro:香港:长沙湾",
+          "metro:香港:荔枝角",
+          "metro:香港:美孚",
+          "metro:香港:荔景",
+          "metro:香港:葵芳",
+          "metro:香港:葵兴",
+          "metro:香港:大窝口",
+          "metro:香港:荃湾"
+        ],
+        "station_names": [
+          "中环",
+          "金钟",
+          "尖沙咀",
+          "佐敦",
+          "油麻地",
+          "旺角",
+          "太子",
+          "深水埗",
+          "长沙湾",
+          "荔枝角",
+          "美孚",
+          "荔景",
+          "葵芳",
+          "葵兴",
+          "大窝口",
+          "荃湾"
+        ],
+        "distances_km": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hk:ktl",
+    "name": "港铁观塘线",
+    "city": "香港",
+    "mode": "metro",
+    "color": "#00ab4e",
+    "max_speed_kmh": 80,
+    "avg_speed_kmh": 36,
+    "service_start": "05:50",
+    "service_end": "01:00",
+    "headway_peak_min": 3.0,
+    "headway_offpeak_min": 5.0,
+    "patterns": [
+      {
+        "id": "KTL_0",
+        "direction": "黄埔 → 调景岭",
+        "loop": null,
+        "stop_ids": [
+          "metro:香港:黄埔",
+          "metro:香港:何文田",
+          "metro:香港:油麻地",
+          "metro:香港:旺角",
+          "metro:香港:太子",
+          "metro:香港:石硖尾",
+          "metro:香港:九龙塘",
+          "metro:香港:乐富",
+          "metro:香港:黄大仙",
+          "metro:香港:钻石山",
+          "metro:香港:彩虹",
+          "metro:香港:九龙湾",
+          "metro:香港:牛头角",
+          "metro:香港:观塘",
+          "metro:香港:蓝田",
+          "metro:香港:油塘",
+          "metro:香港:调景岭"
+        ],
+        "station_names": [
+          "黄埔",
+          "何文田",
+          "油麻地",
+          "旺角",
+          "太子",
+          "石硖尾",
+          "九龙塘",
+          "乐富",
+          "黄大仙",
+          "钻石山",
+          "彩虹",
+          "九龙湾",
+          "牛头角",
+          "观塘",
+          "蓝田",
+          "油塘",
+          "调景岭"
+        ],
+        "distances_km": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hk:isl",
+    "name": "港铁港岛线",
+    "city": "香港",
+    "mode": "metro",
+    "color": "#007dc5",
+    "max_speed_kmh": 80,
+    "avg_speed_kmh": 36,
+    "service_start": "05:50",
+    "service_end": "01:00",
+    "headway_peak_min": 3.0,
+    "headway_offpeak_min": 5.0,
+    "patterns": [
+      {
+        "id": "ISL_0",
+        "direction": "坚尼地城 → 柴湾",
+        "loop": null,
+        "stop_ids": [
+          "metro:香港:坚尼地城",
+          "metro:香港:香港大学",
+          "metro:香港:西营盘",
+          "metro:香港:上环",
+          "metro:香港:中环",
+          "metro:香港:金钟",
+          "metro:香港:湾仔",
+          "metro:香港:铜锣湾",
+          "metro:香港:天后",
+          "metro:香港:炮台山",
+          "metro:香港:北角",
+          "metro:香港:鲗鱼涌",
+          "metro:香港:太古",
+          "metro:香港:西湾河",
+          "metro:香港:筲箕湾",
+          "metro:香港:杏花邨",
+          "metro:香港:柴湾"
+        ],
+        "station_names": [
+          "坚尼地城",
+          "香港大学",
+          "西营盘",
+          "上环",
+          "中环",
+          "金钟",
+          "湾仔",
+          "铜锣湾",
+          "天后",
+          "炮台山",
+          "北角",
+          "鲗鱼涌",
+          "太古",
+          "西湾河",
+          "筲箕湾",
+          "杏花邨",
+          "柴湾"
+        ],
+        "distances_km": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hk:tkl",
+    "name": "港铁将军澳线",
+    "city": "香港",
+    "mode": "metro",
+    "color": "#7d499d",
+    "max_speed_kmh": 80,
+    "avg_speed_kmh": 36,
+    "service_start": "05:50",
+    "service_end": "01:00",
+    "headway_peak_min": 4.0,
+    "headway_offpeak_min": 6.0,
+    "patterns": [
+      {
+        "id": "TKL_0",
+        "direction": "北角 → 宝琳",
+        "loop": null,
+        "stop_ids": [
+          "metro:香港:北角",
+          "metro:香港:鲗鱼涌",
+          "metro:香港:油塘",
+          "metro:香港:调景岭",
+          "metro:香港:将军澳",
+          "metro:香港:坑口",
+          "metro:香港:宝琳"
+        ],
+        "station_names": [
+          "北角",
+          "鲗鱼涌",
+          "油塘",
+          "调景岭",
+          "将军澳",
+          "坑口",
+          "宝琳"
+        ],
+        "distances_km": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      {
+        "id": "TKL_1",
+        "direction": "北角 → 康城",
+        "loop": null,
+        "stop_ids": [
+          "metro:香港:北角",
+          "metro:香港:鲗鱼涌",
+          "metro:香港:油塘",
+          "metro:香港:调景岭",
+          "metro:香港:将军澳",
+          "metro:香港:康城"
+        ],
+        "station_names": [
+          "北角",
+          "鲗鱼涌",
+          "油塘",
+          "调景岭",
+          "将军澳",
+          "康城"
+        ],
+        "distances_km": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hk:tml",
+    "name": "港铁屯马线",
+    "city": "香港",
+    "mode": "metro",
+    "color": "#923011",
+    "max_speed_kmh": 130,
+    "avg_speed_kmh": 42,
+    "service_start": "05:30",
+    "service_end": "01:00",
+    "headway_peak_min": 4.0,
+    "headway_offpeak_min": 6.0,
+    "patterns": [
+      {
+        "id": "TML_0",
+        "direction": "屯门 → 乌溪沙",
+        "loop": null,
+        "stop_ids": [
+          "metro:香港:屯门",
+          "metro:香港:兆康",
+          "metro:香港:天水围",
+          "metro:香港:朗屏",
+          "metro:香港:元朗",
+          "metro:香港:锦上路",
+          "metro:香港:荃湾西",
+          "metro:香港:美孚",
+          "metro:香港:南昌",
+          "metro:香港:柯士甸",
+          "metro:香港:尖东",
+          "metro:香港:红磡",
+          "metro:香港:何文田",
+          "metro:香港:土瓜湾",
+          "metro:香港:宋皇台",
+          "metro:香港:启德",
+          "metro:香港:钻石山",
+          "metro:香港:显径",
+          "metro:香港:大围",
+          "metro:香港:车公庙",
+          "metro:香港:沙田围",
+          "metro:香港:第一城",
+          "metro:香港:石门",
+          "metro:香港:大水坑",
+          "metro:香港:恒安",
+          "metro:香港:马鞍山",
+          "metro:香港:乌溪沙"
+        ],
+        "station_names": [
+          "屯门",
+          "兆康",
+          "天水围",
+          "朗屏",
+          "元朗",
+          "锦上路",
+          "荃湾西",
+          "美孚",
+          "南昌",
+          "柯士甸",
+          "尖东",
+          "红磡",
+          "何文田",
+          "土瓜湾",
+          "宋皇台",
+          "启德",
+          "钻石山",
+          "显径",
+          "大围",
+          "车公庙",
+          "沙田围",
+          "第一城",
+          "石门",
+          "大水坑",
+          "恒安",
+          "马鞍山",
+          "乌溪沙"
+        ],
+        "distances_km": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hk:eal",
+    "name": "港铁东铁线",
+    "city": "香港",
+    "mode": "metro",
+    "color": "#53b7e8",
+    "max_speed_kmh": 120,
+    "avg_speed_kmh": 48,
+    "service_start": "05:30",
+    "service_end": "01:00",
+    "headway_peak_min": 5.0,
+    "headway_offpeak_min": 8.0,
+    "patterns": [
+      {
+        "id": "EAL_0",
+        "direction": "金钟 → 罗湖",
+        "loop": null,
+        "stop_ids": [
+          "metro:香港:金钟",
+          "metro:香港:会展",
+          "metro:香港:红磡",
+          "metro:香港:旺角东",
+          "metro:香港:九龙塘",
+          "metro:香港:大围",
+          "metro:香港:沙田",
+          "metro:香港:火炭",
+          "metro:香港:大学",
+          "metro:香港:大埔墟",
+          "metro:香港:太和",
+          "metro:香港:粉岭",
+          "metro:香港:上水",
+          "metro:香港:罗湖"
+        ],
+        "station_names": [
+          "金钟",
+          "会展",
+          "红磡",
+          "旺角东",
+          "九龙塘",
+          "大围",
+          "沙田",
+          "火炭",
+          "大学",
+          "大埔墟",
+          "太和",
+          "粉岭",
+          "上水",
+          "罗湖"
+        ],
+        "distances_km": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      {
+        "id": "EAL_1",
+        "direction": "金钟 → 落马洲",
+        "loop": null,
+        "stop_ids": [
+          "metro:香港:金钟",
+          "metro:香港:会展",
+          "metro:香港:红磡",
+          "metro:香港:旺角东",
+          "metro:香港:九龙塘",
+          "metro:香港:大围",
+          "metro:香港:沙田",
+          "metro:香港:火炭",
+          "metro:香港:大学",
+          "metro:香港:大埔墟",
+          "metro:香港:太和",
+          "metro:香港:粉岭",
+          "metro:香港:上水",
+          "metro:香港:落马洲"
+        ],
+        "station_names": [
+          "金钟",
+          "会展",
+          "红磡",
+          "旺角东",
+          "九龙塘",
+          "大围",
+          "沙田",
+          "火炭",
+          "大学",
+          "大埔墟",
+          "太和",
+          "粉岭",
+          "上水",
+          "落马洲"
+        ],
+        "distances_km": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hk:tcl",
+    "name": "港铁东涌线",
+    "city": "香港",
+    "mode": "metro",
+    "color": "#f7943e",
+    "max_speed_kmh": 130,
+    "avg_speed_kmh": 50,
+    "service_start": "05:50",
+    "service_end": "01:00",
+    "headway_peak_min": 5.0,
+    "headway_offpeak_min": 8.0,
+    "patterns": [
+      {
+        "id": "TCL_0",
+        "direction": "香港 → 东涌",
+        "loop": null,
+        "stop_ids": [
+          "metro:香港:香港",
+          "metro:香港:九龙",
+          "metro:香港:奥运",
+          "metro:香港:南昌",
+          "metro:香港:荔景",
+          "metro:香港:青衣",
+          "metro:香港:欣澳",
+          "metro:香港:东涌"
+        ],
+        "station_names": [
+          "香港",
+          "九龙",
+          "奥运",
+          "南昌",
+          "荔景",
+          "青衣",
+          "欣澳",
+          "东涌"
+        ],
+        "distances_km": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hk:ael",
+    "name": "港铁机场快线",
+    "city": "香港",
+    "mode": "metro",
+    "color": "#00888a",
+    "max_speed_kmh": 135,
+    "avg_speed_kmh": 70,
+    "service_start": "05:50",
+    "service_end": "00:50",
+    "headway_peak_min": 10.0,
+    "headway_offpeak_min": 12.0,
+    "patterns": [
+      {
+        "id": "AEL_0",
+        "direction": "香港 → 博览馆",
+        "loop": null,
+        "stop_ids": [
+          "metro:香港:香港",
+          "metro:香港:九龙",
+          "metro:香港:青衣",
+          "metro:香港:机场",
+          "metro:香港:博览馆"
+        ],
+        "station_names": [
+          "香港",
+          "九龙",
+          "青衣",
+          "机场",
+          "博览馆"
+        ],
+        "distances_km": [
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hk:sil",
+    "name": "港铁南港岛线",
+    "city": "香港",
+    "mode": "metro",
+    "color": "#b6bd00",
+    "max_speed_kmh": 80,
+    "avg_speed_kmh": 38,
+    "service_start": "06:00",
+    "service_end": "01:00",
+    "headway_peak_min": 5.0,
+    "headway_offpeak_min": 7.0,
+    "patterns": [
+      {
+        "id": "SIL_0",
+        "direction": "金钟 → 海怡半岛",
+        "loop": null,
+        "stop_ids": [
+          "metro:香港:金钟",
+          "metro:香港:海洋公园",
+          "metro:香港:黄竹坑",
+          "metro:香港:利东",
+          "metro:香港:海怡半岛"
+        ],
+        "station_names": [
+          "金钟",
+          "海洋公园",
+          "黄竹坑",
+          "利东",
+          "海怡半岛"
+        ],
+        "distances_km": [
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hk:drl",
+    "name": "港铁迪士尼线",
+    "city": "香港",
+    "mode": "metro",
+    "color": "#f173ac",
+    "max_speed_kmh": 80,
+    "avg_speed_kmh": 25,
+    "service_start": "06:00",
+    "service_end": "00:30",
+    "headway_peak_min": 10.0,
+    "headway_offpeak_min": 15.0,
+    "patterns": [
+      {
+        "id": "DRL_0",
+        "direction": "欣澳 → 迪士尼",
+        "loop": null,
+        "stop_ids": [
+          "metro:香港:欣澳",
+          "metro:香港:迪士尼"
+        ],
+        "station_names": [
+          "欣澳",
+          "迪士尼"
+        ],
+        "distances_km": [
+          null
+        ]
+      }
+    ]
   }
 ]

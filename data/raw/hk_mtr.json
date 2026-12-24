@@ -1,0 +1,951 @@
+{
+  "source": "OpenStreetMap MTR route relations (route=subway, operator=MTR Corporation)",
+  "note": "Frequency model: MTR publishes first/last trains and headways, not full per-train timetables for urban lines. Headways and average speeds are planning approximations.",
+  "fetched_at": "2026-12-24",
+  "lines": [
+    {
+      "id": "hk:twl",
+      "name": "港铁荃湾线",
+      "city": "香港",
+      "mode": "metro",
+      "color": "#ed1d24",
+      "max_speed_kmh": 80,
+      "avg_speed_kmh": 36,
+      "service_start": "05:50",
+      "service_end": "01:00",
+      "headway_peak_min": 3.0,
+      "headway_offpeak_min": 5.0,
+      "patterns": [
+        {
+          "id": "TWL_0",
+          "direction": "中环 → 荃湾",
+          "station_names": [
+            "中环",
+            "金钟",
+            "尖沙咀",
+            "佐敦",
+            "油麻地",
+            "旺角",
+            "太子",
+            "深水埗",
+            "长沙湾",
+            "荔枝角",
+            "美孚",
+            "荔景",
+            "葵芳",
+            "葵兴",
+            "大窝口",
+            "荃湾"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hk:ktl",
+      "name": "港铁观塘线",
+      "city": "香港",
+      "mode": "metro",
+      "color": "#00ab4e",
+      "max_speed_kmh": 80,
+      "avg_speed_kmh": 36,
+      "service_start": "05:50",
+      "service_end": "01:00",
+      "headway_peak_min": 3.0,
+      "headway_offpeak_min": 5.0,
+      "patterns": [
+        {
+          "id": "KTL_0",
+          "direction": "黄埔 → 调景岭",
+          "station_names": [
+            "黄埔",
+            "何文田",
+            "油麻地",
+            "旺角",
+            "太子",
+            "石硖尾",
+            "九龙塘",
+            "乐富",
+            "黄大仙",
+            "钻石山",
+            "彩虹",
+            "九龙湾",
+            "牛头角",
+            "观塘",
+            "蓝田",
+            "油塘",
+            "调景岭"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hk:isl",
+      "name": "港铁港岛线",
+      "city": "香港",
+      "mode": "metro",
+      "color": "#007dc5",
+      "max_speed_kmh": 80,
+      "avg_speed_kmh": 36,
+      "service_start": "05:50",
+      "service_end": "01:00",
+      "headway_peak_min": 3.0,
+      "headway_offpeak_min": 5.0,
+      "patterns": [
+        {
+          "id": "ISL_0",
+          "direction": "坚尼地城 → 柴湾",
+          "station_names": [
+            "坚尼地城",
+            "香港大学",
+            "西营盘",
+            "上环",
+            "中环",
+            "金钟",
+            "湾仔",
+            "铜锣湾",
+            "天后",
+            "炮台山",
+            "北角",
+            "鲗鱼涌",
+            "太古",
+            "西湾河",
+            "筲箕湾",
+            "杏花邨",
+            "柴湾"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hk:tkl",
+      "name": "港铁将军澳线",
+      "city": "香港",
+      "mode": "metro",
+      "color": "#7d499d",
+      "max_speed_kmh": 80,
+      "avg_speed_kmh": 36,
+      "service_start": "05:50",
+      "service_end": "01:00",
+      "headway_peak_min": 4.0,
+      "headway_offpeak_min": 6.0,
+      "patterns": [
+        {
+          "id": "TKL_0",
+          "direction": "北角 → 宝琳",
+          "station_names": [
+            "北角",
+            "鲗鱼涌",
+            "油塘",
+            "调景岭",
+            "将军澳",
+            "坑口",
+            "宝琳"
+          ]
+        },
+        {
+          "id": "TKL_1",
+          "direction": "北角 → 康城",
+          "station_names": [
+            "北角",
+            "鲗鱼涌",
+            "油塘",
+            "调景岭",
+            "将军澳",
+            "康城"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hk:tml",
+      "name": "港铁屯马线",
+      "city": "香港",
+      "mode": "metro",
+      "color": "#923011",
+      "max_speed_kmh": 130,
+      "avg_speed_kmh": 42,
+      "service_start": "05:30",
+      "service_end": "01:00",
+      "headway_peak_min": 4.0,
+      "headway_offpeak_min": 6.0,
+      "patterns": [
+        {
+          "id": "TML_0",
+          "direction": "屯门 → 乌溪沙",
+          "station_names": [
+            "屯门",
+            "兆康",
+            "天水围",
+            "朗屏",
+            "元朗",
+            "锦上路",
+            "荃湾西",
+            "美孚",
+            "南昌",
+            "柯士甸",
+            "尖东",
+            "红磡",
+            "何文田",
+            "土瓜湾",
+            "宋皇台",
+            "启德",
+            "钻石山",
+            "显径",
+            "大围",
+            "车公庙",
+            "沙田围",
+            "第一城",
+            "石门",
+            "大水坑",
+            "恒安",
+            "马鞍山",
+            "乌溪沙"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hk:eal",
+      "name": "港铁东铁线",
+      "city": "香港",
+      "mode": "metro",
+      "color": "#53b7e8",
+      "max_speed_kmh": 120,
+      "avg_speed_kmh": 48,
+      "service_start": "05:30",
+      "service_end": "01:00",
+      "headway_peak_min": 5.0,
+      "headway_offpeak_min": 8.0,
+      "patterns": [
+        {
+          "id": "EAL_0",
+          "direction": "金钟 → 罗湖",
+          "station_names": [
+            "金钟",
+            "会展",
+            "红磡",
+            "旺角东",
+            "九龙塘",
+            "大围",
+            "沙田",
+            "火炭",
+            "大学",
+            "大埔墟",
+            "太和",
+            "粉岭",
+            "上水",
+            "罗湖"
+          ]
+        },
+        {
+          "id": "EAL_1",
+          "direction": "金钟 → 落马洲",
+          "station_names": [
+            "金钟",
+            "会展",
+            "红磡",
+            "旺角东",
+            "九龙塘",
+            "大围",
+            "沙田",
+            "火炭",
+            "大学",
+            "大埔墟",
+            "太和",
+            "粉岭",
+            "上水",
+            "落马洲"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hk:tcl",
+      "name": "港铁东涌线",
+      "city": "香港",
+      "mode": "metro",
+      "color": "#f7943e",
+      "max_speed_kmh": 130,
+      "avg_speed_kmh": 50,
+      "service_start": "05:50",
+      "service_end": "01:00",
+      "headway_peak_min": 5.0,
+      "headway_offpeak_min": 8.0,
+      "patterns": [
+        {
+          "id": "TCL_0",
+          "direction": "香港 → 东涌",
+          "station_names": [
+            "香港",
+            "九龙",
+            "奥运",
+            "南昌",
+            "荔景",
+            "青衣",
+            "欣澳",
+            "东涌"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hk:ael",
+      "name": "港铁机场快线",
+      "city": "香港",
+      "mode": "metro",
+      "color": "#00888a",
+      "max_speed_kmh": 135,
+      "avg_speed_kmh": 70,
+      "service_start": "05:50",
+      "service_end": "00:50",
+      "headway_peak_min": 10.0,
+      "headway_offpeak_min": 12.0,
+      "patterns": [
+        {
+          "id": "AEL_0",
+          "direction": "香港 → 博览馆",
+          "station_names": [
+            "香港",
+            "九龙",
+            "青衣",
+            "机场",
+            "博览馆"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hk:sil",
+      "name": "港铁南港岛线",
+      "city": "香港",
+      "mode": "metro",
+      "color": "#b6bd00",
+      "max_speed_kmh": 80,
+      "avg_speed_kmh": 38,
+      "service_start": "06:00",
+      "service_end": "01:00",
+      "headway_peak_min": 5.0,
+      "headway_offpeak_min": 7.0,
+      "patterns": [
+        {
+          "id": "SIL_0",
+          "direction": "金钟 → 海怡半岛",
+          "station_names": [
+            "金钟",
+            "海洋公园",
+            "黄竹坑",
+            "利东",
+            "海怡半岛"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hk:drl",
+      "name": "港铁迪士尼线",
+      "city": "香港",
+      "mode": "metro",
+      "color": "#f173ac",
+      "max_speed_kmh": 80,
+      "avg_speed_kmh": 25,
+      "service_start": "06:00",
+      "service_end": "00:30",
+      "headway_peak_min": 10.0,
+      "headway_offpeak_min": 15.0,
+      "patterns": [
+        {
+          "id": "DRL_0",
+          "direction": "欣澳 → 迪士尼",
+          "station_names": [
+            "欣澳",
+            "迪士尼"
+          ]
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "name": "上水",
+      "ref": "SHS",
+      "lat": 22.501124,
+      "lon": 114.12805
+    },
+    {
+      "name": "上环",
+      "ref": "SHW",
+      "lat": 22.286558,
+      "lon": 114.152162
+    },
+    {
+      "name": "东涌",
+      "ref": "TUC",
+      "lat": 22.289158,
+      "lon": 113.941405
+    },
+    {
+      "name": "中环",
+      "ref": "CEN",
+      "lat": 22.281663,
+      "lon": 114.158597
+    },
+    {
+      "name": "乌溪沙",
+      "ref": "WKS",
+      "lat": 22.42908,
+      "lon": 114.243886
+    },
+    {
+      "name": "乐富",
+      "ref": "LOF",
+      "lat": 22.338231,
+      "lon": 114.187661
+    },
+    {
+      "name": "九龙",
+      "ref": "KOW",
+      "lat": 22.304956,
+      "lon": 114.16153
+    },
+    {
+      "name": "九龙塘",
+      "ref": "KOT",
+      "lat": 22.336963,
+      "lon": 114.176314
+    },
+    {
+      "name": "九龙湾",
+      "ref": "KOB",
+      "lat": 22.323557,
+      "lon": 114.214166
+    },
+    {
+      "name": "会展",
+      "ref": "EXC",
+      "lat": 22.281665,
+      "lon": 114.175708
+    },
+    {
+      "name": "佐敦",
+      "ref": "JOR",
+      "lat": 22.305092,
+      "lon": 114.171616
+    },
+    {
+      "name": "何文田",
+      "ref": "HOM",
+      "lat": 22.309447,
+      "lon": 114.182642
+    },
+    {
+      "name": "元朗",
+      "ref": "YUL",
+      "lat": 22.446181,
+      "lon": 114.035245
+    },
+    {
+      "name": "兆康",
+      "ref": "SIH",
+      "lat": 22.411836,
+      "lon": 113.978844
+    },
+    {
+      "name": "利东",
+      "ref": "LET",
+      "lat": 22.241871,
+      "lon": 114.156105
+    },
+    {
+      "name": "北角",
+      "ref": "NOP",
+      "lat": 22.290837,
+      "lon": 114.200481
+    },
+    {
+      "name": "南昌",
+      "ref": "NAC",
+      "lat": 22.326329,
+      "lon": 114.153772
+    },
+    {
+      "name": "博览馆",
+      "ref": "",
+      "lat": 22.321997,
+      "lon": 113.942219
+    },
+    {
+      "name": "启德",
+      "ref": "KAT",
+      "lat": 22.330196,
+      "lon": 114.199349
+    },
+    {
+      "name": "土瓜湾",
+      "ref": "TKW",
+      "lat": 22.316986,
+      "lon": 114.187558
+    },
+    {
+      "name": "坑口",
+      "ref": "HAH",
+      "lat": 22.315514,
+      "lon": 114.264341
+    },
+    {
+      "name": "坚尼地城",
+      "ref": "KET",
+      "lat": 22.281264,
+      "lon": 114.128442
+    },
+    {
+      "name": "大围",
+      "ref": "TAW",
+      "lat": 22.373017,
+      "lon": 114.178593
+    },
+    {
+      "name": "大埔墟",
+      "ref": "TAP",
+      "lat": 22.444515,
+      "lon": 114.170766
+    },
+    {
+      "name": "大学",
+      "ref": "UNI",
+      "lat": 22.41339,
+      "lon": 114.210017
+    },
+    {
+      "name": "大水坑",
+      "ref": "TSH",
+      "lat": 22.408454,
+      "lon": 114.222844
+    },
+    {
+      "name": "大窝口",
+      "ref": "TWH",
+      "lat": 22.370694,
+      "lon": 114.125119
+    },
+    {
+      "name": "天后",
+      "ref": "TIH",
+      "lat": 22.282231,
+      "lon": 114.191849
+    },
+    {
+      "name": "天水围",
+      "ref": "TIS",
+      "lat": 22.448151,
+      "lon": 114.004567
+    },
+    {
+      "name": "太古",
+      "ref": "TAK",
+      "lat": 22.284726,
+      "lon": 114.216144
+    },
+    {
+      "name": "太和",
+      "ref": "TWO",
+      "lat": 22.450966,
+      "lon": 114.161201
+    },
+    {
+      "name": "太子",
+      "ref": "PRE",
+      "lat": 22.324452,
+      "lon": 114.168296
+    },
+    {
+      "name": "奥运",
+      "ref": "OLY",
+      "lat": 22.31764,
+      "lon": 114.160154
+    },
+    {
+      "name": "宋皇台",
+      "ref": "SWT",
+      "lat": 22.325876,
+      "lon": 114.191434
+    },
+    {
+      "name": "宝琳",
+      "ref": "POA",
+      "lat": 22.322537,
+      "lon": 114.257967
+    },
+    {
+      "name": "将军澳",
+      "ref": "TKO",
+      "lat": 22.307442,
+      "lon": 114.259946
+    },
+    {
+      "name": "尖东",
+      "ref": "",
+      "lat": 22.295647,
+      "lon": 114.175013
+    },
+    {
+      "name": "尖沙咀",
+      "ref": "TST",
+      "lat": 22.29718,
+      "lon": 114.172169
+    },
+    {
+      "name": "屯门",
+      "ref": "TUM",
+      "lat": 22.395332,
+      "lon": 113.973105
+    },
+    {
+      "name": "康城",
+      "ref": "LHP",
+      "lat": 22.295511,
+      "lon": 114.268799
+    },
+    {
+      "name": "彩虹",
+      "ref": "CHH",
+      "lat": 22.334399,
+      "lon": 114.209915
+    },
+    {
+      "name": "恒安",
+      "ref": "HEO",
+      "lat": 22.417438,
+      "lon": 114.225805
+    },
+    {
+      "name": "旺角",
+      "ref": "MOK",
+      "lat": 22.319251,
+      "lon": 114.169379
+    },
+    {
+      "name": "旺角东",
+      "ref": "MKK",
+      "lat": 22.321952,
+      "lon": 114.172554
+    },
+    {
+      "name": "显径",
+      "ref": "HIK",
+      "lat": 22.363808,
+      "lon": 114.170773
+    },
+    {
+      "name": "朗屏",
+      "ref": "LOP",
+      "lat": 22.447764,
+      "lon": 114.025433
+    },
+    {
+      "name": "机场",
+      "ref": "AIR",
+      "lat": 22.315889,
+      "lon": 113.936558
+    },
+    {
+      "name": "杏花邨",
+      "ref": "HFC",
+      "lat": 22.276665,
+      "lon": 114.239787
+    },
+    {
+      "name": "柯士甸",
+      "ref": "AUS",
+      "lat": 22.304257,
+      "lon": 114.166706
+    },
+    {
+      "name": "柴湾",
+      "ref": "CHW",
+      "lat": 22.264581,
+      "lon": 114.237193
+    },
+    {
+      "name": "欣澳",
+      "ref": "SUN",
+      "lat": 22.331762,
+      "lon": 114.028966
+    },
+    {
+      "name": "沙田",
+      "ref": "SHT",
+      "lat": 22.382853,
+      "lon": 114.187619
+    },
+    {
+      "name": "沙田围",
+      "ref": "STW",
+      "lat": 22.376837,
+      "lon": 114.194839
+    },
+    {
+      "name": "油塘",
+      "ref": "YAT",
+      "lat": 22.297814,
+      "lon": 114.237137
+    },
+    {
+      "name": "油麻地",
+      "ref": "YMT",
+      "lat": 22.313069,
+      "lon": 114.170648
+    },
+    {
+      "name": "海怡半岛",
+      "ref": "SOH",
+      "lat": 22.242347,
+      "lon": 114.149089
+    },
+    {
+      "name": "海洋公园",
+      "ref": "OCP",
+      "lat": 22.248658,
+      "lon": 114.174374
+    },
+    {
+      "name": "深水埗",
+      "ref": "SSP",
+      "lat": 22.330558,
+      "lon": 114.162388
+    },
+    {
+      "name": "湾仔",
+      "ref": "WAC",
+      "lat": 22.277589,
+      "lon": 114.172956
+    },
+    {
+      "name": "火炭",
+      "ref": "FOT",
+      "lat": 22.395445,
+      "lon": 114.198185
+    },
+    {
+      "name": "炮台山",
+      "ref": "FOH",
+      "lat": 22.287527,
+      "lon": 114.193394
+    },
+    {
+      "name": "牛头角",
+      "ref": "NTK",
+      "lat": 22.315428,
+      "lon": 114.219199
+    },
+    {
+      "name": "石硖尾",
+      "ref": "SKM",
+      "lat": 22.332964,
+      "lon": 114.168799
+    },
+    {
+      "name": "石门",
+      "ref": "SHM",
+      "lat": 22.387789,
+      "lon": 114.208547
+    },
+    {
+      "name": "第一城",
+      "ref": "CIO",
+      "lat": 22.383013,
+      "lon": 114.203784
+    },
+    {
+      "name": "筲箕湾",
+      "ref": "SKW",
+      "lat": 22.279149,
+      "lon": 114.228899
+    },
+    {
+      "name": "粉岭",
+      "ref": "FAN",
+      "lat": 22.492096,
+      "lon": 114.138669
+    },
+    {
+      "name": "红磡",
+      "ref": "HUH",
+      "lat": 22.303052,
+      "lon": 114.182182
+    },
+    {
+      "name": "罗湖",
+      "ref": "LOW",
+      "lat": 22.528162,
+      "lon": 114.113146
+    },
+    {
+      "name": "美孚",
+      "ref": "MEF",
+      "lat": 22.338381,
+      "lon": 114.137871
+    },
+    {
+      "name": "荃湾",
+      "ref": "TSW",
+      "lat": 22.373628,
+      "lon": 114.117836
+    },
+    {
+      "name": "荃湾西",
+      "ref": "TWW",
+      "lat": 22.36822,
+      "lon": 114.110067
+    },
+    {
+      "name": "荔景",
+      "ref": "LAK",
+      "lat": 22.348308,
+      "lon": 114.126052
+    },
+    {
+      "name": "荔枝角",
+      "ref": "LCK",
+      "lat": 22.337365,
+      "lon": 114.148431
+    },
+    {
+      "name": "落马洲",
+      "ref": "LMC",
+      "lat": 22.514375,
+      "lon": 114.065685
+    },
+    {
+      "name": "葵兴",
+      "ref": "KWH",
+      "lat": 22.363025,
+      "lon": 114.131171
+    },
+    {
+      "name": "葵芳",
+      "ref": "KWF",
+      "lat": 22.356831,
+      "lon": 114.127775
+    },
+    {
+      "name": "蓝田",
+      "ref": "LAT",
+      "lat": 22.306754,
+      "lon": 114.233015
+    },
+    {
+      "name": "西湾河",
+      "ref": "SWH",
+      "lat": 22.281657,
+      "lon": 114.222323
+    },
+    {
+      "name": "西营盘",
+      "ref": "SYP",
+      "lat": 22.285545,
+      "lon": 114.142686
+    },
+    {
+      "name": "观塘",
+      "ref": "KWT",
+      "lat": 22.312285,
+      "lon": 114.226454
+    },
+    {
+      "name": "调景岭",
+      "ref": "",
+      "lat": 22.304083,
+      "lon": 114.252363
+    },
+    {
+      "name": "车公庙",
+      "ref": "CKT",
+      "lat": 22.374738,
+      "lon": 114.186095
+    },
+    {
+      "name": "迪士尼",
+      "ref": "DIS",
+      "lat": 22.315538,
+      "lon": 114.045142
+    },
+    {
+      "name": "金钟",
+      "ref": "ADM",
+      "lat": 22.278759,
+      "lon": 114.165682
+    },
+    {
+      "name": "钻石山",
+      "ref": "DIH",
+      "lat": 22.340095,
+      "lon": 114.201136
+    },
+    {
+      "name": "铜锣湾",
+      "ref": "CAB",
+      "lat": 22.280087,
+      "lon": 114.184014
+    },
+    {
+      "name": "锦上路",
+      "ref": "KSR",
+      "lat": 22.434938,
+      "lon": 114.063436
+    },
+    {
+      "name": "长沙湾",
+      "ref": "CSW",
+      "lat": 22.335437,
+      "lon": 114.156095
+    },
+    {
+      "name": "青衣",
+      "ref": "TSY",
+      "lat": 22.358364,
+      "lon": 114.107426
+    },
+    {
+      "name": "香港",
+      "ref": "HOK",
+      "lat": 22.284967,
+      "lon": 114.158335
+    },
+    {
+      "name": "香港大学",
+      "ref": "HKU",
+      "lat": 22.284241,
+      "lon": 114.137077
+    },
+    {
+      "name": "马鞍山",
+      "ref": "MOS",
+      "lat": 22.424782,
+      "lon": 114.231813
+    },
+    {
+      "name": "鲗鱼涌",
+      "ref": "QUB",
+      "lat": 22.288175,
+      "lon": 114.209384
+    },
+    {
+      "name": "黄埔",
+      "ref": "WHA",
+      "lat": 22.304901,
+      "lon": 114.189646
+    },
+    {
+      "name": "黄大仙",
+      "ref": "WTS",
+      "lat": 22.341786,
+      "lon": 114.195104
+    },
+    {
+      "name": "黄竹坑",
+      "ref": "WCH",
+      "lat": 22.247823,
+      "lon": 114.167527
+    }
+  ]
+}

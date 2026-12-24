@@ -20,7 +20,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_FILE = ROOT / "data" / "transfer_times.csv"
 
-TRANSFER_TYPES = {"in_station", "out_of_station", "same_platform", "hk_transfer", "hk_boarding"}
+TRANSFER_TYPES = {"in_station", "out_of_station", "same_platform", "hk_transfer", "hk_boarding", "border"}
 TYPE_ALIASES = {
     "in_station": "in_station",
     "inside": "in_station",
@@ -37,6 +37,10 @@ TYPE_ALIASES = {
     "香港换乘": "hk_transfer",
     "hk_boarding": "hk_boarding",
     "香港上车": "hk_boarding",
+    "border": "border",
+    "border_crossing": "border",
+    "口岸": "border",
+    "跨境": "border",
 }
 
 # Defaults are deliberately simple and documented in the README.  A missing
@@ -52,6 +56,10 @@ DEFAULTS = {
     # 45-minute boarding buffer at Hong Kong West Kowloon itself.
     "hk_transfer": {"walk": 30.0, "run": 30.0},
     "hk_boarding": {"walk": 45.0, "run": 45.0},
+    # Cross-border footbridge/immigration at Luohu or Futian Port; the
+    # Lo Wu/Lok Ma Chau to Sheung Shui East Rail shuttle and waiting are
+    # folded into this 30-minute allowance.
+    "border": {"walk": 30.0, "run": 30.0},
 }
 
 
@@ -72,6 +80,8 @@ def default_minutes(
         table = DEFAULTS["hk_boarding"]
     elif transfer_type == "hk_transfer":
         table = DEFAULTS["hk_transfer"]
+    elif transfer_type == "border":
+        table = DEFAULTS["border"]
     elif transfer_type == "out_of_station":
         table = DEFAULTS["out_of_station"]
     elif transfer_type == "same_platform":

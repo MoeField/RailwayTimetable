@@ -272,12 +272,68 @@
     "note": "出站换乘，按默认 10 分钟估算"
   },
   {
+    "from": "rail:香港西九龙",
+    "to": "metro:香港:柯士甸",
+    "type": "rail-metro",
+    "transfer_type": "in_station",
+    "minutes": 5,
+    "note": "站内换乘，按默认 5 分钟估算"
+  },
+  {
+    "from": "rail:香港西九龙",
+    "to": "metro:香港:九龙",
+    "type": "rail-metro",
+    "transfer_type": "out_of_station",
+    "minutes": 10,
+    "note": "出站换乘，按默认 10 分钟估算"
+  },
+  {
     "from": "rail:龙洞",
     "to": "metro:广州:龙洞",
     "type": "rail-metro",
     "transfer_type": "in_station",
     "minutes": 5,
     "note": "站内换乘，按默认 5 分钟估算"
+  },
+  {
+    "from": "metro:深圳:罗湖",
+    "to": "metro:香港:上水",
+    "type": "border",
+    "transfer_type": "border",
+    "minutes": 30,
+    "note": "罗湖口岸跨境换乘，含罗湖↔上水东铁接驳与候车，按 30 分钟估算"
+  },
+  {
+    "from": "metro:深圳:福田口岸",
+    "to": "metro:香港:上水",
+    "type": "border",
+    "transfer_type": "border",
+    "minutes": 30,
+    "note": "福田口岸跨境换乘，含落马洲↔上水东铁接驳与候车，按 30 分钟估算"
+  },
+  {
+    "from": "metro:香港:中环",
+    "to": "metro:香港:香港",
+    "type": "walk",
+    "transfer_type": "in_station",
+    "minutes": 5,
+    "note": "中环—香港站步行连接，按默认站内换乘 5 分钟估算"
+  },
+  {
+    "from": "metro:香港:尖沙咀",
+    "to": "metro:香港:尖东",
+    "type": "walk",
+    "transfer_type": "in_station",
+    "minutes": 5,
+    "note": "尖沙咀—尖东站步行连接，按默认站内换乘 5 分钟估算"
+  },
+  {
+    "from": "metro:香港:旺角",
+    "to": "metro:香港:旺角东",
+    "type": "walk",
+    "transfer_type": "out_of_station",
+    "minutes": 10,
+    "note": "旺角—旺角东站步行连接，按默认站外换乘 10 分钟估算"
   },
   {
     "from": "rail:广州北",

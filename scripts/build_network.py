@@ -3,9 +3,9 @@
 
 Sources
 -------
-* 12306 mini-program API: C/S train stop sequences and times for 2026-12-22.
-* OpenStreetMap: WGS-84 coordinates for intercity railway stations (and
-  Dongguan metro stations).
+* 12306 mini-program API: C/S and HK G/T/D train stop sequences and times.
+* OpenStreetMap: WGS-84 coordinates for intercity railway stations, Dongguan
+  metro stations, and the MTR route/station network (data/raw/hk_mtr.json).
 * MetroEditor example data (Apache-2.0, updated 2026-06-30): current metro
   line order, colours, maximum speeds and station coordinates for Guangzhou
   and Shenzhen.  Only the sections inside Guangzhou/Dongguan/Shenzhen are kept.
@@ -30,6 +30,7 @@ PROCESSED = ROOT / "data" / "processed"
 SOURCES = ROOT / "data" / "sources"
 TRAINS = RAW / "12306" / "trains"
 STATION_JS = RAW / "station_name.js"
+HK_MTR = RAW / "hk_mtr.json"
 METRO_SRC = SOURCES / "metroeditor"
 
 CITIES = {"广州", "深圳", "东莞"}
@@ -200,6 +201,9 @@ RAIL_TO_METRO = {
     "深圳机场北": [("深圳", "机场北")],
     "光明城": [("深圳", "光明城")],
     "深圳坪山": [("深圳", "坪山")],
+    # Hong Kong West Kowloon is connected by footbridge to Austin (Tuen Ma Line)
+    # and Kowloon (Tung Chung Line / Airport Express) stations.
+    "香港西九龙": [("香港", "柯士甸"), ("香港", "九龙", "out_of_station")],
 }
 
 # Metro lines to use.  F2/F3 are Foshan-only metro lines and are outside the
@@ -775,6 +779,82 @@ def prefix_is_cs(td: dict, names: list[str]) -> bool:
 # ---------------------------------------------------------------------------
 # Metro
 # ---------------------------------------------------------------------------
+def build_hk_mtr():
+    """Load the static Hong Kong MTR network and build metro line/station rows.
+
+    MTR does not publish per-train timetables for urban lines; this uses the
+    same first/last + headway frequency model as the mainland metro.  The
+    station order and coordinates are derived from OpenStreetMap MTR route
+    relations and stored in ``data/raw/hk_mtr.json``.
+    """
+    data = json.loads(HK_MTR.read_text(encoding="utf-8"))
+    station_meta = {s["name"]: s for s in data["stations"]}
+    line_names: dict[str, set[str]] = defaultdict(set)
+    line_ids: dict[str, set[str]] = defaultdict(set)
+    lines = []
+    for raw_line in data["lines"]:
+        patterns = []
+        for p in raw_line["patterns"]:
+            names = p["station_names"]
+            for name in names:
+                line_names[name].add(raw_line["name"])
+                line_ids[name].add(raw_line["id"])
+            patterns.append(
+                {
+                    "id": p["id"],
+                    "direction": p["direction"],
+                    "loop": None,
+                    "stop_ids": [f"metro:香港:{name}" for name in names],
+                    "station_names": names,
+                    "distances_km": [None] * (len(names) - 1),
+                }
+            )
+        lines.append(
+            {
+                "id": raw_line["id"],
+                "name": raw_line["name"],
+                "city": "香港",
+                "mode": "metro",
+                "color": raw_line["color"],
+                "max_speed_kmh": raw_line["max_speed_kmh"],
+                "avg_speed_kmh": raw_line["avg_speed_kmh"],
+                "service_start": raw_line["service_start"],
+                "service_end": raw_line["service_end"],
+                "headway_peak_min": raw_line["headway_peak_min"],
+                "headway_offpeak_min": raw_line["headway_offpeak_min"],
+                "patterns": patterns,
+            }
+        )
+    stations = []
+    for name in sorted(line_names):
+        meta = station_meta[name]
+        lat, lon = float(meta["lat"]), float(meta["lon"])
+        g_lat, g_lon = wgs84_to_gcj02(lat, lon)
+        stations.append(
+            {
+                "id": f"metro:香港:{name}",
+                "name": name,
+                "city": "香港",
+                "kind": "metro",
+                "network": "hk_mtr",
+                "in_scope": True,
+                "service_class": "metro",
+                "service_class_label": "地铁",
+                "lines": "|".join(sorted(line_names[name])),
+                "line_ids": sorted(line_ids[name]),
+                "lat_wgs84": round(lat, 6),
+                "lon_wgs84": round(lon, 6),
+                "lat_gcj02": round(g_lat, 6),
+                "lon_gcj02": round(g_lon, 6),
+                "telecode": "",
+                "source": "OpenStreetMap MTR route relations (WGS-84, station coordinates averaged)",
+                "osm_id": None,
+                "note": "MTR frequency model; first/last/headway approximations",
+            }
+        )
+    return stations, lines
+
+
 def build_metro(station_info: dict[str, dict], osm_nodes: list[dict]):
     gz_csv = load_metro_csv(METRO_SRC / "GUANGZHOU.csv")
     sz_csv = load_metro_csv(METRO_SRC / "SHENZHEN.csv")
@@ -1019,6 +1099,9 @@ def main() -> None:
     )
     rail_stations, trips = build_intercity(station_info, osm_nodes, args.date)
     metro_stations, metro_lines = build_metro(station_info, osm_nodes)
+    hk_mtr_stations, hk_mtr_lines = build_hk_mtr()
+    metro_stations.extend(hk_mtr_stations)
+    metro_lines.extend(hk_mtr_lines)
 
     # Attach transfer links after both sides exist.
     metro_ids = {s["id"] for s in metro_stations}
@@ -1044,6 +1127,51 @@ def main() -> None:
                         ),
                     }
                 )
+
+    # Cross-border links.  MTR does not treat the border stations as normal
+    # interchanges; the user-facing model recommends boarding/alighting at
+    # Sheung Shui and folding the Lo Wu/Lok Ma Chau shuttle into the border
+    # crossing.  Both directions use the same edge.
+    for a, b, note in [
+        (
+            "metro:深圳:罗湖",
+            "metro:香港:上水",
+            "罗湖口岸跨境换乘，含罗湖↔上水东铁接驳与候车，按 30 分钟估算",
+        ),
+        (
+            "metro:深圳:福田口岸",
+            "metro:香港:上水",
+            "福田口岸跨境换乘，含落马洲↔上水东铁接驳与候车，按 30 分钟估算",
+        ),
+    ]:
+        transfers.append(
+            {
+                "from": a,
+                "to": b,
+                "type": "border",
+                "transfer_type": "border",
+                "minutes": 30,
+                "note": note,
+            }
+        )
+
+    # Paid-area / walkway links between separately named MTR stations.
+    for a, b, transfer_type, minutes, note in [
+        ("metro:香港:中环", "metro:香港:香港", "in_station", 5, "中环—香港站步行连接，按默认站内换乘 5 分钟估算"),
+        ("metro:香港:尖沙咀", "metro:香港:尖东", "in_station", 5, "尖沙咀—尖东站步行连接，按默认站内换乘 5 分钟估算"),
+        ("metro:香港:旺角", "metro:香港:旺角东", "out_of_station", 10, "旺角—旺角东站步行连接，按默认站外换乘 10 分钟估算"),
+    ]:
+        if a in metro_ids and b in metro_ids:
+            transfers.append(
+                {
+                    "from": a,
+                    "to": b,
+                    "type": "walk",
+                    "transfer_type": transfer_type,
+                    "minutes": minutes,
+                    "note": note,
+                }
+            )
 
     # Two nearby rail stations often share the same metro interchange but are
     # distinct rail stations (广州南/番禺, 广州新塘/新塘南, 花都/广州北,
@@ -1116,6 +1244,7 @@ def main() -> None:
                         "ticket_12306": "C/S services at 12306-only lines, kept to the Guangzhou-Dongguan-Shenzhen focus",
                         "metro": "MetroEditor example data 2026-06-30 (Apache-2.0), currently operational sections; Guangzhou Metro lines include their Foshan tails",
                         "dongguan_metro": "OSM station nodes + official station lists",
+                        "hk_mtr": "OpenStreetMap MTR route relations; MTR first/last/headway frequency model (no full urban timetable published)",
                     },
                     "coordinate_systems": ["WGS-84", "GCJ-02"],
                 },
