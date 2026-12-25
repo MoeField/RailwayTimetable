@@ -170,6 +170,23 @@ class HongKongServiceTests(unittest.TestCase):
             self.assertIn("香港西九龙", position["lineName"])
             self.assertTrue(position["tripCode"].startswith(("G", "T")))
 
+    def test_direct_stations_include_dongguan_humen_and_guangzhou(self):
+        calendar = json.loads((ROOT / "data" / "processed" / "hk_calendar.json").read_text(encoding="utf-8"))
+        stations = {station["name"] for station in calendar["stations"]}
+        for name in ("东莞", "虎门", "广州北", "广州东", "广州南", "广州新塘", "南沙北"):
+            self.assertIn(name, stations)
+        # 广州站 / 广州白云 / 虎门北 have no direct G/T service to West Kowloon.
+        for name in ("广州站", "广州白云", "虎门北"):
+            self.assertNotIn(name, stations)
+        direct_guangzhou = {
+            trip["train_code"]
+            for trip in self.router.trips
+            if trip["stops"]
+            and trip["stops"][-1]["station_name"] == "香港西九龙"
+            and any(stop["station_name"] in {"广州", "广州东", "广州南", "广州北", "广州新塘", "南沙北"} for stop in trip["stops"])
+        }
+        self.assertTrue(direct_guangzhou)
+
     def test_calendar_has_multi_day_direct_services(self):
         calendar = json.loads((ROOT / "data" / "processed" / "hk_calendar.json").read_text(encoding="utf-8"))
         self.assertEqual(len(calendar["window"]), 14)

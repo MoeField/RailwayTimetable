@@ -113,6 +113,8 @@ class JavaScriptPlannerTests(unittest.TestCase):
         self.assertIn('./transfer_times.csv', html)
         self.assertIn('./hk_calendar.json', html)
         self.assertIn('香港西九龙直通', html)
+        self.assertIn('stationAliases', html)
+        self.assertIn('广州站、广州白云、虎门北目前无直达', html)
         self.assertNotIn('/api/plan', html)
         self.assertNotIn('staticPages', html)
 

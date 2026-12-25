@@ -176,6 +176,7 @@
         <select id="hk-date" aria-label="香港西九龙直通车次日期"></select>
       </div>
       <div class="hint">仅列三市各站直达香港西九龙的 G/T 车（国铁直通车）；跨境换乘按 30 分钟、香港西九龙上车预留 45 分钟。多天车次来自 12306，非每日开行会在对应日期出现。</div>
+      <div class="hint">广州站、广州白云、虎门北目前无直达，需换乘；广州北/东/南/新塘/南沙北及东莞/东莞南/常平/虎门有直达。</div>
       <div id="hk-list" class="hk-list"><div class="hk-empty">正在加载直达车次…</div></div>
     </details>
     <div class="search-wrap">
@@ -375,6 +376,13 @@ for (const s of NETWORK.stations.slice().sort((a, b) => a.name.localeCompare(b.n
   opt.value = label;
   list.appendChild(opt);
 }
+// Users often type "东莞站"/"虎门站"/"广州站" (12306 names usually omit 站).
+// Only use these aliases when there is no exact station name match, so
+// metro names such as 广州东站/深圳北站 keep their existing exact meaning.
+const stationAliases = new Map();
+for (const s of NETWORK.stations) {
+  if (s.kind === 'intercity') stationAliases.set(`${s.name}站`, s);
+}
 
 function resolveStation(q) {
   const text = (q || '').trim();
@@ -383,6 +391,8 @@ function resolveStation(q) {
   if (s) return s;
   const exact = NETWORK.stations.filter(x => x.name === text);
   if (exact.length) return exact[0];
+  const alias = stationAliases.get(text);
+  if (alias) return alias;
   const hits = NETWORK.stations.filter(x => x.name.includes(text) || `${x.name}${x.city}`.includes(text));
   return hits[0] || null;
 }
