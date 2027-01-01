@@ -490,15 +490,21 @@ def get_train_stops(payload: dict) -> list[dict]:
 
 
 def normalise_stop(stop: dict) -> dict:
-    arr = fmt_time(stop.get("arriveTime", ""))
-    dep = fmt_time(stop.get("startTime", ""))
+    arr_clock = fmt_time(stop.get("arriveTime", ""))
+    dep_clock = fmt_time(stop.get("startTime", ""))
+    arr = arr_clock
+    dep = dep_clock
     if arr is None:
         arr = dep
     if dep is None:
         dep = arr
     day = int(stop.get("dayDifference") or 0)
+    # 12306's dayDifference is the date of the *departure* at this stop.
+    # For a stop like 常平 arr 23:59 / dep 00:01 next day, the arrival is on
+    # the previous day; adding dayDifference to both would produce arr 47:59.
+    arr_day = day - 1 if (arr_clock is not None and dep_clock is not None and arr_clock > dep_clock) else day
     if arr is not None:
-        arr += day * 1440
+        arr += arr_day * 1440
     if dep is not None:
         dep += day * 1440
     return {

@@ -5,12 +5,27 @@ import re
 import unittest
 
 from railwaytimetable.router import JourneyRouter
+from scripts.build_network import normalise_stop
 
 
 class DailyDataQualityTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.router = JourneyRouter()
+
+    def test_overnight_stop_arrival_is_previous_day(self):
+        # C2101: 常平 arr 23:59, dep 00:01 next day.  dayDifference is the
+        # departure date, so arrival must not become 47:59.
+        stop = normalise_stop(
+            {"stationName": "常平", "arriveTime": "2359", "startTime": "0001", "dayDifference": "1"}
+        )
+        self.assertEqual(stop["arr"], 23 * 60 + 59)
+        self.assertEqual(stop["dep"], 24 * 60 + 1)
+        final = normalise_stop(
+            {"stationName": "深圳", "arriveTime": "0027", "startTime": "0027", "dayDifference": "1"}
+        )
+        self.assertEqual(final["arr"], 24 * 60 + 27)
+        self.assertEqual(final["dep"], 24 * 60 + 27)
 
     def test_metadata_and_trip_structure(self):
         network = self.router.network

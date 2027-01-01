@@ -199,7 +199,7 @@ Python 参考实现位于 `src/railwaytimetable/router.py`，网页实际使用�
 - **目标**：当前只做“最早到达”，没有把票价、实时延误、拥挤度、长时间步行偏好纳入目标函数。
 - **结果**：返回总时长、换乘次数、逐段乘车/换乘/步行、每段候车时间、经停站数、所有经停站 ID、换乘来源（实测/默认）、站内/出站类型，以及每段 `service_class`（bus_intercity / ticket_12306 / metro），网页据此绘制高亮路径并显示分类标签。
 
-已验证的测试案例（47 个自动化测试，含 JavaScript 与 Python 一致性对比）：
+已验证的测试案例（51 个自动化测试，含 JavaScript 与 Python 一致性对比）：
 
 - 广州东 08:00 → 深圳：C8003，08:57 到达，0 次换乘，标签“国铁”。
 - 广州东 → 深圳，按到达 10:00 逆推：最晚 09:00 出发，C8005，09:57 到达。
@@ -301,7 +301,8 @@ tests/
   test_api.py          API 健康检查、规划接口与换乘模式
   test_js_planner.py   JS/Python 一致性测试与前端数据副本检查
   test_train_positions.py 列车位置算法与图层/控件检查
-  test_hk_services.py  香港西九龙直通、口岸 30 分钟、上车 45 分钟、港铁与多天日历检查
+  test_hk_services.py  香港西九龙直通数据、口岸 30 分钟、港铁与多天日历检查
+  test_hk_rules.py     45 分钟上车预留与 30 分钟跨境换乘的确定性规则测试
   test_cross_city.py  莞深接驳 20 分钟与东莞—广州无纯地铁接驳检查
   js_planner_harness.js Node 规划器测试驱动
   js_train_positions_harness.js Node 列车位置测试驱动
